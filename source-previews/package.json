@@ -1,0 +1,8 @@
+{
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build:voice": "vite build --mode voice",
+    "build:handoff": "vite build --mode handoff"
+  }
+}

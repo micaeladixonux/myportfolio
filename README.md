@@ -18,4 +18,6 @@ The main website uses native HTML/CSS/JavaScript. The four embedded motion playe
 
 ## Source and rollback
 
+Original motion-player source is retained in `source-previews/`. Its optional rebuild uses the original local prototype dependencies described in that directory; those dependencies are not needed to serve or deploy the site. A launch check fixed the voice waveform when a card temporarily has zero width.
+
 Imported from the approved portfolio release `95019c5034016b8fa41d6e9c213610d7d1afc9a4` on 30 November 2026. The previous Next.js portfolio remains in this repository history at `df66d27e472c3e9fcc71e2ffa1ee87466885c379`. Cloudflare's previous production deployment is `cbce5db0-72a1-471a-9d1a-202074236ae2` and can be restored through Deployments if needed.

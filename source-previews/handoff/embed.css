@@ -1,0 +1,9 @@
+/* Portfolio embedding only: let the original conversation use the phone width. */
+@media(max-width:600px){
+ .prototype.persistent.concept-v3.handoff-demo .app-frame{grid-template-columns:minmax(0,1fr)!important;}
+ .prototype.handoff-demo .rail,.prototype.handoff-demo .nav-resize-handle{display:none!important;}
+ .prototype.handoff-demo .chat-pane{grid-column:1;--chat-content-width:calc(100% - 24px);}
+ .prototype.handoff-demo .composer-controls{gap:8px;flex-wrap:wrap;}
+ .prototype.handoff-demo .composer-controls-left{gap:6px;}
+ .prototype.handoff-demo .hf-preview-label small{font-size:11px;}
+}
