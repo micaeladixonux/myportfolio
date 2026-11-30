@@ -1,4 +1,4 @@
-import {motionMarkup,createCardMotion} from './work-motion.js';
+import {motionMarkup,createCardMotion} from './work-motion.js?v=20261130-flip';
 export const workPieces=[
   {
     "id": "handoff",

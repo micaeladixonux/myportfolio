@@ -24,6 +24,8 @@ Future updates: edit this repository, deploy a preview with `npm run deploy:prev
 - [x] Check 390×844 and desktop layouts, front/back transitions, keyboard return, quick reversal and the embedded voice player.
 - [x] Sample transition frames on Cloudflare preview `e7c1ffb8`: no backwards-facing or overlapping faces; no new console errors.
 - [x] Preserve reduced-motion handling, focus, motion pause/resume and all 17 work cards.
-- [ ] Publish and verify the two changed production assets on both custom domains.
+- [x] Publish and verify the two changed production assets on both custom domains (`1c8682b5`).
+- [x] Version the gallery stylesheet and its module imports after detecting a returning browser's cached copy.
+- [ ] Verify the versioned release in preview, then republish and check the live browser.
 
 This fix was checked in browser viewports, not on a physical iPhone.
