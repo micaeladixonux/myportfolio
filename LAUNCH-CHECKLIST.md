@@ -26,6 +26,6 @@ Future updates: edit this repository, deploy a preview with `npm run deploy:prev
 - [x] Preserve reduced-motion handling, focus, motion pause/resume and all 17 work cards.
 - [x] Publish and verify the two changed production assets on both custom domains (`1c8682b5`).
 - [x] Version the gallery stylesheet and its module imports after detecting a returning browser's cached copy.
-- [ ] Verify the versioned release in preview, then republish and check the live browser.
+- [x] Verify versioned preview `c887a519`, publish production `93fa44bd`, and confirm the returning live browser loads the new assets. Sample 20 live mobile transition frames: no mirrored or overlapping faces; tap-to-return works.
 
 This fix was checked in browser viewports, not on a physical iPhone.
