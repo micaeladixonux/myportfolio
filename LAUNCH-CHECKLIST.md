@@ -16,3 +16,14 @@
 The tested production source is commit `f00d5ceaab83d35233cbce1ce4cfba4e0e2de8d9`. This checklist-only follow-up does not change the deployed files. Checks ran in desktop and mobile-size browser viewports; they do not constitute testing every physical device/browser combination. Reduced-motion handling remains in the existing source; the operating system preference was not changed during this launch.
 
 Future updates: edit this repository, deploy a preview with `npm run deploy:preview`, verify it, then publish with `npm run deploy`. The existing Cloudflare project uses Direct Upload, so a GitHub push alone does not deploy.
+
+## Mobile card flip fix — 30 November 2026
+
+- [x] Replace the shared 180° rotation with two edge-to-front turns; no face rotates beyond 90° or exposes mirrored canvas/iframe content.
+- [x] Keep canvas drawing-buffer dimensions stable during the flip, using layout size instead of transformed bounds.
+- [x] Check 390×844 and desktop layouts, front/back transitions, keyboard return, quick reversal and the embedded voice player.
+- [x] Sample transition frames on Cloudflare preview `e7c1ffb8`: no backwards-facing or overlapping faces; no new console errors.
+- [x] Preserve reduced-motion handling, focus, motion pause/resume and all 17 work cards.
+- [ ] Publish and verify the two changed production assets on both custom domains.
+
+This fix was checked in browser viewports, not on a physical iPhone.

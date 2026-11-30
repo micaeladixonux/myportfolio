@@ -37,8 +37,9 @@ export function renderer(canvas,id,images){
  function ring(x,y,t,start,col='#ffffff'){const p=clamp((t-start)/.6);if(p<=0||p>=1)return;g.save();g.strokeStyle=col;g.globalAlpha=(1-p)*.5;g.lineWidth=2;g.beginPath();g.arc(x,y,6+p*16,0,Math.PI*2);g.stroke();g.restore();}
  const bg=['albums','swipe','carbon-search','carbon-feedback','carbon-rules','carbon-material','carbon-method'].includes(id)?'#fff':id==='sage'?'#fdfdfd':'#111111';
  return t=>{
-  const rect=canvas.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2);if(!rect.width||!rect.height)return;
-  const w=Math.round(rect.width*dpr),h=Math.round(rect.height*dpr);if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;}
+  // Size the drawing buffer from layout, not the shrinking bounds during a flip.
+  const width=canvas.clientWidth,height=canvas.clientHeight,dpr=Math.min(devicePixelRatio||1,2);if(!width||!height)return;
+  const w=Math.round(width*dpr),h=Math.round(height*dpr);if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;}
   const scale=w/520,pad=(h-360*scale)/2;g.setTransform(scale,0,0,scale,0,pad);g.fillStyle=bg;g.fillRect(0,-pad/scale,520,h/scale);
   t%=durations[id];canvas.dataset.motionTime=t.toFixed(2);
   if(id==='reactions'){

@@ -5,11 +5,15 @@
 .work-heading-note{flex:none}
 .motion-toggle{background:#ffffff70;border:1px solid #fff;border-radius:30px;font-size:14px;color:#556454;padding:11px 16px}
 .work-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:start}
-.work-card{min-width:0;perspective:1600px;scroll-margin-top:95px;--preview:#fff}
+.work-card{min-width:0;scroll-margin-top:95px;--preview:#fff}
 .tone-ink,.tone-lilac{--preview:#111}.tone-rose{--preview:#f8f3f8}.tone-sand{--preview:#fdfdfd}
-.work-turn{display:grid;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
-.work-flipped .work-turn{transform:rotateY(180deg)}
-.work-face,.work-reverse{grid-area:1/1;backface-visibility:hidden;border-radius:28px;border:1px solid #ffffffdc;background:linear-gradient(140deg,#ffffffad,#ffffff36);box-shadow:inset 0 1px 0 #fff,0 10px 32px #4253470a;overflow:hidden}
+.work-turn{display:grid;perspective:1600px}
+/* Turn to the edge, then reveal the other face. Neither canvas nor iframe
+   ever rotates backwards, avoiding a mirrored compositing flash on mobile. */
+.work-face,.work-reverse{grid-area:1/1;-webkit-backface-visibility:hidden;backface-visibility:hidden;border-radius:28px;border:1px solid #ffffffdc;background:linear-gradient(140deg,#ffffffad,#ffffff36);box-shadow:inset 0 1px 0 #fff,0 10px 32px #4253470a;overflow:hidden;transition:transform .24s ease-in,opacity 0s .24s}
+.work-face{transform:rotateY(0deg);opacity:1;transition-timing-function:ease-out,linear;transition-delay:.24s,.24s}
+.work-flipped .work-face{transform:rotateY(90deg);opacity:0;transition-timing-function:ease-in,linear;transition-delay:0s,.24s}
+.work-flipped .work-reverse{transform:rotateY(0deg);opacity:1;transition-timing-function:ease-out,linear;transition-delay:.24s,.24s}
 .work-preview{position:relative;display:block;width:calc(100% - 20px);aspect-ratio:1.45;height:auto;margin:10px;padding:0;border-radius:20px;overflow:hidden;background:var(--preview);cursor:pointer;isolation:isolate}
 .work-preview .motion-canvas,.work-preview .motion-frame{position:absolute;inset:0;display:block;width:100%;height:100%;border:0;pointer-events:none;border-radius:0}
 .work-card-meta{display:flex;gap:16px;justify-content:space-between;align-items:center;padding:10px 22px 22px;min-height:100px}
@@ -17,7 +21,7 @@
 .work-card h3{font-size:22px;line-height:1.15;letter-spacing:-.7px;font-weight:500;margin:6px 0 0}
 .work-story{width:38px;height:38px;min-width:38px;border-radius:50%;font-size:23px;font-weight:300;color:#56645a;background:#ffffff80;border:1px solid white}
 .work-story:hover{background:white}
-.work-reverse{transform:rotateY(180deg);padding:26px;display:flex;flex-direction:column;gap:12px;background:linear-gradient(140deg,#f9fcf7,#e5ece2)}
+.work-reverse{transform:rotateY(-90deg);opacity:0;padding:26px;display:flex;flex-direction:column;gap:12px;background:linear-gradient(140deg,#f9fcf7,#e5ece2)}
 .work-reverse h3{font-size:27px;max-width:360px}
 .work-reverse p{font-size:16px;line-height:1.45;margin:0}
 .work-reverse .work-question{font-size:19px;line-height:1.3;margin-top:8px}
@@ -36,6 +40,6 @@
  .work-reverse p{font-size:15px}
  .work-reverse .work-question{font-size:17px}
 }
-@media(prefers-reduced-motion:reduce){.work-turn{transition:none}}
+@media(prefers-reduced-motion:reduce){.work-face,.work-reverse{transition:none}}
 
 .work-face,.work-reverse{cursor:pointer}.work-reverse{touch-action:pan-y}
