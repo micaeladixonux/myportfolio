@@ -1,0 +1,149 @@
+{
+  "fileKey": "LJgzhekMhPehrGMRe5qfr2",
+  "assets": [
+    {
+      "file": "sparkles-imgLayer1.svg",
+      "node": "7241:6861",
+      "bytes": 2403,
+      "width": "181",
+      "height": "181",
+      "viewBox": "0 0 181 181"
+    },
+    {
+      "file": "crystal-ball-imgLayer1.svg",
+      "node": "7241:7017",
+      "bytes": 6282,
+      "width": "158",
+      "height": "195",
+      "viewBox": "0 0 158 195"
+    },
+    {
+      "file": "image-imgLayer1.svg",
+      "node": "7241:7028",
+      "bytes": 2286,
+      "width": "181",
+      "height": "181",
+      "viewBox": "0 0 181 181"
+    },
+    {
+      "file": "stickers-imgGroup.svg",
+      "node": "7241:7036",
+      "bytes": 3424,
+      "width": "111.736",
+      "height": "108.575",
+      "viewBox": "0 0 111.736 108.575"
+    },
+    {
+      "file": "stickers-imgVector.svg",
+      "node": "7241:7036",
+      "bytes": 561,
+      "width": "39.1837",
+      "height": "27.705",
+      "viewBox": "0 0 39.1837 27.705"
+    },
+    {
+      "file": "stickers-imgVector1.svg",
+      "node": "7241:7036",
+      "bytes": 884,
+      "width": "99.3409",
+      "height": "99.2051",
+      "viewBox": "0 0 99.3409 99.2051"
+    },
+    {
+      "file": "stickers-imgVector2.svg",
+      "node": "7241:7036",
+      "bytes": 722,
+      "width": "81.3449",
+      "height": "81.2344",
+      "viewBox": "0 0 81.3449 81.2344"
+    },
+    {
+      "file": "stickers-imgGroup1.svg",
+      "node": "7241:7036",
+      "bytes": 2311,
+      "width": "61.2183",
+      "height": "61.2772",
+      "viewBox": "0 0 61.2183 61.2772"
+    },
+    {
+      "file": "stickers-imgGroup2.svg",
+      "node": "7241:7036",
+      "bytes": 2574,
+      "width": "96.0336",
+      "height": "90.4041",
+      "viewBox": "0 0 96.0336 90.4041"
+    },
+    {
+      "file": "text-imgLayer1.svg",
+      "node": "7241:7054",
+      "bytes": 3608,
+      "width": "181",
+      "height": "181",
+      "viewBox": "0 0 181 181"
+    },
+    {
+      "file": "megaphone-imgGroup.svg",
+      "node": "7241:7059",
+      "bytes": 2739,
+      "width": "145.499",
+      "height": "150.545",
+      "viewBox": "0 0 145.499 150.545"
+    },
+    {
+      "file": "megaphone-imgVector.svg",
+      "node": "7241:7059",
+      "bytes": 792,
+      "width": "31.9591",
+      "height": "24.0737",
+      "viewBox": "0 0 31.9591 24.0737"
+    },
+    {
+      "file": "megaphone-imgVector1.svg",
+      "node": "7241:7059",
+      "bytes": 785,
+      "width": "20.366",
+      "height": "28.7478",
+      "viewBox": "0 0 20.366 28.7478"
+    },
+    {
+      "file": "megaphone-imgVector2.svg",
+      "node": "7241:7059",
+      "bytes": 791,
+      "width": "32.1163",
+      "height": "11.5819",
+      "viewBox": "0 0 32.1163 11.5819"
+    },
+    {
+      "file": "megaphone-imgVector3.svg",
+      "node": "7241:7059",
+      "bytes": 412,
+      "width": "39.322",
+      "height": "35.0214",
+      "viewBox": "0 0 39.322 35.0214"
+    },
+    {
+      "file": "megaphone-imgVector4.svg",
+      "node": "7241:7059",
+      "bytes": 351,
+      "width": "87.6781",
+      "height": "62.1259",
+      "viewBox": "0 0 87.6781 62.1259"
+    },
+    {
+      "file": "megaphone-imgVector5.svg",
+      "node": "7241:7059",
+      "bytes": 418,
+      "width": "48.4244",
+      "height": "56.925",
+      "viewBox": "0 0 48.4244 56.925"
+    },
+    {
+      "file": "video-imgLayer1.svg",
+      "node": "7241:7078",
+      "bytes": 5324,
+      "width": "181",
+      "height": "181",
+      "viewBox": "0 0 181 181"
+    }
+  ]
+}

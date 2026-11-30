@@ -1,5 +1,3 @@
-<!-- BEGIN:nextjs-agent-rules -->
-# This is NOT the Next.js you know
+# Portfolio production
 
-This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` before writing any code. Heed deprecation notices.
-<!-- END:nextjs-agent-rules -->
+This checkout owns micaeladixon.com only. Its production site is buildless HTML/CSS/JavaScript in `dist/`, deployed to the existing Cloudflare Pages project `portfolio-2026`. Do not add a framework build to publish it. Preserve all bundled assets and the four embedded work players. Use the `portfolio-refresh` preview branch before production. Keep domain email DNS records unchanged. GitHub pushes do not automatically deploy this Direct Upload project.

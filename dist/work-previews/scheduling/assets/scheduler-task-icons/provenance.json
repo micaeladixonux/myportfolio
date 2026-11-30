@@ -1,0 +1,33 @@
+{
+  "fileKey": "LJgzhekMhPehrGMRe5qfr2",
+  "assets": [
+    {
+      "file": "charts.svg",
+      "node": "2748:2128",
+      "width": "24",
+      "height": "24",
+      "bytes": 2674
+    },
+    {
+      "file": "campaign.svg",
+      "node": "2682:4433",
+      "width": "24",
+      "height": "24",
+      "bytes": 2186
+    },
+    {
+      "file": "image.svg",
+      "node": "2682:4273",
+      "width": "24",
+      "height": "24",
+      "bytes": 1409
+    },
+    {
+      "file": "ideas.svg",
+      "node": "2782:5754",
+      "width": "24",
+      "height": "24",
+      "bytes": 1787
+    }
+  ]
+}

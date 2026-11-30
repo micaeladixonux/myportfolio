@@ -1,0 +1,35 @@
+/* One quiet typographic voice for the home identity. */
+.home-identity .wordmark,.home-identity .credential{font-family:var(--font);font-size:14px;font-weight:400;line-height:1.35;letter-spacing:-.15px;color:#757d72}
+.paper>.hover-texture{inset:0;z-index:3;opacity:.9;border-radius:inherit;pointer-events:none}
+.voice-dock>.voice-control{display:grid;place-items:center;width:38px;height:38px;color:#f2edf3}
+.voice-control svg{display:block;width:22px;height:22px;flex-shrink:0}
+/* Filter only the face media, keeping 3D card transforms independent. */
+.curated-gallery .gallery-front .agent-demo,.curated-gallery .gallery-front>video,.curated-gallery .gallery-front>img{filter:grayscale(1);transition:filter .45s ease}
+.curated-gallery .gallery-front:hover .agent-demo,.curated-gallery .gallery-front:focus-visible .agent-demo,.curated-gallery .gallery-front:hover>video,.curated-gallery .gallery-front:focus-visible>video,.curated-gallery .gallery-front:hover>img,.curated-gallery .gallery-front:focus-visible>img{filter:grayscale(0)}
+.curated-gallery .gallery-caption{display:block;min-height:44px}
+.curated-gallery .gallery-caption small{display:block;font:12px var(--font);color:var(--muted);margin-top:5px}
+.talk-gallery{margin-top:30px}
+.talk-card .gallery-front{padding:10px}
+.talk-card .talk-photo{width:100%;height:auto;display:block;object-fit:contain;background:transparent;border-radius:14px}
+.talk-card .gallery-caption{display:block;margin:15px 5px 8px;min-height:65px}
+.talk-card .gallery-caption>span{font:19px/1.15 var(--font);letter-spacing:-.4px;color:var(--ink)}
+.talk-card .gallery-caption small{display:block;font:13px var(--font);line-height:1.4;letter-spacing:0;color:var(--muted);margin-top:9px}
+.talk-card .gallery-back p{font-size:16px;line-height:1.5}
+.talk-card .talk-recording{font-size:14px;text-decoration:underline;text-underline-offset:4px;margin-bottom:22px}
+.talk-card .gallery-back .tiny{font-size:12px}
+@media(max-width:1050px){.home-identity .wordmark,.home-identity .credential{font-size:14px}.home-identity .credential{margin-top:-10px}}
+@media(max-width:650px){.home-identity .wordmark,.home-identity .credential{font-size:12px;letter-spacing:0}.home-identity{gap:17px}.home-identity .credential{max-width:230px}.talk-card .gallery-back h3{font-size:25px}.talk-card .gallery-back p{font-size:16px}}
+@media(hover:none){.curated-gallery .gallery-front:focus .agent-demo{filter:grayscale(0)}}
+@media(prefers-reduced-motion:reduce){.curated-gallery .gallery-front .agent-demo{transition:none}}
+.talk-card .flip-hint,.curated-gallery .flip-hint{top:38%;bottom:auto}
+
+/* Keep the name and role together as one compact signature. */
+.home-identity{grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:18px}
+.home-identity .identity-name{min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:5px}
+.home-identity .wordmark{font-size:16px;line-height:1.25}
+.home-identity .credential{font-size:12px;line-height:1.4;letter-spacing:0;margin:0;white-space:normal;max-width:none}
+.home-identity .header-right{grid-column:2;grid-row:1;align-self:start}
+.recording-card .media-glyph svg{display:block;shape-rendering:crispEdges;image-rendering:pixelated}
+.recording-card:hover .media-glyph,.recording-card:focus-within .media-glyph{transform:translateY(-3px)}
+@media(min-width:1051px){.paper{padding-top:92px}}
+@media(max-width:650px){.home-identity .wordmark{font-size:14px}.home-identity .credential{font-size:11px}.home-identity .identity-name{gap:4px}.home-identity .header-right>a{font-size:12px}}

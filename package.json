@@ -1,24 +1,10 @@
 {
-  "name": "portfolio",
-  "version": "0.1.0",
+  "name": "micaela-dixon-portfolio",
   "private": true,
+  "type": "module",
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start"
-  },
-  "dependencies": {
-    "framer-motion": "^12.38.0",
-    "next": "16.2.4",
-    "react": "19.2.4",
-    "react-dom": "19.2.4"
-  },
-  "devDependencies": {
-    "@tailwindcss/postcss": "^4",
-    "@types/node": "^20",
-    "@types/react": "^19",
-    "@types/react-dom": "^19",
-    "tailwindcss": "^4",
-    "typescript": "^5"
+    "dev": "python3 -m http.server 4173 --bind 127.0.0.1 --directory dist",
+    "deploy:preview": "npx wrangler@4.169.1 pages deploy dist --project-name portfolio-2026 --branch portfolio-refresh",
+    "deploy": "npx wrangler@4.169.1 pages deploy dist --project-name portfolio-2026 --branch main"
   }
 }

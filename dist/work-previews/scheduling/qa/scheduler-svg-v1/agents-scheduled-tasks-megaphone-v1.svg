@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="76" height="76" viewBox="0 0 76 76" fill="none"><title>Megaphone</title><g transform="translate(7.4 9.44) scale(0.34)" style="isolation:isolate"><g transform="translate(-3.78 17.4552)"><g id="megaphone-0-Group">
+<path id="megaphone-0-Vector" d="M78.2774 104.507L112.496 127.801C119.739 132.732 119.755 143.403 112.528 148.367C108.296 151.268 102.733 151.268 98.5011 148.382L43.3932 110.866" fill="url(#megaphone-0-paint0_linear_0_10)" />
+<path id="megaphone-0-Vector_2" d="M8.01647 85.4291L24.0494 74.4461L54.2344 118.55L38.2014 129.533C33.7813 132.561 27.7225 131.427 24.696 127.005L5.48899 98.9407C2.46243 94.5185 3.59629 88.457 8.01647 85.4291Z" fill="url(#megaphone-0-paint1_linear_0_10)" />
+<g id="megaphone-0-Group_2">
+<path id="megaphone-0-Vector_3" d="M24.0413 74.4433L54.2341 118.556L126.634 99.6077L67.8803 13.7604L24.0413 74.4433Z" fill="url(#megaphone-0-paint2_linear_0_10)" />
+<path id="megaphone-0-Vector_4" d="M74.9015 4.04031L67.8803 13.7604L126.634 99.6077L138.235 96.5791C144.749 94.8824 147.586 87.2396 143.798 81.6898L90.7984 4.23059C86.9945 -1.3192 78.848 -1.4302 74.9015 4.02445V4.04031Z" fill="url(#megaphone-0-paint3_linear_0_10)" />
+<path id="megaphone-0-Vector_5" d="M74.9015 4.04031L67.8803 13.7604L126.634 99.6077L138.235 96.5791C144.749 94.8824 147.586 87.2396 143.798 81.6898L90.7984 4.23059C86.9945 -1.3192 78.848 -1.4302 74.9015 4.02445V4.04031Z" fill="url(#megaphone-0-paint4_linear_0_10)" />
+</g>
+<path id="megaphone-0-Vector_6" d="M103.24 22.418C113.653 20.0078 124.922 24.0037 131.325 33.359C137.728 42.7144 137.363 54.6861 131.357 63.5182" fill="url(#megaphone-0-paint5_linear_0_10)" />
+</g>
+<defs>
+<linearGradient id="megaphone-0-paint0_linear_0_10" x1="68.5935" y1="98.466" x2="91.6554" y2="145.33" gradientUnits="userSpaceOnUse">
+<stop stop-color="#6E0961" />
+<stop offset="1" stop-color="#C209C1" />
+</linearGradient>
+<linearGradient id="megaphone-0-paint1_linear_0_10" x1="-2.77374" y1="63.3865" x2="34.0979" y2="114.064" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FF34F9" />
+<stop offset="1" stop-color="#C209C1" />
+</linearGradient>
+<linearGradient id="megaphone-0-paint2_linear_0_10" x1="60.0983" y1="45.5527" x2="88.9197" y2="123.907" gradientUnits="userSpaceOnUse">
+<stop stop-color="white" />
+<stop offset="1" stop-color="#F517F4" />
+</linearGradient>
+<linearGradient id="megaphone-0-paint3_linear_0_10" x1="75.5989" y1="6.35536" x2="112.471" y2="57.0485" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FF34F9" />
+<stop offset="1" stop-color="#C209C1" />
+</linearGradient>
+<linearGradient id="megaphone-0-paint4_linear_0_10" x1="75.5989" y1="6.35536" x2="112.471" y2="57.0485" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FF34F9" />
+<stop offset="1" stop-color="#C209C1" />
+</linearGradient>
+<linearGradient id="megaphone-0-paint5_linear_0_10" x1="136.032" y1="29.0302" x2="109.159" y2="48.9976" gradientUnits="userSpaceOnUse">
+<stop stop-color="white" />
+<stop offset="1" stop-color="#F517F4" />
+</linearGradient>
+</defs>
+</g><g transform="translate(139.446 20.3448)"><path id="megaphone-1-Vector" d="M3.47447 24.0737C2.36502 24.0737 1.28728 23.5504 0.605761 22.5673C-0.471988 20.9817 -0.0757574 18.8252 1.50917 17.747L26.5351 0.606039C28.1201 -0.472205 30.2756 -0.0757922 31.3533 1.50986C32.4311 3.09552 32.0348 5.252 30.4499 6.33025L5.42394 23.4712C4.82166 23.8834 4.14014 24.0737 3.47447 24.0737Z" fill="url(#megaphone-1-paint0_linear_0_9)" />
+<defs>
+<linearGradient id="megaphone-1-paint0_linear_0_9" x1="0.00348925" y1="12.0227" x2="31.9714" y2="12.0227" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FBA2FB" stop-opacity="0" />
+<stop offset="1" stop-color="#FBA2FB" />
+</linearGradient>
+</defs>
+</g><g transform="translate(122.418 0)"><path id="megaphone-2-Vector" d="M3.47086 28.7478C2.85274 28.7478 2.21877 28.5734 1.6482 28.2245C0.0157221 27.2255 -0.491453 25.0849 0.5229 23.4517L13.9472 1.64895C14.9457 0.0157302 17.0854 -0.491679 18.7179 0.523139C20.3503 1.5221 20.8575 3.66273 19.8431 5.29596L6.41883 27.0987C5.76901 28.1611 4.62786 28.7478 3.47086 28.7478Z" fill="url(#megaphone-2-paint0_linear_0_7)" />
+<defs>
+<linearGradient id="megaphone-2-paint0_linear_0_7" x1="0.0157231" y1="14.3659" x2="20.382" y2="14.3659" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FBA2FB" stop-opacity="0" />
+<stop offset="1" stop-color="#FBA2FB" />
+</linearGradient>
+</defs>
+</g><g transform="translate(147.87 54.3648)"><path id="megaphone-3-Vector" d="M3.46589 11.5819C1.83342 11.5819 0.375286 10.4085 0.0583009 8.74353C-0.290383 6.8566 0.961709 5.04896 2.83192 4.70011L28.0164 0.0541479C29.9025 -0.278839 31.7093 0.957971 32.058 2.82904C32.4066 4.71597 31.1545 6.52361 29.2843 6.87246L4.09987 11.5184C3.89383 11.5501 3.67193 11.5819 3.46589 11.5819Z" fill="url(#megaphone-3-paint0_linear_0_6)" />
+<defs>
+<linearGradient id="megaphone-3-paint0_linear_0_6" x1="0.0107531" y1="5.79422" x2="32.1213" y2="5.79422" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FBA2FB" stop-opacity="0" />
+<stop offset="1" stop-color="#FBA2FB" />
+</linearGradient>
+</defs>
+</g><g transform="translate(11.124 113.669)" style="mix-blend-mode:multiply"><g id="megaphone-4-Vector" opacity="0.5" style="mix-blend-mode:multiply">
+<path d="M24.0433 0.0158478L0 16.4908L9.77899 30.7934C12.8062 35.2174 18.8606 36.359 23.2826 33.3146L39.322 22.326L24.0433 0V0.0158478Z" fill="#DBA5FF" />
+</g>
+</g><g transform="translate(35.172 73.8864)" style="mix-blend-mode:multiply"><g id="megaphone-5-Vector" opacity="0.5" style="mix-blend-mode:multiply">
+<path d="M0 39.7999L15.2787 62.1259L87.6781 43.1774L58.1192 0L0 39.7999Z" fill="#DBA5FF" />
+</g>
+</g><g transform="translate(93.312 60.1608)" style="mix-blend-mode:multiply"><g id="megaphone-6-Vector" opacity="0.5" style="mix-blend-mode:multiply">
+<path d="M46.7078 38.9912L20.0335 0L0 13.7318L29.5589 56.925L41.1605 53.8964C47.6746 52.1997 50.5116 44.5569 46.7236 39.0071L46.7078 38.9912Z" fill="#DBA5FF" />
+</g>
+</g></g></svg>
