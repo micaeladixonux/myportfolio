@@ -36,3 +36,4 @@ This fix was checked in browser viewports, not on a physical iPhone.
 - [x] Check desktop and 390×844 preview layouts; no horizontal overflow or overlap with the mobile menu.
 - [x] Push commit `b6fcf1d` and publish production `349096ae`; verify the new copy on micaeladixon.com after refresh.
 - [x] Refine both paragraphs into one shorter sentence retaining AI expertise, PM mindset, design/build/ship in code and PR/MR handoffs; check preview `d89282f7`, including mobile wrapping.
+- [x] Apply the user-selected final wording: “With AI expertise and a PM mindset, I design, build and ship in code, handing over PRs and MRs.”
