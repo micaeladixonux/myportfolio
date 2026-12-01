@@ -35,3 +35,4 @@ This fix was checked in browser viewports, not on a physical iPhone.
 - [x] Add the designer-who-builds-and-ships message, including pull request and merge request handoffs, beneath the existing home-page introduction.
 - [x] Check desktop and 390×844 preview layouts; no horizontal overflow or overlap with the mobile menu.
 - [x] Push commit `b6fcf1d` and publish production `349096ae`; verify the new copy on micaeladixon.com after refresh.
+- [x] Refine both paragraphs into one shorter sentence retaining AI expertise, PM mindset, design/build/ship in code and PR/MR handoffs; check preview `d89282f7`, including mobile wrapping.
