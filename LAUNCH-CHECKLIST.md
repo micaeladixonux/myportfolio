@@ -29,3 +29,9 @@ Future updates: edit this repository, deploy a preview with `npm run deploy:prev
 - [x] Verify versioned preview `c887a519`, publish production `93fa44bd`, and confirm the returning live browser loads the new assets. Sample 20 live mobile transition frames: no mirrored or overlapping faces; tap-to-return works.
 
 This fix was checked in browser viewports, not on a physical iPhone.
+
+## Code delivery positioning — 1 December 2026
+
+- [x] Add the designer-who-builds-and-ships message, including pull request and merge request handoffs, beneath the existing home-page introduction.
+- [x] Check desktop and 390×844 preview layouts; no horizontal overflow or overlap with the mobile menu.
+- [x] Push commit `b6fcf1d` and publish production `349096ae`; verify the new copy on micaeladixon.com after refresh.
