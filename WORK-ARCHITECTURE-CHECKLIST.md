@@ -53,3 +53,15 @@ Activation verification: 12 original screen states; video/photo/AI routes, caden
 - Source commit: `9626340` — Build six-case Work page and expand Activation journeys.
 - Public checks: six cases, Activation topic (2 cases / 3 interactions), case opening, original AI intent → content → context → AI Playground, filtered return, and resetting to all six cards passed.
 - Production remains on approved release `f053ea5`; no main deployment or DNS change.
+
+## Printed Work navigation and liquid surfaces — 7 December 2026
+
+- [x] Restore Work printing from the home navigation.
+- [x] Open the full Work page only when the printed preview is selected; keep the preview on mobile too.
+- [x] Add a shared glass material to page controls, cards and decision panels.
+- [x] Add sliding selection highlights, pointer reflections, chapter position/progress and decision transitions.
+- [x] Keep original prototype styling and interactions inside their existing players.
+- [x] Check desktop/mobile printing, navigation and selection controls; audit reduced-motion guards.
+- [ ] Deploy and verify this review preview; production stays unchanged.
+
+Verification for this revision: desktop and 390px Work printing stays on home until the real card link is selected. Work toggle and flip/Escape return pass; rounded faces retain their original transform/opacity timing and no wrapper backdrop. Activation keyboard focus/selection, Carbon dataset decision and Shared Albums native AI edit entry pass. AI Agents, Marketing Studio, Scheduling and Shared Albums fit 390px without horizontal overflow. Original in-page Carbon product UI is excluded from glass decoration. All 137 main-page local references resolve; authored JavaScript and whitespace checks pass. Reduced motion disables moving highlights and decision transitions; reduced transparency has an opaque fallback.

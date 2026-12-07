@@ -72,8 +72,9 @@ function positionCard(card, id) {
  card.style.setProperty('--turn', sections[id].turn + 'deg');
 }
 function makeCard(id) {
- const card = document.createElement('button');
- card.type = 'button'; card.className = 'print-card'; card.dataset.section = id;
+ const card = document.createElement(id === 'work' ? 'a' : 'button');
+ if(id === 'work') { card.href = '/work/'; card.draggable = false; } else card.type = 'button';
+ card.className = 'print-card'; card.dataset.section = id;
  card.setAttribute('aria-label', 'Open ' + sections[id].title); card.innerHTML = cardFace(id);
  card.style.zIndex = ++zIndex; positionCard(card, id); board.append(card); cards.set(id,card);
  attachDrag(card, id);
@@ -101,10 +102,10 @@ function attachDrag(card,id) {
  });
  function end(e) { if (!start) return; suppressClick=dragged; start=null; card.classList.remove('dragging'); if(card.hasPointerCapture(e.pointerId))card.releasePointerCapture(e.pointerId); }
  card.addEventListener('pointerup',end); card.addEventListener('pointercancel',end);
- card.addEventListener('click', e => { if (suppressClick && e.detail !== 0) { suppressClick=false; return; } openSection(id); });
+ card.addEventListener('click', e => { if (suppressClick && e.detail !== 0) { suppressClick=false; e.preventDefault(); return; } if(id !== 'work')openSection(id); });
 }
 async function enqueuePrint(id) {
- if (cards.has(id)) { openSection(id); return; }
+ if (cards.has(id)) { if(id === 'work')cards.get(id).focus({preventScroll:true}); else openSection(id); return; }
  if (pending.has(id)) return;
  pending.add(id); printQueue.push(id);
  document.querySelectorAll('[data-print="' + id + '"]').forEach(b => { b.disabled=true; });
@@ -134,13 +135,14 @@ async function drainPrintQueue() {
      } else printer?.hidePaper();
      pending.delete(id); document.querySelectorAll('[data-print="'+id+'"]').forEach(b=>b.disabled=false);
      status.textContent=sections[id].title+' is ready. Click the print.';
-     if(mobileHome.matches&&mobileDestination===id){mobileDestination='';openSection(id);}
+     if(id==='work'){card.focus({preventScroll:true});}
+     else if(mobileHome.matches&&mobileDestination===id){mobileDestination='';openSection(id);}
    }
  } finally {
    printing=false; clearButton.disabled=false; printWrap.classList.remove('is-printing');
  }
 }
-document.querySelectorAll('[data-print]').forEach(b=>b.addEventListener('click',()=>{if(mobileHome.matches)mobileDestination=b.dataset.print;enqueuePrint(b.dataset.print);}));
+document.querySelectorAll('[data-print]').forEach(b=>b.addEventListener('click',()=>{if(mobileHome.matches&&b.dataset.print!=='work')mobileDestination=b.dataset.print;enqueuePrint(b.dataset.print);}));
 clearButton.addEventListener('click',()=>{
  if(printing)return; cards.forEach(c=>c.remove());cards.clear();clearButton.hidden=true;document.querySelector('#board-hint').hidden=true;
  document.querySelectorAll('.is-printed').forEach(b=>{b.classList.remove('is-printed');const icon=b.querySelector('.menu-icon');if(icon)icon.textContent='＋';});

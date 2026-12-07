@@ -1,0 +1,77 @@
+/* Portfolio chrome only. Original product interfaces stay inside their players. */
+.portfolio-liquid {
+  --glass-ease: cubic-bezier(.2,.8,.2,1);
+  --glass-edge: rgba(255,255,255,.95);
+  background: radial-gradient(ellipse at 12% 4%,#fff 0,transparent 35%),radial-gradient(ellipse at 88% 40%,#e5e7eb85 0,transparent 44%),#f5f5f7;
+  background-attachment: fixed;
+}
+.portfolio-liquid .liquid-surface,
+.portfolio-liquid .liquid-note {
+  background: radial-gradient(380px circle at var(--glass-x,20%) var(--glass-y,0%),#ffffffc9,transparent 75%),linear-gradient(135deg,#ffffff91,#ffffff38);
+  border: 1px solid var(--glass-edge);
+  box-shadow: inset 0 1px 1px #fff,inset 0 -1px 1px #d2d5dc45,0 12px 35px #24273506;
+  -webkit-backdrop-filter: blur(16px) saturate(125%);
+  backdrop-filter: blur(16px) saturate(125%);
+  transition: border-color .3s,box-shadow .4s var(--glass-ease);
+}
+.portfolio-liquid .liquid-surface:hover {box-shadow:inset 0 1px 1px #fff,inset 0 -1px 1px #d2d5dc60,0 16px 40px #2427350b}
+.portfolio-liquid .liquid-note {border-radius:25px;padding:25px;min-width:0}
+.portfolio-liquid .liquid-note h3 {text-wrap:balance}
+.portfolio-liquid .decision-copy.wide-copy {padding:30px}
+.portfolio-liquid :is(.hero-art,.hero-demo,.hero-visual,.native-window,.product-window,.campaign-player,.player-frame,.detail-media) {
+  border-color:#ffffffd9;
+  box-shadow:0 2px 5px #272a3506,0 24px 65px #272a3512,0 0 0 5px #ffffff40;
+}
+.portfolio-liquid :is(.statement-section,.interlude) {background:linear-gradient(120deg,#ffffff70,#e9eaee65,#ffffff80);border-block:1px solid #ffffffbf}
+.portfolio-liquid .liquid-chapters,
+.portfolio-liquid .browse-controls {
+  background:linear-gradient(135deg,#ffffffbd,#f0f1f4a8);
+  border-block:1px solid #ffffffed;
+  box-shadow:0 8px 28px #30334007,inset 0 1px 0 #fff;
+  -webkit-backdrop-filter:blur(26px) saturate(150%);
+  backdrop-filter:blur(26px) saturate(150%);
+}
+.portfolio-liquid .liquid-chapters>.wrap {padding-block:8px;gap:8px;align-items:center}
+.portfolio-liquid .liquid-chapters a {position:relative;z-index:1;padding:13px 16px;border:0;border-radius:30px;line-height:1.3;transition:color .25s;color:#74747c}
+.portfolio-liquid .liquid-chapters a[aria-current] {color:#25252b}
+.portfolio-liquid .liquid-chapters a[aria-current]::after {display:none}
+.liquid-chapters::after {content:'';position:absolute;bottom:0;left:0;height:2px;width:100%;background:linear-gradient(90deg,#a9abb6,#d2d3da);transform:scaleX(var(--reading-progress,0));transform-origin:left;pointer-events:none}
+.portfolio-liquid .liquid-tabs {position:relative;isolation:isolate}
+.portfolio-liquid :is(.view-toggle,.journey-switch,.concept-switch,.variant-control>div).liquid-tabs {background:#dfe1e761;border:1px solid #ffffffd9;box-shadow:inset 0 1px 4px #777c8a0b;padding:5px;border-radius:30px}
+.portfolio-liquid .liquid-tabs>button,
+.portfolio-liquid .liquid-tabs>a {position:relative;z-index:1;transition:color .25s,background .25s;min-height:40px}
+.portfolio-liquid .liquid-tabs>button[aria-selected=true],
+.portfolio-liquid .liquid-tabs>button[aria-pressed=true] {background:transparent;border-color:transparent;box-shadow:none;color:#25252b}
+.portfolio-liquid .liquid-tabs>button[aria-selected=true] span {color:#44444c}
+.portfolio-liquid .liquid-tabs>button:hover {background:#ffffff45;color:#25252b}
+.liquid-selection {position:absolute!important;inset:0 auto auto 0;pointer-events:none;z-index:0!important;border:1px solid #fff;border-radius:var(--selection-radius,24px);background:linear-gradient(150deg,#fffffff2,#ffffff85);box-shadow:inset 0 1px 2px #fff,inset 0 -1px 1px #d6d9e080,0 4px 10px #5055660d;transition:transform .46s var(--glass-ease),width .46s var(--glass-ease),height .46s var(--glass-ease),opacity .15s;opacity:0}
+.portfolio-liquid .liquid-control {background:radial-gradient(100px circle at var(--glass-x,30%) var(--glass-y,0%),#fff,transparent),linear-gradient(135deg,#ffffffb8,#ffffff50);border:1px solid #fff;box-shadow:inset 0 1px 1px #fff,0 3px 12px #34374608;border-radius:99px;color:#54545d;transition:box-shadow .25s,background .25s,scale .25s var(--glass-ease)}
+.portfolio-liquid .liquid-control:hover {box-shadow:inset 0 1px 1px #fff,0 5px 18px #34374612;color:#25252b}
+.portfolio-liquid .liquid-control:active {scale:.97}
+.portfolio-liquid .liquid-control:disabled {opacity:.4}
+.portfolio-liquid :is(.prototype-controls,.campaign-controls,.media-controls,.window-caption) button.liquid-control {padding:9px 15px;min-height:36px}
+.portfolio-liquid .case-topics a.liquid-control {padding:7px 13px}
+.portfolio-liquid .topic-row button[aria-pressed=true] {background:linear-gradient(140deg,#ffffffed,#e3e4eabf);border-color:#fff;color:#25252b;box-shadow:inset 0 1px 1px #fff,0 3px 8px #3437460c}
+.portfolio-liquid .project-link {transition:box-shadow .4s var(--glass-ease),translate .4s var(--glass-ease)}
+@media(hover:hover) and (pointer:fine) {.portfolio-liquid .project-link:hover {translate:0 -4px}}
+@media(max-width:700px) {
+  .portfolio-liquid {background-attachment:scroll}
+  .portfolio-liquid .liquid-chapters>.wrap {width:100%;padding-inline:12px;gap:5px}
+  .portfolio-liquid .liquid-chapters a {padding:12px 13px;min-height:40px;display:flex;align-items:center}
+  .portfolio-liquid .liquid-note {padding:21px 19px;border-radius:22px}
+  .portfolio-liquid .liquid-tabs>button {min-height:44px}
+  .portfolio-liquid .liquid-surface,.portfolio-liquid .liquid-note {backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+}
+@media(prefers-reduced-motion:reduce) {
+  .portfolio-liquid .liquid-selection,.portfolio-liquid .liquid-control,.portfolio-liquid .project-link {transition:none!important}
+  .portfolio-liquid .project-link:hover {translate:none}
+}
+@media(prefers-reduced-transparency:reduce) {
+  .portfolio-liquid .liquid-surface,.portfolio-liquid .liquid-note,.portfolio-liquid .liquid-control,.portfolio-liquid .liquid-chapters,.portfolio-liquid .browse-controls {background:#f8f8fa;backdrop-filter:none;-webkit-backdrop-filter:none}
+}
+
+.portfolio-liquid .site-header :is(.back,.back-link).liquid-control{padding:10px 16px;min-height:40px}
+
+/* Paint the existing rounded faces without flattening the 3D flip wrapper. */
+.portfolio-liquid .liquid-card :is(.work-face,.work-reverse){background:radial-gradient(380px circle at var(--glass-x,20%) var(--glass-y,0%),#ffffffd9,transparent 75%),linear-gradient(135deg,#ffffffb8,#f2f3f77a);border-color:#fff;box-shadow:inset 0 1px 1px #fff,0 12px 35px #24273508}
+.portfolio-liquid .project-link:hover{transform:none}
