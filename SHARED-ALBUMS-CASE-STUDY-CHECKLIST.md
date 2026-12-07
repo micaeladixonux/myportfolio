@@ -50,7 +50,7 @@
 ## Deliberate limits / review next
 
 - [ ] Micaela reviews the first narrative/interaction selection before production publication.
-- [ ] Root owns combined preview deployment and any eventual production release; this agent made no commit or deployment.
+- [x] Root deployed the combined review preview: https://3ba72653.portfolio-2026-62m.pages.dev/work/shared-albums/ . Production awaits review.
 - [ ] Invitation/onboarding/research concepts are described, not yet rebuilt as additional full native flows. A later extension can use separately verified source states.
 - [ ] Generation is a prepared local before/result demonstration, not live AI inference. Other original sample photos remain source-resolution thumbnails.
 - [ ] Full host editor, account, printing, cloud storage and payment services are outside the portfolio prototype.

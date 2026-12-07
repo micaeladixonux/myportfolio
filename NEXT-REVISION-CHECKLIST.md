@@ -82,4 +82,15 @@ The original Figma text fields, placeholder menu selections and secondary librar
 - [x] Build a standalone case study with the original interactive prototype and individual interaction breakdowns.
 - [x] Replace “Make it together. Make it yours.” with the fuller Shared Albums project and link its case study.
 - [x] Verify source fidelity, responsive layout, keyboard controls, motion and gallery return.
-- [ ] Deploy the integrated review preview; production remains pending Micaela's review.
+- [x] Deploy the integrated review preview; production remains pending Micaela's review.
+
+## Combined Carbon and Shared Albums review
+
+Preview: https://3ba72653.portfolio-2026-62m.pages.dev/
+
+- Shared Albums: https://3ba72653.portfolio-2026-62m.pages.dev/work/shared-albums/
+- Repaired Carbon prototype: https://3ba72653.portfolio-2026-62m.pages.dev/work/carbon-instincts/#prototype
+- Implementation commit: `520ed39`.
+- Verified the deployed native Shared Albums player, decision navigation and original local image loading. Deployed gallery scripts point to the replacement native card and case route; deployed Carbon script points to the corrected Figma copy.
+- Desktop/mobile interactions, gallery loop/pause, and case return were tested before deployment. JavaScript syntax, authored-source whitespace checks and all 12 local references in the new HTML/CSS pass. Generated third-party JavaScript contains upstream CSS-string whitespace; it was not manually rewritten.
+- Production remains at the approved release. Shared Albums uses local sample state and prepared generation output; host account/editor services are outside this demo. Carbon's static source controls are listed in its interaction audit.
