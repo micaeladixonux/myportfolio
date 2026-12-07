@@ -47,12 +47,24 @@
 - [x] Source player browser console showed no application error during native save/comment checks.
 - [x] Final bundle audit: no source maps, env files, production Picsart API strings, internal Slack/GitLab links or credential markers in public output. Native demo uses local fixtures and CSP blocks outside connections.
 
+## Full native journey revision
+
+- [x] Identify why the first player felt incomplete: its wrapper bypassed the original Layout, Header, onboarding, Cupid’s Edits and navigation.
+- [x] Locate original Cupid creation, loading, invitation and tutorial animation assets in the source repository.
+- [x] Expand case decisions to onboarding, contribution, AI filters and comments; keep the hero focused on Cupid and the gallery card on AI editing.
+- [x] Queue case navigation until the native player signals readiness; make Restart reset both the player and selected decision.
+- [x] Restore the native app structure and complete creation, invitation, album and suggested-edit paths.
+- [x] Restore the verified filter rail, native generation, before/after review and save behaviour.
+- [x] Verify the original Cupid animation is visible and loops in the hero, and that gallery AI editing responds to shared play/pause.
+- [x] Check desktop and mobile product interactions, fonts, image quality and frame sizing.
+- [ ] Deploy a new review preview; retain the approved production release.
+
 ## Deliberate limits / review next
 
 - [ ] Micaela reviews the first narrative/interaction selection before production publication.
 - [x] Root deployed the combined review preview: https://3ba72653.portfolio-2026-62m.pages.dev/work/shared-albums/ . Production awaits review.
-- [ ] Invitation/onboarding/research concepts are described, not yet rebuilt as additional full native flows. A later extension can use separately verified source states.
-- [ ] Generation is a prepared local before/result demonstration, not live AI inference. Other original sample photos remain source-resolution thumbnails.
+- [x] Complete the native onboarding/invitation extension above. Research concepts remain concept breakdowns rather than claimed shipped alternatives.
+- [ ] Filter labels and source interaction states are verified. Distinct generation outputs for every filter and a matching Animate Me video still need original result assets. Current review/save uses the prepared source-screen photo pair, not live AI inference. Other original sample photos remain source-resolution thumbnails.
 - [ ] Full host editor, account, printing, cloud storage and payment services are outside the portfolio prototype.
 - [ ] No retention/revenue uplift is claimed; reliable comparable outcome evidence is still needed for such claims.
 

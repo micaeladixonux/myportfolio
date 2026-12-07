@@ -1,4 +1,3 @@
-import SourcePhoto from './source-photo';
 import { MutableRefObject } from 'react';
 
 import { useTranslator } from '@picsart/rc/services/localization';
@@ -7,7 +6,7 @@ import { TypographyT2 } from '@picsart/design-system/foundation/typography';
 import { ImageFrame } from '@picsart/design-system/components/ImageFrame';
 import { FontWeights } from '@picsart/design-system/foundation/fonts';
 import { Carousel } from '@picsart/design-system/components/Carousel';
-import { Image } from '@picsart/design-system/components/Image';
+import SourcePhoto from './source-photo';
 import { Text } from '@picsart/design-system/components/Text';
 
 import useGenerateAnimation from '@/components/Preview/components/Filters/hooks/useGenerateAnimation';
@@ -70,6 +69,13 @@ const Filters = ({
   return (
     <div className={classes.root}>
       <Carousel isMultiSlide hideArrows hidePagination>
+        <AnimateMe
+          defaultThumbnail={imageUrl}
+          selectedFilterId={selectedFilterId ?? ''}
+          filterState={filterState}
+          isGeneratingAnimation={isGeneratingAnimation}
+          handleGenerateAnimation={handleGenerateAnimation}
+        />
         {filters.map((filter) => (
           <ImageFrame
             key={filter.id}
@@ -77,7 +83,7 @@ const Filters = ({
             isInteractive
             isActive={selectedFilterId === filter.id}
             isDisabled={
-              filterState?.isGeneratingFilter || isGeneratingAnimation
+              imageId !== 'memory-0' || filterState?.isGeneratingFilter || isGeneratingAnimation
             }
             onClick={() => handleGenerateFilter(filter.id)}
           >

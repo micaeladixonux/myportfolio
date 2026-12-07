@@ -1,0 +1,10 @@
+export const fetchDriveFolders = async () => [];
+export const fetchDriveFolderFiles = async () => [];
+export const findDriveItemsByAttributes = async () => [];
+export const fetchDriveItem = async () => null;
+export const findDriveFolderIdByName = async () => null;
+export const createDriveFolder = async () => 'local-preview-folder';
+export const ensureDriveFolderIdByName = async () => 'local-preview-folder';
+export const updateDriveItemAttributes = async () => {};
+export const renameDriveItem = async () => {};
+export const deleteDriveItem = async () => {};

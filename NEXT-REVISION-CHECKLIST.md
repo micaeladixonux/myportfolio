@@ -94,3 +94,13 @@ Preview: https://3ba72653.portfolio-2026-62m.pages.dev/
 - Verified the deployed native Shared Albums player, decision navigation and original local image loading. Deployed gallery scripts point to the replacement native card and case route; deployed Carbon script points to the corrected Figma copy.
 - Desktop/mobile interactions, gallery loop/pause, and case return were tested before deployment. JavaScript syntax, authored-source whitespace checks and all 12 local references in the new HTML/CSS pass. Generated third-party JavaScript contains upstream CSS-string whitespace; it was not manually rewritten.
 - Production remains at the approved release. Shared Albums uses local sample state and prepared generation output; host account/editor services are outside this demo. Carbon's static source controls are listed in its interaction audit.
+
+## Shared Albums, scheduled work and campaign revision
+
+- [x] Restore Shared Albums Cupid onboarding, invitation, album navigation, filter UI and review/save flow. Distinct effect results and Animate Me still need verified original output assets; see the case checklist.
+- [x] Build scheduled work’s original interactive case: suggestion, review, management, receipts and discovery. Card framing now uses readable native close-ups; shared-clock pause/repeat verified.
+- [x] Add Marketing Studio / Google Ads Create a campaign popup as an interactive case with source-backed problem, decisions and testing. Original native popup, mobile review/footer and video-concept gallery verified.
+- [x] Remove the current collage/personalisation Swipe card from the gallery.
+- [x] Inspect the original Swipe to manifest design before considering its replacement case: final flow, original landing, validation, free/paid branches and moodboard confirmed. See `SWIPE-TO-MANIFEST-SOURCE-REVIEW.md`.
+- [x] Integrate and verify the completed native players on desktop/mobile; verify motion loops, pauses and resumes. Root checked scheduling New York/save/pause, campaign review/edit return, album creation/Cupid/filter save, and gallery navigation/return.
+- [ ] Deploy the combined review preview and share its link. Production stays on the approved release until review.

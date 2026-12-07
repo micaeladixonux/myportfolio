@@ -5,8 +5,41 @@ import fs from 'node:fs';
 const original='/Users/micaeladixon/Documents/ChatGPT/shared-albums-portfolio-source/src';
 const here=import.meta.dirname;
 const sourceAssets=JSON.parse(fs.readFileSync(path.join(here,'source-assets.json'),'utf8'));
-const localSourceAssets={name:'local-source-assets',enforce:'pre',transform(code,id){if(!id.includes('@picsart/design-system'))return;let result=code;for(const [url,local] of Object.entries(sourceAssets))result=result.split(url).join(local);return result===code?null:{code:result,map:null};}};
+const localSourceAssets={name:'local-source-assets',enforce:'pre',transform(code,id){if(!id.includes('@picsart/design-system')&&!id.includes('shared-albums-portfolio-source')&&!id.includes('/adapters/'))return;let result=code;for(const [url,local] of Object.entries(sourceAssets))result=result.split(url).join(local);return result===code?null:{code:result,map:null};}};
 const replacements={
+ '@/components/Body/components/PrintGridItem$':'PrintGridItem-native.tsx',
+ '@/components/Body/components/PrintScreen$':'PrintScreen-native.tsx',
+ '@/hooks/useOnboardingAnimation':'onboarding-animation-native.ts',
+ '@/components/Preview/hooks/useFilterActions':'filter-actions-native.ts',
+ '@picsart/design-system/foundation/lazy':'lazy-icons.ts',
+ '@/services/albumPreviewService':'noop.ts',
+ '@/services/projectService':'project-service.ts',
+ '@/hooks/useAlbumNavigation':'album-navigation.ts',
+ '@/components/Preview/components/AnimateMe$':'AnimateMe-native.tsx',
+ '@/hooks/useAuthorization':'noop-hook.ts',
+ '@/hooks/useInitializeAlbum':'noop-hook.ts',
+ '@/hooks/useViewAnalytics':'noop-hook.ts',
+ '@/hooks/useCreateAlbum':'create-album.ts',
+ '@/utils/openImageChooser':'open-image-chooser.ts',
+ '@/services/albumService':'album-service.ts',
+ '@/services/albumDataService':'album-data.ts',
+ '@/utils/miniAppsUtils':'miniapps.ts',
+ '@/utils/checkOwnership':'check-ownership.ts',
+ '@/utils/internalStorage':'local-storage.ts',
+ '@/utils/updateToLatestCover':'noop.ts',
+ '@/utils/navigateToDeeplink':'noop.ts',
+ '@/hooks/useSuggestionActions':'suggestion-actions.ts',
+ '@/services/previewService':'preview-service.ts',
+ '@/constants/templates':'empty-templates.ts',
+ '@/components/Body/components/CupidEdits/components/TemplatePreviewSheet':'noop-component.tsx',
+ '@/components/JoinWhatsAppGroup':'noop-component.tsx',
+ '@/components/Body/components/HomeScreen$':'HomeScreen-native.tsx',
+ '@/components/Preview$':'Preview-native.tsx',
+ '@/components/Body/components/Grid$':'Grid-native.tsx',
+ '@/components/BeforeAfterView/BeforeAfterView':'BeforeAfterView-native.tsx',
+ '@/components/Body/components/CupidItem$':'CupidItem-native.tsx',
+ '@/components/Body/components/OnboardingInvite$':'OnboardingInvite-native.tsx',
+
  '@/components/CommentsContainer/components/Comment/Comment$':'Comment-native.tsx',
  '@/components/Preview/hooks/useGetButtons':'buttons-native.ts',
  '@/components/AlbumCover/components/StackImage$':'StackImage-native.tsx',

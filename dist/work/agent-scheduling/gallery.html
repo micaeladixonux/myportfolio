@@ -1,0 +1,15 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Scheduled work — motion detail</title><style>html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#151515}iframe{position:fixed;left:50%;top:50%;width:460px;height:940px;border:0;transform-origin:50% 0;pointer-events:none}</style></head><body><iframe src="prototype/?gallery=1" title="Original scheduling controls in motion" tabindex="-1"></iframe><script>
+const frame=document.querySelector('iframe');let latest={type:'portfolio-motion',time:1,playing:false},ready=false,camera=310,target=310,cameraStart=310,moveAt=0,lastPhase=-1,lastFocus='';
+const ease=v=>v*v*(3-2*v);
+function position(){const scale=Math.min(innerWidth/460,1.12),progress=Math.min(1,Math.max(0,(latest.time-moveAt)/.8));camera=cameraStart+(target-cameraStart)*ease(progress);frame.style.transform=`translate(-50%,${-camera*scale}px) scale(${scale})`}
+function sync(){position();if(ready)frame.contentWindow.postMessage(latest,location.origin)}
+addEventListener('message',e=>{
+ if(e.origin!==location.origin)return;
+ if(e.source===parent&&e.data?.type==='portfolio-motion'){latest=e.data;sync()}
+ else if(e.source===frame.contentWindow&&e.data?.type==='schedule-ready'){ready=true;sync()}
+ else if(e.source===frame.contentWindow&&e.data?.type==='schedule-camera'){
+  const next=e.data.top+e.data.height/2;
+  if(e.data.focus!==lastFocus||e.data.phase!==lastPhase){cameraStart=camera;target=next;moveAt=Math.floor(latest.time/22)*22+e.data.at;if(e.data.phase!==2&&(e.data.phase!==4||lastPhase!==4)){cameraStart=target;camera=target}lastPhase=e.data.phase;lastFocus=e.data.focus}else target=next;position()
+ }
+});addEventListener('resize',position);position();
+</script></body></html>

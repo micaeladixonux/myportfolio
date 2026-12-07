@@ -3,52 +3,82 @@ import {createRoot} from 'react-dom/client';
 import {useFoundation} from '@picsart/design-system/foundation/initFoundation';
 import {ThemeLightValues} from '@picsart/design-system/foundation/colors';
 import {GilroyFonts} from '@picsart/design-system/foundation/fonts';
-import {getAppStore,useAppStore} from '@/store';
-import OurMemories from '@/components/Body/components/OurMemories';
-import Preview from '@/components/Preview';
-import AlbumCover from '@/components/AlbumCover';
-import CommentsContainer from '@/components/CommentsContainer';
-import PreviewImage from '@/components/Preview/components/PreviewImage';
-import {memories,resetFixture} from './fixtures';
+import Layout from '@/components/Layout/Layout';
+import {getAppStore,setAppStore,useAppStore} from '@/store';
+import {Button,ButtonSizeMD} from '@picsart/design-system/components/Button';
+import {BottomSheet} from '@picsart/design-system/components/BottomSheet';
+import {IconCross} from '@picsart/design-system/foundation/icons/IconCross';
+import {TypographyT5} from '@picsart/design-system/foundation/typography';
+import {Text} from '@picsart/design-system/components/Text';
+import {FontWeights} from '@picsart/design-system/foundation/fonts';
+import SourcePhoto from './adapters/source-photo';
+import Invitation from './adapters/invitation-native';
+import {memories,resetFixture,sourcePhoto,resultPhoto} from './fixtures';
+import lottie from 'lottie-web';
 import './player.css';
-const gallery=new URLSearchParams(location.search).has('gallery');
+const params=new URLSearchParams(location.search),gallery=params.has('gallery'),nativeGallery=params.has('native-gallery'),scene=params.get('scene')||'filters';
 const theme=[{key:'light',value:ThemeLightValues,selected:true}];
 const fonts=GilroyFonts.filter(f=>f.fontStyle==='normal').map((f,i)=>({...f,src:{...f.src,url:`./media/gilroy-${i}.woff2`}}));
 resetFixture();
 function NativeApp(){
  useFoundation({themes:theme,fonts});
- const state=useAppStore(s=>({isPreviewOpen:s.isPreviewOpen,isUploadChooserOpen:s.isUploadChooserOpen,albumContent:s.albumContent}));
- const [coverPhotos,setCoverPhotos]=useState(memories.slice(0,3));
- const [comments,setComments]=useState(false),[toast,setToast]=useState(''),[picker,setPicker]=useState(false),[galleryTime,setGalleryTime]=useState(0);
- const firstItem=useRef<(()=>void)|null>(null);
- const close=()=>{getAppStore().setPreviewOpen(false);setComments(false)};
- function scenario(name:string){close();setPicker(false);getAppStore().setIsUploadChooserOpen(false);if(name==='comments'){getAppStore().setSelectedImageId('memory-0');getAppStore().setPreviewOpen(true);setComments(true)}else if(name==='editing'){getAppStore().setSelectedImageId('memory-0');getAppStore().setPreviewOpen(true)}else if(name==='contribute'){document.querySelector('.album-body')?.scrollIntoView({block:'start',behavior:'smooth'})}else if(name==='reset'){resetFixture();setCoverPhotos(memories.slice(0,3));window.scrollTo(0,0)}}
+ const [revision,setRevision]=useState(0),[picker,setPicker]=useState<any>(null),[selection,setSelection]=useState<number[]>([]),[toast,setToast]=useState(''),[invitation,setInvitation]=useState(false);
+ const galleryPhase=useRef(-1); const clockRef=useRef({time:0,playing:false});
+ function openScenario(name:string){
+  setPicker(null);setSelection([]);setInvitation(false);
+  const screen=name==='onboarding'||name==='reset'?'onboarding-start':name==='invite'?'onboarding-invite':name==='print'?'print':'home';resetFixture(screen);
+  if(name==='comments'||name==='editing')setAppStore({portfolioScenario:name,selectedImageId:'memory-0',isPreviewOpen:true} as any);
+  setRevision(n=>n+1);
+  if(name==='cupid-edits')requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelector('[aria-label="suggestions-0"]')?.scrollIntoView({block:'center',behavior:'smooth'})));
+ }
+ function scrollGalleryItem(selector:string){const el=document.querySelector(selector),root=document.querySelector('[class*="layout-root-"]');if(el&&root){const a=el.getBoundingClientRect(),b=root.getBoundingClientRect();root.scrollTop+=a.top-b.top-(root.clientHeight-a.height)/2;}}
+ function galleryFrame(time:number,playing:boolean){
+  clockRef.current={time,playing};document.documentElement.dataset.motionPaused=String(!playing);
+  const t=((time%(scene==='onboarding'?24:20))+(scene==='onboarding'?24:20))%(scene==='onboarding'?24:20);
+  const phase=scene==='onboarding'?(t<4?0:t<7?1:t<10?2:t<13?3:t<16?4:t<20?5:6):(t<3?0:t<6?1:t<9?2:t<11?3:t<14?4:t<16?5:6);
+  if(phase!==galleryPhase.current){
+   if(scene==='onboarding'){
+    const screen=phase===1?'onboarding-start':phase<4?'onboarding-create':phase===4?'onboarding-invite':'home';
+    resetFixture(screen);
+    if(phase===0)getAppStore().setLoading(true);
+    if(phase===3)getAppStore().setUploadedFiles(memories.slice(0,3).map(p=>({id:p.id,location:p.url})),memories.slice(0,3));
+    if(phase===5)getAppStore().startOnboardingAnimation(true,0);
+    setRevision(n=>n+1);
+    if(phase===6)requestAnimationFrame(()=>scrollGalleryItem('[aria-label="suggestions-0"]'));
+   }else{
+    if(phase===6){resetFixture('home');const s=getAppStore();s.setAlbumContent([{id:'saved-gallery',url:resultPhoto,ownerId:'demo-you',creatorId:'demo-you',generationType:'ai_filter'},...memories]);s.setNewAlbumItemId('saved-gallery');setRevision(n=>n+1);requestAnimationFrame(()=>scrollGalleryItem('[aria-label="our-memories-0"]'))}
+    else {
+     if(phase===0||galleryPhase.current<0||phase<galleryPhase.current)openScenario('editing');const s=getAppStore();
+     if(phase===1){s.setSelectedFilterId('memory-0','all-about-me');s.setIsGenerating('memory-0',true)}
+     if(phase>=2){s.setSelectedFilterId('memory-0','all-about-me');s.setGeneratedFilterUrlAndIndex('memory-0','all-about-me',resultPhoto,phase===3?0:1);s.setIsGenerating('memory-0',false)}
+     if(phase===5)setAppStore({gallerySaving:true} as any);
+    }
+   }
+   galleryPhase.current=phase;
+  }
+  if(scene==='filters'&&phase===6)scrollGalleryItem('[aria-label="our-memories-0"]');
+  document.getAnimations().forEach(a=>{if(typeof CSSAnimation!=='undefined'&&a instanceof CSSAnimation){a.pause();a.currentTime=t*1000}});
+  lottie.getRegisteredAnimations().forEach(a=>{if(a.totalFrames)a.goToAndStop((t*a.frameRate)%a.totalFrames,true)});
+ }
+
  useEffect(()=>{
-  const upload=()=>setPicker(true),notify=(e:Event)=>setToast((e as CustomEvent).detail);
-  window.addEventListener('album-upload',upload);window.addEventListener('album-toast',notify);
-  const msg=(e:MessageEvent)=>{if(e.source!==parent||e.origin!==location.origin)return;if(e.data?.type==='album-scenario')scenario(e.data.name)};
-  window.addEventListener('message',msg);
-  const chapter=new URLSearchParams(location.search).get('chapter');if(chapter)scenario(chapter);
-  return()=>{window.removeEventListener('album-upload',upload);window.removeEventListener('album-toast',notify);window.removeEventListener('message',msg)};
+  const invite=()=>setInvitation(true);
+  const choose=(e:Event)=>{setSelection([]);setPicker((e as CustomEvent).detail)},notify=(e:Event)=>setToast((e as CustomEvent).detail),reset=()=>openScenario('onboarding');
+  const message=(e:MessageEvent)=>{if(e.source!==parent||e.origin!==location.origin)return;if(e.data?.type==='album-scenario')openScenario(e.data.name);if(nativeGallery&&e.data?.type==='album-gallery-time')galleryFrame(Number(e.data.time)||0,e.data.playing===true)};
+  window.addEventListener('album-invite',invite);window.addEventListener('album-picker',choose);window.addEventListener('album-toast',notify);window.addEventListener('album-reset',reset);window.addEventListener('message',message);
+  const chapter=params.get('chapter');if(chapter)openScenario(chapter);
+  parent.postMessage({type:'album-ready'},location.origin);
+  return()=>{window.removeEventListener('album-invite',invite);window.removeEventListener('album-picker',choose);window.removeEventListener('album-toast',notify);window.removeEventListener('album-reset',reset);window.removeEventListener('message',message)};
  },[]);
  useEffect(()=>{if(!toast)return;const id=setTimeout(()=>setToast(''),2600);return()=>clearTimeout(id)},[toast]);
- useEffect(()=>{
-  if(!gallery)return;let time=0,at=performance.now(),playing=true,raf=0;const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-  const message=(e:MessageEvent)=>{if(e.source!==parent||e.origin!==location.origin||e.data?.type!=='portfolio-motion')return;time=Number(e.data.time)||0;at=performance.now();playing=e.data.playing===true;setGalleryTime(time)};
-  const tick=(now:number)=>{if(playing&&!document.hidden&&!reduced.matches)setGalleryTime(time+(now-at)/1000);raf=requestAnimationFrame(tick)};
-  window.addEventListener('message',message);raf=requestAnimationFrame(tick);return()=>{cancelAnimationFrame(raf);window.removeEventListener('message',message)};
- },[]);
- const uploadOpen=picker||state.isUploadChooserOpen;
- function addMemory(n:number){if(state.isUploadChooserOpen){setCoverPhotos([{id:'new-cover',url:`./media/memory-${n}.png`},...memories.slice(1,3)]);getAppStore().setIsUploadChooserOpen(false);setToast('Cover updated');return;}const s=getAppStore(),id='upload-'+Date.now();s.setAlbumContent([{id,url:`./media/memory-${n}.png`,ownerId:'demo-you',creatorId:'demo-you'},...s.albumContent]);s.setNewAlbumItemId(id);setPicker(false);s.setIsUploadChooserOpen(false);setToast('Photo added');requestAnimationFrame(()=>firstItem.current?.())}
- const galleryStep=Math.floor((galleryTime%18)/2);
- useEffect(()=>{
-  if(!gallery)return;
-  const action=galleryStep===3?'edit':galleryStep===4?'type':galleryStep===5?'save':galleryStep===0?'reset':null;
-  if(action)window.dispatchEvent(new CustomEvent('album-gallery-edit',{detail:action}));
-  if(galleryStep===0){const item=getAppStore().comments['memory-0'].find(x=>x._id==='comment-2');if(item)getAppStore().editComment({...item,text:'Same time next year?'})}
- },[galleryStep]);
- if(gallery){const t=galleryTime%18;const ramp=Math.min(1,Math.max(0,(t-2.5)/1.5));const y=-10-260*(ramp*ramp*(3-2*ramp));return <div className="gallery-stage"><div className="gallery-native" style={{transform:`translateY(${y}px)`}}><div className="gallery-photo"><PreviewImage image={memories[0]} ownerPhoto="./media/memory-1.png" isFiltersOpen={false}/></div><CommentsContainer fileId="memory-0" ownerId="demo-you" hideComments={()=>{}}/></div></div>}
-
- return <><header className="demo-toolbar"><span>Shared Albums</span><button onClick={()=>scenario('reset')} aria-label="Restart Shared Albums prototype">↺</button></header><div className="album-hero"><img className="album-background" src="./media/background.png" alt=""/><AlbumCover images={coverPhotos}/></div><div className="album-title"><h1>Our little moments</h1><p>Alex &amp; Jamie</p></div><div className="album-body"><OurMemories setPreviewImage={()=>{}} onCommentsOpen={()=>setComments(true)} scrollToFirstItemRef={firstItem}/></div>{state.isPreviewOpen&&<Preview isOpen={state.isPreviewOpen} showComments={comments} setPreviewImage={()=>{}} handleClose={close} handleDelete={(id:string)=>{const s=getAppStore();s.setAlbumContent(s.albumContent.filter(x=>x.id!==id));close()}} setShowComments={setComments} onSaveComplete={()=>requestAnimationFrame(()=>firstItem.current?.())}/>} {uploadOpen&&<div className="picker-backdrop" onClick={()=>{setPicker(false);getAppStore().setIsUploadChooserOpen(false)}}><section className="picker" aria-label="Choose a demo photo" onClick={e=>e.stopPropagation()}><header><h2>Add a memory</h2><button onClick={()=>{setPicker(false);getAppStore().setIsUploadChooserOpen(false)}} aria-label="Close photo chooser">×</button></header><div>{[1,2,3].map(n=><button key={n} onClick={()=>addMemory(n)} aria-label={`Add photo ${n}`}><img src={`./media/memory-${n}.png`} alt={`Photo ${n}`}/></button>)}</div></section></div>}{toast&&<div className="toast" role="status">{toast}</div>}</>;
+ function addSelected(){if(!picker)return;const selected=selection.map(i=>memories[i]);const s=getAppStore();if(picker.mode==='create')picker.resolve?.(selected.map(p=>({id:p.id,location:p.url})));else if(picker.mode==='cover'){const p=selected[0];if(p)s.setAlbumContent(s.albumContent.map(x=>({...x,mainCover:x.id===p.id})));s.setIsUploadChooserOpen(false)}else{const added=selected.map((p,i)=>({...p,id:'upload-'+Date.now()+'-'+i,mainCover:false,url:p.url.replace('&albumCover=true','')}));s.setAlbumContent([...added,...s.albumContent]);if(added[0])s.setNewAlbumItemId(added[0].id)}setPicker(null);setSelection([])}
+ const closePicker=()=>{picker?.resolve?.([]);setPicker(null);setSelection([])};
+ return <><Layout key={revision}/>{invitation&&<Invitation onClose={()=>setInvitation(false)}/>}{picker&&<BottomSheet isOpen onClose={closePicker} snapPoints={[430]} header={<div className="picker-header"><Text size={TypographyT5} weight={FontWeights.semibold}>{picker.mode==='cover'?'Choose a cover':'Select photos'}</Text><button onClick={closePicker} aria-label="Close photo chooser"><IconCross/></button></div>} footer={<Button size={ButtonSizeMD} isFullWidth isDisabled={!selection.length} onClick={addSelected}>{picker.mode==='cover'?'Use as cover':`Add ${selection.length||''} ${selection.length===1?'photo':'photos'}`}</Button>}><div className="sample-picker">{memories.slice(0,3).map((p,i)=><button key={p.id} aria-label={`Select photo ${i+1}`} aria-pressed={selection.includes(i)} onClick={()=>setSelection(v=>picker.mode==='cover'?[i]:v.includes(i)?v.filter(n=>n!==i):[...v,i])}><SourcePhoto src={p.url} alt={`Photo ${i+1}`}/><span>{selection.includes(i)?'✓':''}</span></button>)}</div></BottomSheet>}{toast&&<div className="toast" role="status">{toast}</div>}</>
 }
-createRoot(document.getElementById('root')!).render(<NativeApp/>);
+function Gallery(){
+ const frame=useRef<HTMLIFrameElement>(null),clock=useRef({time:0,at:performance.now(),playing:true});const [t,setT]=useState(0);
+ useEffect(()=>{let raf=0;const reduced=matchMedia('(prefers-reduced-motion:reduce)');const message=(e:MessageEvent)=>{if(e.source!==parent||e.origin!==location.origin||e.data?.type!=='portfolio-motion')return;clock.current={time:Number(e.data.time)||0,at:performance.now(),playing:e.data.playing===true};};window.addEventListener('message',message);parent.postMessage({type:'album-ready'},location.origin);const tick=(now:number)=>{const c=clock.current;const playing=c.playing&&!document.hidden&&!reduced.matches;const time=c.time+(playing?(now-c.at)/1000:0);setT(time);frame.current?.contentWindow?.postMessage({type:'album-gallery-time',time,playing},location.origin);raf=requestAnimationFrame(tick)};raf=requestAnimationFrame(tick);return()=>{cancelAnimationFrame(raf);window.removeEventListener('message',message)}},[]);
+ const phase=t%(scene==='onboarding'?24:20);const smooth=(v:number)=>{const x=Math.max(0,Math.min(1,v));return x*x*(3-2*x)};let y=-10-80*smooth((phase-16)/1.4);if(scene==='filters'){const stops=[[0,-440],[1,-440],[3,-260],[6,-290],[10,-310],[14,-430],[16,-205],[20,-205]];y=stops[0][1];for(let i=1;i<stops.length;i++){const [at,next]=stops[i];const prev=stops[i-1][1];if(phase>=at)y=next;else if(phase>=at-1.2){y=prev+(next-prev)*smooth((phase-at+1.2)/1.2);break}else break;}y-=Math.max(0,300-window.innerHeight);}
+ return <div className={`gallery-viewport ${scene}`}><iframe ref={frame} src={`./?native-gallery=1&scene=${scene}`} title="Shared Albums source interaction" tabIndex={-1} style={{transform:`translate(-50%,${y}px)`}}/></div>
+}
+createRoot(document.getElementById('root')!).render(gallery?<Gallery/>:<NativeApp/>);

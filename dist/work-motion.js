@@ -25,7 +25,9 @@ const sources={
 const stillTimes={onboarding:5.5,campaign:2.5,albums:6,swipe:1.2,reactions:4.2,queue:7.4,schedule:5.2,'carbon-search':5,'carbon-feedback':2,'carbon-rules':6,matching:8,sage:8.5,canvas:6,'carbon-material':2,'carbon-method':6,handoff:10,voice:7.8};
 const durations={onboarding:15,campaign:12,albums:12,swipe:8,reactions:8,queue:12,schedule:10,'carbon-search':8,'carbon-feedback':8,'carbon-rules':9,matching:12,sage:14,canvas:9,'carbon-material':11,'carbon-method':10,handoff:12,voice:11};
 const nativePreviews={
- albums:'./work/shared-albums/gallery.html?v=20261207-r10',
+ schedule:'./work/agent-scheduling/gallery.html?v=20261207-r11',
+ campaign:'./work/marketing-campaign/gallery.html?v=20261207-r11',
+ albums:'./work/shared-albums/gallery.html?scene=filters&v=20261207-r11',
  matching:'./work-previews/matching/?v=20261207-r6',
  handoff:'./work/agent-handoff/demo/?gallery=1&v=20261207-r6',
  'carbon-search':'./work/carbon-instincts/gallery.html?detail=search&v=20261207-r6',

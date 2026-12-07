@@ -1,1 +1,1 @@
-export const getContext=()=>({handlers:{isWeb:()=>true}});
+export const getContext=()=>({handlers:{isWeb:true,onResume:()=>()=>{},close:async()=>window.dispatchEvent(new CustomEvent('album-reset')),navigate:()=>{},redirectToPackageId:async()=>{},getUserInfo:async()=>({id:'demo-you'})},general:{auth:{getState:()=>({id:'demo-you'})},sharedStorage:{dispatch:async()=>{},get:async()=>({})},storage:{get:async()=>null,set:async()=>{}}}});

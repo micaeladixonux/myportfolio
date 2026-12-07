@@ -1,0 +1,5 @@
+import {useState} from 'react';
+import {getAppStore} from '@/store';
+export default function useSuggestionActions({handleClose,onSaveComplete}:any){const [isMainLoading,setLoading]=useState(false),[showDislikeConfirm,setConfirm]=useState(false);return {isMainLoading,isSecondaryLoading:false,showDislikeConfirm,
+ handleSave:async()=>{setLoading(true);await new Promise(r=>setTimeout(r,650));const s=getAppStore(),edit=s.selectedCupidEdit;if(edit){const id='saved-'+Date.now();s.setAlbumContent([{id,url:edit.url,ownerId:'demo-you',creatorId:'demo-you',generationType:edit.type},...s.albumContent]);s.setNewAlbumItemId(id);}setLoading(false);handleClose();requestAnimationFrame(()=>onSaveComplete?.())},
+ handleDislike:()=>setConfirm(true),confirmDislikeAiFilter:()=>{const s=getAppStore();s.setAiFilterEditsData(s.aiFilterEdits.filter(e=>e.id!==s.selectedCupidEdit?.id),[]);s.setCupidEditsData(s.cupidEdits.filter(e=>e.id!==s.selectedCupidEdit?.id),[]);setConfirm(false);handleClose()},cancelDislikeAiFilter:()=>setConfirm(false),openInEditor:()=>{}}}

@@ -1,0 +1,47 @@
+@use "@/styles/ds" as ds;
+.root { position: relative; min-width: 0; }
+.summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 32px;
+  > button { flex-shrink: 0; }
+}
+.value { min-width: 0; overflow-wrap: anywhere; }
+.editor {
+  display: flex;
+  flex-direction: column;
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 0;
+  z-index: 30;
+  padding: 8px;
+  background: #252525;
+  border: 1px solid #444;
+  border-radius: 12px;
+  box-shadow: 0 12px 36px #0006;
+  width: 100%;
+  box-sizing: border-box;
+  :global(.auto-complete__menu-container) {
+    position: relative;
+    top: auto !important;
+    bottom: auto !important;
+    width: 100%;
+    box-sizing: border-box;
+  }
+  :global(.auto-complete__menu button) {
+    height: auto;
+    min-height: 40px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    text-align: left;
+  }
+  :global(.auto-complete__menu button span) {
+    white-space: normal;
+    text-overflow: clip;
+  }
+  :global(.auto-complete) { display: flex; flex-direction: column; gap: 0; }
+}
+
+.trigger {justify-content:space-between;text-align:left;height:auto;min-height:40px;white-space:normal;overflow-wrap:anywhere;}

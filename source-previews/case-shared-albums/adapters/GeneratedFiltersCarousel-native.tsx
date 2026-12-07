@@ -73,6 +73,7 @@ const GeneratedFiltersCarousel = ({
   const filterOffset = animationVideoUrl ? 2 : 1;
 
   const handleChange = (index: number) => {
+    if(new URLSearchParams(location.search).has('native-gallery'))return;
     if (isNewGenerated.current) {
       // eslint-disable-next-line
       isNewGenerated.current = false;
