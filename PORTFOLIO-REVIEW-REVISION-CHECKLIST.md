@@ -57,3 +57,11 @@ Review only; publish to production after Micaela reviews the changes.
 - [x] Verify six cases, 16 interactions, keyboard switching, desktop and 390px layout, no horizontal overflow, and no browser errors.
 - [x] Decode all 513 frames of the new 1160×870 delivery video; motion lifecycle checks pass.
 - [x] Publish and verify the refreshed review deployment: https://9028ff2b.portfolio-2026-62m.pages.dev/work/?view=case-studies — Carbon plays, loops and decodes at full delivery resolution; no console errors. Production is unchanged.
+
+## Shared Albums tabs — Carbon styling
+
+- [x] Match Carbon’s muted inactive labels, regular selected text, number sizing, spacing and glass highlight radius.
+- [x] Preserve the four decisions, prototype switching and keyboard navigation.
+- [x] Verify desktop/mobile selection: all four decisions, Home/ArrowDown keyboard controls, 390px layout, no horizontal overflow.
+- [x] Remove the Shared Albums example paragraph and case link from About.
+- [x] Publish and verify both changes: https://9a5c64b3.portfolio-2026-62m.pages.dev/ — hosted tab styles match; About contains neither the Shared Albums paragraph nor its link. Preview only.

@@ -30,9 +30,11 @@
 .hero-copy .case-topics{margin-block:var(--album-space-copy)}
 #prototype .section-heading{margin-bottom:var(--album-space-group)}
 .decision-column{display:flex;flex-direction:column;gap:var(--album-space-copy);padding-top:0;min-width:0}
-.decision-column .decision-tabs{display:flex;flex-direction:column;gap:4px;width:min(100%,400px)}
-.decision-column .decision-tabs button{display:grid;grid-template-columns:18px minmax(0,1fr);align-items:center;gap:14px;min-height:48px;padding:12px 16px;font-size:15px;line-height:1.35;border-radius:16px}
-.decision-column .decision-tabs button span{align-self:center;font-size:11px;line-height:1;color:#7b7b82;font-variant-numeric:tabular-nums}
+.decision-column .decision-tabs{display:flex;flex-direction:column;gap:4px;width:100%}
+.decision-column .decision-tabs button{display:flex;align-items:center;gap:12px;min-height:45px;padding:11px 13px;font-size:15px;line-height:1.5;letter-spacing:normal;font-weight:400;font-synthesis:none;border-radius:12px;color:#818187}
+.decision-column .decision-tabs button span{align-self:center;flex-shrink:0;font-size:10px;line-height:1.5;color:#929297}
+/* Match Carbon's regular label weight, including the selected glass tab. */
+.portfolio-liquid .decision-column .decision-tabs>button[aria-selected=true]{font-weight:400;color:#25252b}
 .portfolio-liquid .decision-column .decision-copy{margin:0;padding:var(--album-space-copy)!important}
 .decision-column .decision-copy>p:last-child{margin-bottom:0}
 .portfolio-liquid .concept-switch{display:flex;flex-wrap:nowrap;width:fit-content;max-width:100%;gap:4px;padding:5px;border-radius:25px;margin:0 0 var(--album-space-group)}
@@ -42,6 +44,5 @@
  .interaction-layout{gap:var(--album-space-group)}
  .decision-column{display:flex;width:100%;gap:var(--album-space-copy)}
  .decision-column .decision-tabs{width:100%}
- .decision-column .decision-tabs button{font-size:14px;min-height:46px;padding:12px 14px;gap:12px}
  .portfolio-liquid .concept-switch>button{font-size:12px;padding:12px 10px}
 }
