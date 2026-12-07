@@ -94,3 +94,13 @@ Approved revisions published on 7 December 2026. Further case-film refinements r
 - [x] Publish and verify the separate review deployment: https://ca9b6b86.portfolio-2026-62m.pages.dev/work/ — all six films load, loop and play muted, with no gallery console errors or horizontal overflow at 390px. These new films are not part of the approved production release above.
 
 Motion narrative, provenance and export validation: `source-previews/carbon-paced-case-covers/README.md` and `validation.json`. The existing Shared Albums prepared effect result remains visually close to its input; the film uses the original selection, generation and saved-result states without inventing a transformed photograph.
+
+## Motion direction reset after review
+
+Micaela rejected the five-film pass as less engaging than Carbon. Matching frame rate and timing did not capture the reference's camera choreography and feature density.
+
+- [x] Find and inspect the original AI Agents trailer from the same family as Carbon. Confirm the Carbon master in that family is identical to the approved file.
+- [x] Put the original Agents montage into the review gallery without retiming or additional cropping; use its matching, handoff, scheduling, reaction, queue, canvas and AR beats.
+- [x] Decode all 502 frames and verify hosted playback beside Carbon, correct 1160×870 dimensions, looping and no gallery console errors.
+- [x] Publish a one-film direction preview: https://77ab9f24.portfolio-2026-62m.pages.dev/work/. Production is unchanged.
+- [ ] Review this direction with Micaela before extending the approach to Marketing, Voice, Activation and Shared Albums.

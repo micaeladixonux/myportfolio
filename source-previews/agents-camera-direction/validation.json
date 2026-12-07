@@ -1,0 +1,14 @@
+{
+  "source": "/Users/micaeladixon/Downloads/trailer-ai-agents.mp4",
+  "source_sha256": "1e7a86e1f3539dd0e12930f10ec4611c87728a9ababc9b01c5ac7205aedd5144",
+  "delivery_sha256": "140bf74bf14213f8172522cab0a633f2dded696e64825641b3a43f4b372eb17f",
+  "dimensions": [
+    1160,
+    870
+  ],
+  "fps": 60.0,
+  "duration": 8.37,
+  "decoded_frames": 502,
+  "bytes": 3052485,
+  "preserved": "Original timing, camera choreography and product states; no cuts or retiming."
+}
