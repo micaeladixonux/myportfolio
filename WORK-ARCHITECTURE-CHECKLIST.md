@@ -62,6 +62,9 @@ Activation verification: 12 original screen states; video/photo/AI routes, caden
 - [x] Add sliding selection highlights, pointer reflections, chapter position/progress and decision transitions.
 - [x] Keep original prototype styling and interactions inside their existing players.
 - [x] Check desktop/mobile printing, navigation and selection controls; audit reduced-motion guards.
-- [ ] Deploy and verify this review preview; production stays unchanged.
+- [x] Deploy and verify this review preview; production stays unchanged.
 
 Verification for this revision: desktop and 390px Work printing stays on home until the real card link is selected. Work toggle and flip/Escape return pass; rounded faces retain their original transform/opacity timing and no wrapper backdrop. Activation keyboard focus/selection, Carbon dataset decision and Shared Albums native AI edit entry pass. AI Agents, Marketing Studio, Scheduling and Shared Albums fit 390px without horizontal overflow. Original in-page Carbon product UI is excluded from glass decoration. All 137 main-page local references resolve; authored JavaScript and whitespace checks pass. Reduced motion disables moving highlights and decision transitions; reduced transparency has an opaque fallback.
+
+Review URL: https://981ea7e8.portfolio-2026-62m.pages.dev/
+Implementation: `912e604`. Public checks passed: Work prints and remains at home, printed card opens six-case Work grid, glass material loads, Activation keyboard selection moves the highlight and updates the decision. Production is unchanged.
