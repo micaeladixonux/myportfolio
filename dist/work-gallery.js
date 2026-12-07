@@ -1,4 +1,4 @@
-import {motionMarkup,createCardMotion} from './work-motion.js?v=20261207-r6';
+import {motionMarkup,createCardMotion} from './work-motion.js?v=20261207-r10';
 export const workPieces=[
   {
     "id": "handoff",
@@ -93,11 +93,11 @@ export const workPieces=[
   {
   "id": "albums",
   "project": "Picsart · Shared Albums",
-  "title": "Make it together. Make it yours.",
+  "title": "Shared memories, made together.",
   "tone": "rose",
-  "problem": "A shared photo can be a starting point for another person’s creativity.",
-  "decision": "AI filters, a visible generation state and an edited result keep the contribution understandable. Reactions sit with the shared photo, so feedback remains connected to the thing someone made.",
-  "kind": "Original Figma design · animated UI details"
+  "problem": "An album needs to feel worth joining and easy to contribute to.",
+  "decision": "Keep adding photos within reach, preserve originals when an edit is saved, and let comments stay in one sheet. A full product journey shaped through research, design and contributions to the codebase.",
+  "kind": "Original Shared Albums components"
 },
   {
     "id": "carbon-rules",
@@ -153,7 +153,7 @@ export const workPieces=[
   "kind": "Original allocation interface \u00b7 motion study"
 }
 ];
-const casePaths={handoff:'agent-handoff/',voice:'agent-voice/','carbon-search':'carbon-instincts/#search','carbon-feedback':'carbon-instincts/#correction','carbon-rules':'carbon-instincts/#allocation','carbon-material':'carbon-instincts/#connections','carbon-method':'carbon-instincts/#allocation'};
+const casePaths={handoff:'agent-handoff/',voice:'agent-voice/',albums:'shared-albums/','carbon-search':'carbon-instincts/#search','carbon-feedback':'carbon-instincts/#correction','carbon-rules':'carbon-instincts/#allocation','carbon-material':'carbon-instincts/#connections','carbon-method':'carbon-instincts/#allocation'};
 export function workContent(){return `<div class="dialog-body work-body"><header class="work-heading"><div><h2 class="dialog-title" id="dialog-title" tabindex="-1">The work, up close.</h2><p class="dialog-lead">The small decisions that make complex systems feel human.</p></div><div class="work-heading-note"><button class="motion-toggle" data-motion-toggle aria-pressed="false">Pause motion</button></div></header><div class="work-grid">${workPieces.map(p=>`<article class="work-card tone-${p.tone}" data-work-id="${p.id}"><div class="work-turn"><div class="work-face"><button class="work-preview" data-front-story="${p.id}" aria-label="Flip ${p.title}">${motionMarkup(p)}</button><div class="work-card-meta"><div><span>${p.project}</span><h3>${p.title}</h3></div><button class="work-story" data-story="${p.id}" aria-label="Flip ${p.title}">+</button></div></div><div class="work-reverse" role="group" tabindex="-1" data-return="${p.id}" aria-label="Back to ${p.title}" aria-describedby="${p.id}-question ${p.id}-decision" inert aria-hidden="true"><span>${p.project}</span><h3>${p.title}</h3><p class="work-question" id="${p.id}-question">${p.problem}</p><p class="work-decision" id="${p.id}-decision">${p.decision}</p>${p.id==='sage'?`<video class="work-detail-video" data-card-interactive controls muted loop playsinline preload="metadata" poster="./assets/work-originals/ar-demo-sage-room-poster.jpg" aria-label="Sage placing and adjusting an object in a real room"><source src="./assets/work-originals/ar-demo-sage-room.mp4" type="video/mp4"></video>`:''}${casePaths[p.id]?`<a class="work-case-link" data-case-link href="./work/${casePaths[p.id]}">Read the case study <span aria-hidden="true">↗</span></a>`:''}</div></div></article>`).join('')}</div></div>`;}
 export function initializeWorkGallery(root){
  const media=matchMedia('(prefers-reduced-motion: reduce)');

@@ -63,3 +63,23 @@ Verified the deployed card hierarchy, native handoff and expanded context, galle
 
 Follow-up preview: https://c73957af.portfolio-2026-62m.pages.dev/
 Verified the deployed laptop fit in normal and expanded views. Both the compact AR card and laptop fitting are in this preview; production remains unchanged.
+
+## Carbon prototype interaction follow-up
+
+- [x] Reproduce the material-type dropdown overlap in the portfolio and original Figma prototype.
+- [x] Confirm non-selecting dropdown options, static Name input, and unresponsive list/material-card actions in the source.
+- [x] Complete the branch audit; repair dropdown stacking, both stalled searches, the first Apply action and inconsistent material context in a separate source copy.
+- [x] Retest repaired interactions in the embedded desktop/mobile presentation, in normal and expanded modes.
+
+Detailed steps and source-versus-embed findings: [CARBON-PROTOTYPE-INTERACTION-AUDIT.md](CARBON-PROTOTYPE-INTERACTION-AUDIT.md). The laptop fit is verified separately; it does not establish that every original prototype control works.
+
+The original Figma text fields, placeholder menu selections and secondary library actions remain static. The verified repaired paths are the dataset-association presentation flows, not a live carbon-accounting application.
+
+## Shared Albums full case study
+
+- [x] Read the “Find Slack details on Shared Albums” chat and identify the original project repository.
+- [x] Establish the project story and decisions from that source, keeping prototype behaviour distinct from released outcomes.
+- [x] Build a standalone case study with the original interactive prototype and individual interaction breakdowns.
+- [x] Replace “Make it together. Make it yours.” with the fuller Shared Albums project and link its case study.
+- [x] Verify source fidelity, responsive layout, keyboard controls, motion and gallery return.
+- [ ] Deploy the integrated review preview; production remains pending Micaela's review.
