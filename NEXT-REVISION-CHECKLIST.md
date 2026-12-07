@@ -59,4 +59,7 @@ Verified the deployed card hierarchy, native handoff and expanded context, galle
 - [x] Start the details at the top on each flip.
 - [x] Verify desktop and 390px mobile: front/back remain the same height; scrolling reaches the video and playback does not flip the card.
 - [x] Fit the original Carbon prototype to the laptop display in normal, expanded and mobile layouts.
-- [ ] Publish both follow-up fixes to a review preview.
+- [x] Publish both follow-up fixes to a review preview.
+
+Follow-up preview: https://c73957af.portfolio-2026-62m.pages.dev/
+Verified the deployed laptop fit in normal and expanded views. Both the compact AR card and laptop fitting are in this preview; production remains unchanged.
