@@ -1,4 +1,4 @@
-import { workContent } from './work-gallery.js?v=20261130-flip';
+import { workContent } from './work-gallery.js?v=20261207-carbon';
 import { speakingContent, thoughtsContent } from './editorial-content.js';
 export const sections = {
   work: { title: 'Work gallery', kicker: 'Work, in the details', image: 'agents-system.png', imageClass: 'agent-thumb', turn: -6 },

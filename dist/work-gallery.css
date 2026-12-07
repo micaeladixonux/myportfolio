@@ -43,3 +43,5 @@
 @media(prefers-reduced-motion:reduce){.work-face,.work-reverse{transition:none}}
 
 .work-face,.work-reverse{cursor:pointer}.work-reverse{touch-action:pan-y}
+.work-case-link{display:inline-flex;justify-content:space-between;align-items:center;gap:25px;width:fit-content;margin-top:auto;padding:10px 15px;background:#ffffffad;border:1px solid white;border-radius:24px;font-size:13px;color:#40593d;position:relative;z-index:1}
+.work-case-link:hover{background:white}.work-case-link:focus-visible{outline:3px solid #6d866f;outline-offset:3px}

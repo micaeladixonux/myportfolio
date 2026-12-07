@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#edf0e7">
+  <meta name="robots" content="noindex">
+  <title>Carbon Instincts — Micaela Dixon</title>
+  <meta name="description" content="An interactive case study on designing understandable, editable AI experiences for carbon accounting. By Micaela Dixon.">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../../assets/PPNeueMontreal-Medium.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./case.css">
+  <script src="./case.js" type="module"></script>
+</head>
+<body>
+  <a class="skip-link" href="#story">Skip to the case study</a>
+  <header class="site-header">
+    <a class="name" href="../../">micaela dixon <span>Staff Product Designer @ Picsart</span></a>
+    <a class="back-link" href="../../#work"><span aria-hidden="true">↗</span> Work gallery</a>
+  </header>
+  <main id="story">
+    <section class="hero wrap" aria-labelledby="case-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="pixel-mark" aria-hidden="true"></span> Carbon Instincts <span class="edition">Case study · 01</span></p>
+        <h1 id="case-title">AI, with room<br>for <span>judgement.</span></h1>
+        <p class="hero-description">Helping people find, understand and question the data behind their carbon footprint.</p>
+        <a class="pill dark" href="#search">Explore the decisions <span aria-hidden="true">↓</span></a>
+        <dl class="hero-meta"><div><dt>My role</dt><dd>Senior AI Product Designer</dd></div><div><dt>The space</dt><dd>AI · Sustainability · B2B SaaS</dd></div></dl>
+      </div>
+      <figure class="hero-visual">
+        <div class="visual-topline"><span>The interface, up close</span><button id="hero-motion" class="icon-button" aria-label="Pause preview motion" aria-pressed="false"><span aria-hidden="true">Ⅱ</span></button></div>
+        <div id="hero-lens" class="source-viewport hero-lens" data-image="../../assets/projects/carbon-search.png" data-rect="892,320,490,405" data-mobile-rect="1080,355,285,342"><img src="../../assets/projects/carbon-search.png" alt="The original dataset search UI reveals reasoning, database matching and the number of results." fetchpriority="high" width="1512" height="1199"></div>
+        <figcaption><span class="tiny-number" id="hero-index">01 / 03</span><span id="hero-caption">Make the wait understandable.</span><a href="#search" aria-label="Inspect the search decision">↗</a></figcaption>
+      </figure>
+    </section>
+
+    <nav class="chapter-nav" aria-label="Case study chapters"><div class="wrap"><a href="#context">The context</a><a href="#search">01. Search</a><a href="#correction">02. Correction</a><a href="#allocation">03. Allocation</a><a href="#connections">04. Connections</a><a href="#prototype">Try it</a></div></nav>
+
+    <section id="context" class="context wrap section-space">
+      <p class="eyebrow">The design question</p>
+      <div class="context-layout"><h2>How do you trust<br>an answer you<br><span>can’t inspect?</span></h2><div class="prose"><p>Carbon accounting asks people to connect materials, suppliers, processes and environmental datasets. Finding the right data was slow. AI could help, but an unexplained recommendation created another decision to worry about.</p><p>My work focused on making that relationship understandable: clarify the request, show what the system is doing, and keep the person able to question or change the result.</p><p class="role-note">I worked across capability and bias mapping with AI engineers, conversation and voice UX, interface design, prototyping and design handoff.</p></div></div>
+      <div class="principles"><p><span>01</span>Make the system legible.</p><p><span>02</span>Keep correction close.</p><p><span>03</span>Preserve human judgement.</p></div>
+    </section>
+
+    <section id="search" class="decision-section wrap section-space" aria-labelledby="search-heading">
+      <div class="section-heading"><div><p class="eyebrow">01 / Finding the right dataset</p><h2 id="search-heading">Give the wait<br><span>some meaning.</span></h2></div><p>A loading state is part of the conversation. It should help someone understand what is happening—and what they can do next.</p></div>
+      <div class="decision-lab" data-lab="search">
+        <div class="lab-visual"><div class="lab-toolbar"><span>Dataset assistant</span><button class="text-button" data-full-image="../../assets/projects/carbon-search.png" data-image-title="Dataset assistant — original design">View full screen <span aria-hidden="true">↗</span></button></div><div class="source-viewport" data-image="../../assets/projects/carbon-search.png" data-rect="272,275,600,295" data-mobile-rect="278,290,407,67"><img src="../../assets/projects/carbon-search.png" alt="The dataset assistant confirms a request for the elementary flows for Silver 935 before searching." width="1512" height="1199" loading="lazy"></div></div>
+        <div class="lab-insight"><p class="small-label">Choose a detail to inspect</p><div class="decision-tabs" role="tablist" aria-label="Search decisions"><button role="tab" aria-selected="true" aria-controls="search-panel" id="search-tab-0" data-step="0"><span>01</span> Confirm intent</button><button role="tab" aria-selected="false" aria-controls="search-panel" id="search-tab-1" tabindex="-1" data-step="1"><span>02</span> Show progress</button><button role="tab" aria-selected="false" aria-controls="search-panel" id="search-tab-2" tabindex="-1" data-step="2"><span>03</span> Keep a way out</button></div><div class="decision-copy" id="search-panel" role="tabpanel" aria-labelledby="search-tab-0" tabindex="0"><h3>Make the interpretation visible.</h3><p>The assistant repeats the material it is looking for before moving forward. That gives the person a chance to catch a misunderstanding early.</p><div class="tradeoff"><span>The tradeoff</span><p>An extra confirmation adds a moment, but makes the system’s interpretation inspectable before the search.</p></div></div></div>
+      </div>
+      <p class="figure-note">Select a detail to move through the original screen. The framing and annotations belong to this case study.</p>
+    </section>
+
+    <section class="interlude"><div class="wrap"><p class="eyebrow">The principle underneath</p><p class="statement">A recommendation should start<br>a conversation.<br><span>It shouldn’t end the decision.</span></p></div></section>
+
+    <section id="correction" class="decision-section wrap section-space" aria-labelledby="correction-heading">
+      <div class="section-heading"><div><p class="eyebrow">02 / Working with AI suggestions</p><h2 id="correction-heading">Keep the person<br><span>in the loop.</span></h2></div><p>Generating a value is only one part of the experience. The next question is whether the person can understand, change or reject it.</p></div>
+      <div class="decision-lab reverse" data-lab="correction">
+        <div class="lab-visual"><div class="lab-toolbar"><span>Environmental impact</span><button class="text-button" data-full-image="../../assets/projects/carbon-explainability.png" data-image-title="Environmental impact — original design and feedback annotation">View original <span aria-hidden="true">↗</span></button></div><div class="source-viewport tall" data-image="../../assets/projects/carbon-explainability.png" data-rect="8,19,480,365"><img src="../../assets/projects/carbon-explainability.png" alt="Original environmental impact form with AI assistance, manual entry and field-level controls." width="1074" height="1024" loading="lazy"></div></div>
+        <div class="lab-insight"><p class="small-label">Choose a detail to inspect</p><div class="decision-tabs" role="tablist" aria-label="Correction decisions"><button role="tab" aria-selected="true" aria-controls="correction-panel" id="correction-tab-0" data-step="0"><span>01</span> Choose how to start</button><button role="tab" aria-selected="false" aria-controls="correction-panel" id="correction-tab-1" tabindex="-1" data-step="1"><span>02</span> Work at field level</button><button role="tab" aria-selected="false" aria-controls="correction-panel" id="correction-tab-2" tabindex="-1" data-step="2"><span>03</span> Give feedback in context</button></div><div class="decision-copy" id="correction-panel" role="tabpanel" aria-labelledby="correction-tab-0" tabindex="0"><h3>Offer assistance without requiring it.</h3><p>“Click to fill with AI” sits beside manual entry. People with the right information already have a direct path into the task.</p><div class="tradeoff"><span>The tradeoff</span><p>Two paths introduce a choice. Keeping them together makes the boundary between assistance and control clear.</p></div></div></div>
+      </div>
+    </section>
+
+    <section id="allocation" class="decision-section wrap section-space" aria-labelledby="allocation-heading">
+      <div class="section-heading"><div><p class="eyebrow">03 / Allocating impact</p><h2 id="allocation-heading">Suggest the rule.<br><span>Leave the choice.</span></h2></div><p>Past decisions can save time. They still need a visible scope, a way to inspect the method, and an explicit choice to apply them.</p></div>
+      <div class="decision-lab" data-lab="allocation">
+        <div class="lab-visual"><div class="lab-toolbar"><span>Measure & allocate</span><button class="text-button" data-full-image="../../assets/projects/carbon-allocation.png" data-image-title="Allocation — original overview and timeline designs">View full screens <span aria-hidden="true">↗</span></button></div><div class="source-viewport" data-image="../../assets/projects/carbon-allocation.png" data-rect="2515,595,570,143" data-mobile-rect="2832,643,228,60"><img src="../../assets/projects/carbon-allocation.png" alt="The original allocation suggestion asks whether to reuse historical rules, with Apply and Ignore options." width="3100" height="1284" loading="lazy"></div></div>
+        <div class="lab-insight"><p class="small-label">Choose a detail to inspect</p><div class="decision-tabs" role="tablist" aria-label="Allocation decisions"><button role="tab" aria-selected="true" aria-controls="allocation-panel" id="allocation-tab-0" data-step="0"><span>01</span> Suggest, then ask</button><button role="tab" aria-selected="false" aria-controls="allocation-panel" id="allocation-tab-1" tabindex="-1" data-step="1"><span>02</span> Expose the method</button><button role="tab" aria-selected="false" aria-controls="allocation-panel" id="allocation-tab-2" tabindex="-1" data-step="2"><span>03</span> Make the period visible</button></div><div class="decision-copy" id="allocation-panel" role="tabpanel" aria-labelledby="allocation-tab-0" tabindex="0"><h3>Reuse is a suggestion.</h3><p>A familiar supplier prompts a historical allocation rule. Apply and Ignore sit together, making reuse a deliberate choice.</p><div class="tradeoff"><span>The tradeoff</span><p>Automatic reuse would be faster. Asking first gives the person a chance to notice when this allocation is different.</p></div></div></div>
+      </div>
+    </section>
+
+    <section id="connections" class="decision-section wrap section-space" aria-labelledby="connections-heading">
+      <div class="section-heading"><div><p class="eyebrow">04 / Seeing the wider system</p><h2 id="connections-heading">A material doesn’t<br><span>exist on its own.</span></h2></div><p>Composition, suppliers, products and processes share one record. Keeping the relationships visible gives a single value its context.</p></div>
+      <div class="connections-layout">
+        <div class="material-board"><img src="../../assets/work-originals/carbon-material.png" alt="Original material detail: composition at top left, products at top right, supplier below left, and processes below right." width="928" height="735" loading="lazy"><button class="hotspot selected" style="--x:24%;--y:22%" data-material="0" aria-label="Inspect material composition" aria-pressed="true">1</button><button class="hotspot" style="--x:68%;--y:22%" data-material="1" aria-label="Inspect connected products" aria-pressed="false">2</button><button class="hotspot" style="--x:24%;--y:60%" data-material="2" aria-label="Inspect supplier context" aria-pressed="false">3</button><button class="hotspot" style="--x:68%;--y:60%" data-material="3" aria-label="Inspect connected processes" aria-pressed="false">4</button></div>
+        <div class="connection-copy"><p class="small-label">Tap a numbered detail</p><span class="large-index" id="material-index">01</span><div aria-live="polite" aria-atomic="true"><h3 id="material-title">What is it made of?</h3><p id="material-copy">Composition lives inside the material record, with an edit action beside its heading. The underlying inputs stay within reach.</p></div><button class="text-button" data-full-image="../../assets/work-originals/carbon-material.png" data-image-title="Material relationships — original design">Inspect full screen <span aria-hidden="true">↗</span></button></div>
+      </div>
+    </section>
+
+    <section id="prototype" class="prototype-section section-space" aria-labelledby="prototype-heading"><div class="wrap">
+      <div class="section-heading"><div><p class="eyebrow">The original prototype</p><h2 id="prototype-heading">Now, try<br><span>the decisions.</span></h2></div><p>Add a material, see the dataset suggestions, then try the advanced search. This is the original Figma interaction, with its original sample content.</p></div>
+      <div class="prototype-shell" id="prototype-shell"><div class="prototype-cover" id="prototype-cover"><div class="prototype-poster source-viewport" data-image="../../assets/projects/carbon-designs.png" data-rect="0,1120,1512,1198"><img src="../../assets/projects/carbon-designs.png" alt="Carbon Instincts original material library." loading="lazy" width="6072" height="2318"></div><div class="prototype-invitation"><p>From a material to a matching dataset.</p><button class="pill dark" id="load-prototype">Play the original prototype <span aria-hidden="true">↗</span></button><span>Interactive Figma prototype</span></div></div><div id="prototype-mount" hidden></div></div>
+      <div class="prototype-tools"><p id="prototype-status" role="status">Start with <strong>Add New</strong>. At the searching state, click the search symbol to continue.</p><div><button class="text-button" id="reset-prototype" hidden>Restart ↺</button><button class="text-button" id="expand-prototype" hidden>Expand ↗</button><a class="text-button" href="https://www.figma.com/proto/Oqhtv3JXMJWXNGG6VFNbqr/Designs?page-id=1029%3A6269&node-id=1959%3A33357&starting-point-node-id=1959%3A33357&scaling=contain" target="_blank" rel="noopener">Open in Figma ↗</a></div></div>
+      <details class="prototype-guide"><summary>A little guide to this prototype</summary><ol><li>Choose <strong>Add New</strong> in the materials library.</li><li>Choose <strong>Create Material</strong> to move to dataset association.</li><li>Click the <strong>search symbol</strong> to reveal the recommended datasets. This prototype advances on a click.</li><li>Choose <strong>Try Advanced Dataset Search</strong> to inspect the clarification flow.</li></ol><p>The original screens contain placeholder labels and sample records. The case-study controls explain the design; the Figma prototype preserves its original behaviour.</p></details>
+    </div></section>
+
+    <section class="delivery wrap section-space" aria-labelledby="delivery-heading"><div class="section-heading"><div><p class="eyebrow">Making the decisions tangible</p><h2 id="delivery-heading">From a promising idea<br><span>to something testable.</span></h2></div><p>I paired interface design with working prototypes, so conversation, clarification and failure paths could be discussed through an experience.</p></div><div class="delivery-grid"><article><span class="small-label">Before the interface</span><h3>Map the capability.<br>Question the gaps.</h3><p>With AI engineers, I mapped model and dataset capabilities, including regional underrepresentation and missing recycled-content data. Those gaps informed how uncertainty should appear in the experience.</p></article><article><span class="small-label">During design</span><h3>Make risky ideas<br>cheap to test.</h3><p>I used Lovable and V0 to build functional prototypes quickly and bring conversational flows into same-day user testing.</p></article><article><span class="small-label">At handoff</span><h3>Keep the behaviour<br>with the screen.</h3><p>Components, variants, notes, user flows and prototype links accompanied the designs. The transition between states was part of the handoff.</p><button class="text-button" data-full-image="./assets/design-handoff.avif" data-image-title="Original design handoff — user flows and linked screens">See the handoff artifact ↗</button></article></div></section>
+
+    <section class="closing wrap section-space"><p class="eyebrow">What I took forward</p><h2>Trust needs<br><span>something to hold on to.</span></h2><p>Visible progress. A reason to inspect. A value you can change. A way to do it yourself. The small decisions are what make AI assistance usable.</p><a class="pill dark" href="../../#work">Back to the work <span aria-hidden="true">↗</span></a></section>
+    <aside class="review-note wrap"><span>First version · for review</span><p>Built from the original designs, prototype and existing case study. Outcome figures and project timing are being reconciled before the final version.</p><a href="https://www.figma.com/board/6PuDGSXbRTgriQv5efHXi5/Picsart-x-Micaela?node-id=0-1" target="_blank" rel="noopener">Research & design board ↗</a></aside>
+  </main>
+  <footer class="site-footer wrap"><a href="../../">micaela dixon</a><a href="https://www.linkedin.com/in/micaelacdixon/" target="_blank" rel="noopener">Say hello ↗</a></footer>
+  <dialog class="image-dialog" id="image-dialog" aria-labelledby="image-dialog-title"><header><h2 id="image-dialog-title">Original design</h2><button class="icon-button" id="close-image" aria-label="Close original design">×</button></header><p class="image-help">Scroll to inspect the original at a readable size.</p><div class="image-scroll"><img id="full-image" alt=""></div></dialog>
+</body>
+</html>

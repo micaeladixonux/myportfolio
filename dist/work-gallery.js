@@ -153,7 +153,8 @@ export const workPieces=[
   "kind": "Original allocation interface \u00b7 motion study"
 }
 ];
-export function workContent(){return `<div class="dialog-body work-body"><header class="work-heading"><div><h2 class="dialog-title" id="dialog-title" tabindex="-1">The work, up close.</h2><p class="dialog-lead">The small decisions that make complex systems feel human.</p></div><div class="work-heading-note"><button class="motion-toggle" data-motion-toggle aria-pressed="false">Pause motion</button></div></header><div class="work-grid">${workPieces.map(p=>`<article class="work-card tone-${p.tone}" data-work-id="${p.id}"><div class="work-turn"><div class="work-face"><button class="work-preview" data-front-story="${p.id}" aria-label="Flip ${p.title}">${motionMarkup(p)}</button><div class="work-card-meta"><div><span>${p.project}</span><h3>${p.title}</h3></div><button class="work-story" data-story="${p.id}" aria-label="Flip ${p.title}">+</button></div></div><div class="work-reverse" role="button" tabindex="-1" data-return="${p.id}" aria-label="Back to ${p.title}" aria-describedby="${p.id}-question ${p.id}-decision" inert aria-hidden="true"><span>${p.project}</span><h3>${p.title}</h3><p class="work-question" id="${p.id}-question">${p.problem}</p><p id="${p.id}-decision">${p.decision}</p></div></div></article>`).join('')}</div></div>`;}
+const carbonChapters={'carbon-search':'search','carbon-feedback':'correction','carbon-rules':'allocation','carbon-material':'connections','carbon-method':'allocation'};
+export function workContent(){return `<div class="dialog-body work-body"><header class="work-heading"><div><h2 class="dialog-title" id="dialog-title" tabindex="-1">The work, up close.</h2><p class="dialog-lead">The small decisions that make complex systems feel human.</p></div><div class="work-heading-note"><button class="motion-toggle" data-motion-toggle aria-pressed="false">Pause motion</button></div></header><div class="work-grid">${workPieces.map(p=>`<article class="work-card tone-${p.tone}" data-work-id="${p.id}"><div class="work-turn"><div class="work-face"><button class="work-preview" data-front-story="${p.id}" aria-label="Flip ${p.title}">${motionMarkup(p)}</button><div class="work-card-meta"><div><span>${p.project}</span><h3>${p.title}</h3></div><button class="work-story" data-story="${p.id}" aria-label="Flip ${p.title}">+</button></div></div><div class="work-reverse" role="group" tabindex="-1" data-return="${p.id}" aria-label="Back to ${p.title}" aria-describedby="${p.id}-question ${p.id}-decision" inert aria-hidden="true"><span>${p.project}</span><h3>${p.title}</h3><p class="work-question" id="${p.id}-question">${p.problem}</p><p id="${p.id}-decision">${p.decision}</p>${carbonChapters[p.id]?`<a class="work-case-link" data-case-link href="./work/carbon-instincts/#${carbonChapters[p.id]}">Read the case study <span aria-hidden="true">↗</span></a>`:''}</div></div></article>`).join('')}</div></div>`;}
 export function initializeWorkGallery(root){
  const media=matchMedia('(prefers-reduced-motion: reduce)');
  const motion=createCardMotion(root);let flipped=null;
@@ -178,8 +179,23 @@ export function initializeWorkGallery(root){
    card.querySelector('[data-return]').focus({preventScroll:true});
   };
   const back=card.querySelector('[data-return]');
-  back.onclick=()=>{if(window.getSelection()?.isCollapsed!==false)showFront(card);};
-  back.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();showFront(card);}};
+  back.onclick=e=>{if(e.target.closest('a'))return;if(window.getSelection()?.isCollapsed!==false)showFront(card);};
+  back.onkeydown=e=>{if(e.target===back&&(e.key==='Enter'||e.key===' ')){e.preventDefault();showFront(card);}};
  });
+ root.querySelectorAll('[data-case-link]').forEach(link=>link.addEventListener('click',()=>{
+  try{sessionStorage.setItem('portfolio-case-return',JSON.stringify({card:link.closest('[data-work-id]').dataset.workId,scroll:root.closest('dialog')?.scrollTop||0,paused:root.querySelector('[data-motion-toggle]')?.getAttribute('aria-pressed')==='true'}));}catch{}
+ }));
+ try{
+  const saved=JSON.parse(sessionStorage.getItem('portfolio-case-return')||'null');
+  if(saved){
+   sessionStorage.removeItem('portfolio-case-return');
+   const card=[...root.querySelectorAll('[data-work-id]')].find(c=>c.dataset.workId===saved.card);
+   if(card){
+    if(saved.paused&&root.querySelector('[data-motion-toggle]')?.getAttribute('aria-pressed')!=='true')root.querySelector('[data-motion-toggle]').click();
+    flipped=card;turn(card,true);motion.block(true);
+    requestAnimationFrame(()=>{root.closest('dialog').scrollTop=Number(saved.scroll)||0;card.querySelector('[data-case-link]').focus({preventScroll:true});});
+   }
+  }
+ }catch{}
  return ()=>motion.dispose();
 }
