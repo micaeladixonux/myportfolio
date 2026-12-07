@@ -168,4 +168,4 @@ Source mapping, reproducible renderer and validation: `source-previews/agents-gr
 - [x] Lift and slightly reduce the head; replace the overlapping shoulder arc with a lower, narrower shoulder shape. Preserve the shared 1.6px stroke and 24px viewBox.
 - [x] Check the icon at 390px width and confirm tapping About opens the existing About content.
 - [x] Prepare the one-file fix on preview: https://b810929d.portfolio-2026-62m.pages.dev/.
-- [ ] Publish and verify the corrected icon on micaeladixon.com.
+- [x] Publish and verify the corrected icon on micaeladixon.com: deployment `a5037cb9`, source `3f929bc`. New head/shoulder geometry confirmed on the live home at 390px, with no horizontal overflow.
