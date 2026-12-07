@@ -156,3 +156,9 @@ Source mapping, reproducible renderer and validation: `source-previews/agents-gr
 - [x] Review the final film at card size, fully decode all 648 frames at 1160×870 / 60fps and verify an identical authored loop seam.
 - [x] Integrate the film/poster; verify desktop and 390px mobile playback, no overflow or gallery console errors, and preserved hashes for all other covers. Refresh the monochrome printed grid screenshot.
 - [x] Publish and verify https://c5cd6845.portfolio-2026-62m.pages.dev/work/ — new Activation film and poster loaded, muted looping playback at 1160×870, no console errors. Production remains on the prior approved release.
+
+## Approved Activation publication — 7 December 2026
+
+- [x] Publish approved source `7e100bc` to production: deployment `573fc496` (https://573fc496.portfolio-2026-62m.pages.dev/).
+- [x] Verify https://micaeladixon.com/work/ serves `20261207-activation-grid`; updated video and poster load at 1160×870 with muted looping playback and no gallery console errors.
+- [x] Confirm the canonical gallery URL serves the new release after propagation; production indexing metadata remains enabled.

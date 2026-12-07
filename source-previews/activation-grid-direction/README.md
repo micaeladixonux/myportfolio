@@ -28,3 +28,7 @@ The original cadence wording is retained. Four of the six content-type choices a
 https://c5cd6845.portfolio-2026-62m.pages.dev/work/
 
 All 648 frames decode; authored first/last compositions are identical. Desktop has three columns; mobile at 390px has no horizontal overflow and the card video plays at full delivery resolution. Reduced-motion/visibility/flip lifecycle checks pass. The hosted film and matching poster load with the new cache revision and no console errors. Every other cover is byte-identical. The printed grid screenshot was refreshed and keeps its existing monochrome filter. This is a review preview; production is unchanged.
+
+## Approved publication
+
+Micaela approved this direction and requested publication on 7 December 2026. Source `7e100bc` was deployed to production as `573fc496`. Verified https://micaeladixon.com/work/ serves the grid revision, the matching video/poster load, and playback loops muted at 1160×870 without gallery console errors.
