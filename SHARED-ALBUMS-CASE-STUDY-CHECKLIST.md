@@ -57,7 +57,7 @@
 - [x] Restore the verified filter rail, native generation, before/after review and save behaviour.
 - [x] Verify the original Cupid animation is visible and loops in the hero, and that gallery AI editing responds to shared play/pause.
 - [x] Check desktop and mobile product interactions, fonts, image quality and frame sizing.
-- [x] Deploy a new review preview; retain the approved production release: https://fe3be44a.portfolio-2026-62m.pages.dev/work/shared-albums/ .
+- [x] Deploy a new review preview; retain the approved production release: https://b1aec868.portfolio-2026-62m.pages.dev/work/shared-albums/ .
 
 ## Deliberate limits / review next
 

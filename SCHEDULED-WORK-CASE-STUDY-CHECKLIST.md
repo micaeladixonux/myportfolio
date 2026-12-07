@@ -33,7 +33,7 @@
 - [x] Tightened gallery to a native 460px compact viewport at approximately 1:1, with separate readable crops of task/instructions, recurrence/timezone, credit cap, confirmation and management. Browser checked at 480 × 340.
 - [x] Camera follows the shared clock without CSS transitions; paused clocks hold, direct seeks reach complete target controls, repeat resets. Fixed nested-focus scroll drift.
 - [x] Gallery keeps the same scheduled task through confirmation, management and pause.
-- [x] Root review preview deployment: https://fe3be44a.portfolio-2026-62m.pages.dev/work/agent-scheduling/ .
+- [x] Root review preview deployment: https://b1aec868.portfolio-2026-62m.pages.dev/work/agent-scheduling/ .
 - [ ] Micaela review before production.
 
 ## Boundaries

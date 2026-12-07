@@ -108,15 +108,15 @@ Preview: https://3ba72653.portfolio-2026-62m.pages.dev/
 
 ## Combined native case review — 7 December 2026
 
-Preview: https://fe3be44a.portfolio-2026-62m.pages.dev/#work
-Source: `e000d52` plus formatting cleanup `d2fbe26`.
+Preview: https://b1aec868.portfolio-2026-62m.pages.dev/#work
+Source: `e000d52`, formatting cleanup `d2fbe26`, and readiness fix `f60e76f`.
 
 - [x] Deployed all three native cases and verified the public gallery contains the new scheduling, campaign and Shared Albums cards, without the old Swipe card.
 - [x] Public Shared Albums AI decision opens the original filter rail; public scheduled Review opens the native editable form; public campaign Review opens the original review popup.
 - [x] Local desktop/mobile interaction checks, gallery loop/pause/return checks, scheduling's nine existing logic tests, JavaScript syntax and 40 new local HTML/CSS references passed.
 - [x] Rechecked first-load decision navigation: public scheduling opens Review on the first selected click; campaign queues Review even with its native JavaScript delayed seven seconds.
 - [x] Fix the separately reproduced late-parent case: all three native players retry readiness until the first validated parent command. Three-second delayed-parent tests passed, and retries stopped after acknowledgement. Rebuilt native bundles; 40 local HTML/CSS references still resolve.
-- [ ] Deploy the verified readiness fix to the combined preview.
+- [x] Deploy the verified readiness fix to the combined preview. Public campaign Review, scheduling Review and Shared Albums AI filters all open correctly; final gallery contains all three cases and no old Swipe card.
 - [ ] Micaela reviews this preview before production publication.
 
 Shared Albums still needs distinct verified filter-result assets and the matching Animate Me video. Prepared sample results demonstrate generation/review/save; they are not live inference. Scheduling and campaign services also use local sample state. These limitations remain in their source README/checklists. The live custom domain remains at approved release `f053ea5`.
