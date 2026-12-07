@@ -21,3 +21,7 @@ Evidence is indexed in `SCHEDULED-WORK-CASE-STUDY-CHECKLIST.md`; that file is ou
 ## Gallery framing refinement
 
 The gallery uses a 460 × 940 native compact viewport, enlarged to approximately 1:1 inside a 480px card. It frames task details, recurrence/timezone and the credit cap separately, followed by confirmation and management of the same task. Camera interpolation uses only the parent shared clock, so pausing also freezes camera motion. The fixed-position camera iframe prevents native dialog focus from scrolling its wrapper. Targeted browser QA checked 480 × 340 resting frames, direct clock seeks and loop reset. The interactive case is unchanged.
+
+## Ready handshake
+
+The native host repeats `schedule-ready` every 500ms while embedded until the first same-origin parent `schedule-scenario`, or a supported gallery `portfolio-motion`, acknowledges it. Listener registration precedes the first signal; acknowledgement and effect cleanup clear the interval. A browser harness delayed the parent listener by three seconds and confirmed the queued Review scenario opens after the next retry, with retries stopping afterwards.

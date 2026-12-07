@@ -47,10 +47,16 @@ export default function PortfolioApp(){
  useEffect(()=>{
   document.body.dataset.gallery=String(gallery);
   setBase('chat');setRevision(v=>v+1);
+  // The portfolio module can finish loading after the native app. Retry until
+  // its first supported command acknowledges the listener on the other side.
+  let readyRetry:number|undefined;
+  const signalReady=()=>parent.postMessage({type:'schedule-ready'},location.origin);
+  const acknowledge=()=>{window.clearInterval(readyRetry);readyRetry=undefined};
   const receive=(event:MessageEvent)=>{
    if(event.origin!==location.origin||event.source!==parent)return;
-   if(event.data?.type==='schedule-scenario')scenario(event.data.name||'chat');
+   if(event.data?.type==='schedule-scenario'){acknowledge();scenario(event.data.name||'chat')}
    if(event.data?.type==='portfolio-motion'&&gallery){
+    acknowledge();
     const time=Number(event.data.time)||0,t=time%22;latest.current={time,playing:event.data.playing===true};document.documentElement.dataset.paused=String(!event.data.playing);
     const current=t<4?0:t<8?1:t<12?2:t<16?3:t<19?4:5;
     document.body.dataset.phase=String(current);
@@ -68,8 +74,8 @@ export default function PortfolioApp(){
     if(target){const r=target.getBoundingClientRect();parent.postMessage({type:'schedule-camera',top:r.top,height:r.height,phase:current,focus:selector,at:current===2?(t<10.3?8:10.3):current===4&&t>=17.4?17.4:[0,4,8,12,16,19][current]},location.origin)}
    }
   };
-  addEventListener('message',receive);parent.postMessage({type:'schedule-ready'},location.origin);
-  return()=>{removeEventListener('message',receive);cancelAnimationFrame(pendingFrame)};
+  addEventListener('message',receive);if(parent!==window)readyRetry=window.setInterval(signalReady,500);signalReady();
+  return()=>{removeEventListener('message',receive);window.clearInterval(readyRetry);cancelAnimationFrame(pendingFrame)};
  },[]);
  return <App key={revision}/>;
 }

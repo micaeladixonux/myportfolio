@@ -38,7 +38,7 @@ Source copies named `*-native.*` retain source component structure/styles. Chang
 
 ## Supported interaction contract
 
-The player posts `{type:'album-ready'}` to its same-origin parent only after its scenario listener is installed. It accepts parent `{type:'album-scenario', name}` messages:
+The player posts `{type:'album-ready'}` to its same-origin parent only after its scenario listener is installed. While embedded, it retries readiness every 500ms until the first parent scenario/clock arrives, preventing a slow parent case module from missing the only ready event; the interval then stops and is also cleaned up on unmount. It accepts parent `{type:'album-scenario', name}` messages:
 
 - `onboarding` / `reset`: original onboarding start.
 - `contribute`: native album home with local fixture photos.
@@ -74,7 +74,7 @@ Both modes accept same-origin parent `{type:'portfolio-motion', time, playing}` 
 ## Verification — 7 December 2026
 
 - Original intro → Add 3 photos → choose 3 samples → native Create Album → full-screen Cupid → Better Together → Continue → actual album UI.
-- Direct `editing` entry lands on the full filter chooser without an extra tap.
+- Direct `editing` entry lands on the full filter chooser without an extra tap. A queued editing selection before the child mounts passes. A 3-second delayed parent listener reproduced a lost-ready race; readiness retry fixes it without resetting the user after acknowledgement.
 - Source filter selection shows native loading, original/result review and Add to album; new seventh item appears alongside preserved original.
 - Original same-sheet comment editing/save verified in the earlier source build; its implementation remains unchanged.
 - Invitation opens from Better Together, accepts a local test email, adds a pending row, and closes. Checked at 390×844 and desktop; no external invitation sent.

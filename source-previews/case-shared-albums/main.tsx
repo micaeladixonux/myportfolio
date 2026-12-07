@@ -62,13 +62,16 @@ function NativeApp(){
  }
 
  useEffect(()=>{
+  const announceReady=()=>parent.postMessage({type:'album-ready'},location.origin);
+  const readyRetry=parent!==window?window.setInterval(announceReady,500):undefined;
+  const acknowledgeReady=()=>window.clearInterval(readyRetry);
   const invite=()=>setInvitation(true);
   const choose=(e:Event)=>{setSelection([]);setPicker((e as CustomEvent).detail)},notify=(e:Event)=>setToast((e as CustomEvent).detail),reset=()=>openScenario('onboarding');
-  const message=(e:MessageEvent)=>{if(e.source!==parent||e.origin!==location.origin)return;if(e.data?.type==='album-scenario')openScenario(e.data.name);if(nativeGallery&&e.data?.type==='album-gallery-time')galleryFrame(Number(e.data.time)||0,e.data.playing===true)};
+  const message=(e:MessageEvent)=>{if(e.source!==parent||e.origin!==location.origin)return;if(e.data?.type==='album-scenario'){acknowledgeReady();openScenario(e.data.name)}if(nativeGallery&&e.data?.type==='album-gallery-time'){acknowledgeReady();galleryFrame(Number(e.data.time)||0,e.data.playing===true)}};
   window.addEventListener('album-invite',invite);window.addEventListener('album-picker',choose);window.addEventListener('album-toast',notify);window.addEventListener('album-reset',reset);window.addEventListener('message',message);
   const chapter=params.get('chapter');if(chapter)openScenario(chapter);
-  parent.postMessage({type:'album-ready'},location.origin);
-  return()=>{window.removeEventListener('album-invite',invite);window.removeEventListener('album-picker',choose);window.removeEventListener('album-toast',notify);window.removeEventListener('album-reset',reset);window.removeEventListener('message',message)};
+  announceReady();
+  return()=>{acknowledgeReady();window.removeEventListener('album-invite',invite);window.removeEventListener('album-picker',choose);window.removeEventListener('album-toast',notify);window.removeEventListener('album-reset',reset);window.removeEventListener('message',message)};
  },[]);
  useEffect(()=>{if(!toast)return;const id=setTimeout(()=>setToast(''),2600);return()=>clearTimeout(id)},[toast]);
  function addSelected(){if(!picker)return;const selected=selection.map(i=>memories[i]);const s=getAppStore();if(picker.mode==='create')picker.resolve?.(selected.map(p=>({id:p.id,location:p.url})));else if(picker.mode==='cover'){const p=selected[0];if(p)s.setAlbumContent(s.albumContent.map(x=>({...x,mainCover:x.id===p.id})));s.setIsUploadChooserOpen(false)}else{const added=selected.map((p,i)=>({...p,id:'upload-'+Date.now()+'-'+i,mainCover:false,url:p.url.replace('&albumCover=true','')}));s.setAlbumContent([...added,...s.albumContent]);if(added[0])s.setNewAlbumItemId(added[0].id)}setPicker(null);setSelection([])}

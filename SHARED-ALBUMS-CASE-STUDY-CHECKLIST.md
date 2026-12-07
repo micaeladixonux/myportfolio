@@ -57,7 +57,7 @@
 - [x] Restore the verified filter rail, native generation, before/after review and save behaviour.
 - [x] Verify the original Cupid animation is visible and loops in the hero, and that gallery AI editing responds to shared play/pause.
 - [x] Check desktop and mobile product interactions, fonts, image quality and frame sizing.
-- [ ] Deploy a new review preview; retain the approved production release.
+- [x] Deploy a new review preview; retain the approved production release: https://fe3be44a.portfolio-2026-62m.pages.dev/work/shared-albums/ .
 
 ## Deliberate limits / review next
 
@@ -69,3 +69,5 @@
 - [ ] No retention/revenue uplift is claimed; reliable comparable outcome evidence is still needed for such claims.
 
 Implementation boundaries, exact source component list and rebuild instructions are in `source-previews/case-shared-albums/README.md`.
+
+- [x] Delayed-parent readiness regression reproduced and repaired. With parent listener delayed three seconds, queued editing opens the filter rail; subsequent onboarding stays active after retry stops. Temporary QA files removed.

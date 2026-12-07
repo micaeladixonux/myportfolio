@@ -33,9 +33,15 @@
 - [x] Tightened gallery to a native 460px compact viewport at approximately 1:1, with separate readable crops of task/instructions, recurrence/timezone, credit cap, confirmation and management. Browser checked at 480 × 340.
 - [x] Camera follows the shared clock without CSS transitions; paused clocks hold, direct seeks reach complete target controls, repeat resets. Fixed nested-focus scroll drift.
 - [x] Gallery keeps the same scheduled task through confirmation, management and pause.
-- [ ] Root review preview deployment.
+- [x] Root review preview deployment: https://fe3be44a.portfolio-2026-62m.pages.dev/work/agent-scheduling/ .
 - [ ] Micaela review before production.
 
 ## Boundaries
 
 No published conversion/retention or production release claim. The November design review is not user research. The mobile acceptance report was partial. This case does not label the empty-state animation a research winner. Real cost estimates/enforcement, server persistence, physical-phone keyboard and notifications remain product/backend acceptance dependencies. Source sample prices and task results are demonstrations only.
+
+## Delayed parent-script readiness
+
+- [x] Native child repeats its same-origin ready signal every 500ms while embedded, until the first supported parent scenario or gallery clock arrives. Cleanup cancels the retry timer.
+- [x] Rebuilt native output; original scheduling project untouched.
+- [x] Browser harness delayed the parent listener 3 seconds: 6 ready signals arrived before the listener, the seventh delivered Review, native Schedule task opened with Social content ideas, and no further ready signal arrived after acknowledgement. Temporary harness removed.

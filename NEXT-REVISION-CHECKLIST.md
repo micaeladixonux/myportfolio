@@ -103,4 +103,20 @@ Preview: https://3ba72653.portfolio-2026-62m.pages.dev/
 - [x] Remove the current collage/personalisation Swipe card from the gallery.
 - [x] Inspect the original Swipe to manifest design before considering its replacement case: final flow, original landing, validation, free/paid branches and moodboard confirmed. See `SWIPE-TO-MANIFEST-SOURCE-REVIEW.md`.
 - [x] Integrate and verify the completed native players on desktop/mobile; verify motion loops, pauses and resumes. Root checked scheduling New York/save/pause, campaign review/edit return, album creation/Cupid/filter save, and gallery navigation/return.
-- [ ] Deploy the combined review preview and share its link. Production stays on the approved release until review.
+- [x] Deploy the combined review preview and share its link. Production stays on the approved release until review.
+
+
+## Combined native case review — 7 December 2026
+
+Preview: https://fe3be44a.portfolio-2026-62m.pages.dev/#work
+Source: `e000d52` plus formatting cleanup `d2fbe26`.
+
+- [x] Deployed all three native cases and verified the public gallery contains the new scheduling, campaign and Shared Albums cards, without the old Swipe card.
+- [x] Public Shared Albums AI decision opens the original filter rail; public scheduled Review opens the native editable form; public campaign Review opens the original review popup.
+- [x] Local desktop/mobile interaction checks, gallery loop/pause/return checks, scheduling's nine existing logic tests, JavaScript syntax and 40 new local HTML/CSS references passed.
+- [x] Rechecked first-load decision navigation: public scheduling opens Review on the first selected click; campaign queues Review even with its native JavaScript delayed seven seconds.
+- [x] Fix the separately reproduced late-parent case: all three native players retry readiness until the first validated parent command. Three-second delayed-parent tests passed, and retries stopped after acknowledgement. Rebuilt native bundles; 40 local HTML/CSS references still resolve.
+- [ ] Deploy the verified readiness fix to the combined preview.
+- [ ] Micaela reviews this preview before production publication.
+
+Shared Albums still needs distinct verified filter-result assets and the matching Animate Me video. Prepared sample results demonstrate generation/review/save; they are not live inference. Scheduling and campaign services also use local sample state. These limitations remain in their source README/checklists. The live custom domain remains at approved release `f053ea5`.

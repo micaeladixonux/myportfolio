@@ -35,7 +35,10 @@
 - [x] Both native gallery videos freeze exact frames on pause and play on resume.
 - [x] Root independently checked390px review header/details/creatives; final footer fix delivered for recheck.
 - [x] Root final integrated390px check passed: readable full-width review header, multiple visible scrolling tabs, stacked full-label actions, Keep editing returns to Budget. Native gallery selection0→2 visible; integrated card flip and case metadata wired.
+- [x] Root deployed the review preview and checked the native review popup: https://fe3be44a.portfolio-2026-62m.pages.dev/work/marketing-campaign/ .
 - [ ] Micaela reviews the first case version and selects any changes.
 - [ ] Publish updated version only after review. No deployment or commit performed by this agent.
 
 See `source-previews/case-marketing-campaign/README.md` for source provenance, reproduction, fixture boundaries and detailed verification.
+
+- [x] Delayed-parent readiness regression reproduced and repaired. With case JS delayed three seconds, Review now opens after acknowledgement; retry stops. Native gallery also accepts its late parent clock and stops retrying. Original product repository unchanged.
