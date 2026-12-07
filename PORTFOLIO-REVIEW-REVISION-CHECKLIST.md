@@ -48,3 +48,12 @@ Review only; publish to production after Micaela reviews the changes.
 - Checked 10 HTML pages and 74 reachable authored entrypoints; no missing local assets, links, anchors or syntax errors.
 - Render review caught and fixed voice background patches, incomplete text, queue tap alignment, a clipped source caption and the AI Agents transition overlap.
 - Source constraint: Carbon original exports contain placeholder material labels. Those remain unchanged; no invented values or completed result states were added.
+
+## Carbon preview and simplified browsing
+
+- [x] Swap Carbon Instincts and AI Marketing Studio in the case-study grid. First row: AI Agents, Carbon Instincts, Voice Mode.
+- [x] Replace Carbon’s case-card film and poster with Micaela’s supplied `carbon official.mp4`. Retain the complete 8.55-second animation at 60fps; pad to the card ratio without cropping.
+- [x] Remove the topic filter row and filtering logic; preserve all card tags and the Case studies / Interactions switch. Legacy topic URLs show the complete grid.
+- [x] Verify six cases, 16 interactions, keyboard switching, desktop and 390px layout, no horizontal overflow, and no browser errors.
+- [x] Decode all 513 frames of the new 1160×870 delivery video; motion lifecycle checks pass.
+- [x] Publish and verify the refreshed review deployment: https://9028ff2b.portfolio-2026-62m.pages.dev/work/?view=case-studies — Carbon plays, loops and decodes at full delivery resolution; no console errors. Production is unchanged.

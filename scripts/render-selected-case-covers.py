@@ -111,10 +111,11 @@ def carbon(t):
     ui.putalpha(ImageChops.multiply(ui.getchannel('A'),clip));bg.alpha_composite(ui)
     return bg.convert('RGB')
 
-JOBS={'case-albums':albums,'case-activation':activation,'case-carbon':carbon}
+# Carbon now uses Micaela's approved film; import-carbon-preview.py owns that asset.
+JOBS={'case-albums':albums,'case-activation':activation}
 
 def write_case(name,fn):
-    # These three stories include their own object-level return to frame zero.
+    # These stories include their own object-level return to frame zero.
     # Do not apply the interaction renderer's additional loop transition.
     h.QA.mkdir(parents=True,exist_ok=True)
     writer=ff.write_frames(str(h.OUT/(name+'.mp4')),(960,720),fps=30,codec='libx264',pix_fmt_in='rgb24',pix_fmt_out='yuv420p',quality=None,output_params=['-crf','19','-preset','fast','-movflags','+faststart','-an'],ffmpeg_log_level='error');writer.send(None)

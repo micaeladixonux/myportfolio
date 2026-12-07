@@ -16,10 +16,11 @@ export const projects = [
     interactionIds: ['handoff', 'schedule', 'reactions', 'sage', 'matching', 'queue', 'canvas'],
   },
   {
-    id: 'marketing', poster: '/assets/covers/case-marketing.jpg', title: 'AI Marketing Studio', client: 'Picsart × Google Ads',
-    summary: 'Turning campaign setup into clear, editable decisions about creative, audience and budget.',
-    href: '/work/marketing-campaign/', previewId: 'campaign',
-    tags: ['activation', 'complex-workflows'], interactionIds: ['campaign'],
+    id: 'carbon', poster: '/assets/covers/case-carbon.jpg', title: 'Carbon Instincts', client: 'Carbon Instincts',
+    summary: 'Making carbon data and AI recommendations understandable, traceable and open to correction.',
+    href: '/work/carbon-instincts/', previewId: 'carbon-search',
+    tags: ['conversational-ux', 'complex-workflows'],
+    interactionIds: ['carbon-search', 'carbon-feedback', 'carbon-rules', 'carbon-material', 'carbon-method'],
   },
   {
     id: 'voice', poster: '/assets/covers/case-voice.jpg', title: 'Voice Mode', client: 'Picsart × OpenAI',
@@ -34,11 +35,10 @@ export const projects = [
     tags: ['activation', 'engagement'], interactionIds: ['onboarding'],
   },
   {
-    id: 'carbon', poster: '/assets/covers/case-carbon.jpg', title: 'Carbon Instincts', client: 'Carbon Instincts',
-    summary: 'Making carbon data and AI recommendations understandable, traceable and open to correction.',
-    href: '/work/carbon-instincts/', previewId: 'carbon-search',
-    tags: ['conversational-ux', 'complex-workflows'],
-    interactionIds: ['carbon-search', 'carbon-feedback', 'carbon-rules', 'carbon-material', 'carbon-method'],
+    id: 'marketing', poster: '/assets/covers/case-marketing.jpg', title: 'AI Marketing Studio', client: 'Picsart × Google Ads',
+    summary: 'Turning campaign setup into clear, editable decisions about creative, audience and budget.',
+    href: '/work/marketing-campaign/', previewId: 'campaign',
+    tags: ['activation', 'complex-workflows'], interactionIds: ['campaign'],
   },
   {
     id: 'albums', poster: '/assets/covers/case-albums.jpg', title: 'Shared Albums', client: 'Picsart',

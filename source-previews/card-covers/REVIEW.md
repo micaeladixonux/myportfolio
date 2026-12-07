@@ -47,3 +47,11 @@ The 7 December revision replaces the earlier whole-image dissolves with separate
 No missing original design states have been invented. Carbon's source contains placeholder material labels; those stay faithful to the source. The full interactive players remain the place to explore each flow.
 
 Final revised media validation: all 22 MP4s decoded end to end, with 960×720 posters and 30fps video; no oversize assets. Hosted review: https://b88f5e5a.portfolio-2026-62m.pages.dev/work/ — six case covers decode/play, interaction read/return pauses and resumes, and 390px view has no horizontal overflow.
+
+## Micaela’s supplied Carbon film
+
+Micaela explicitly selected `carbon official.mp4` on 7 December for the main Carbon Instincts card. It supersedes the generated `case-carbon` film above. Original retained locally in ignored `source-assets/carbon-official.mp4`; delivery produced by `scripts/import-carbon-preview.py`.
+
+The source is 1160×800, 60fps, 8.55 seconds. Delivery adds 35px above and below for the existing 4:3 cards, keeps the complete source and timing, encodes H.264 with fast-start, and supplies a matching poster at 3 seconds. All 513 frames decode successfully; delivery is about 1.6 MB. Carbon is now excluded from the generated-case renderer so a future batch cannot overwrite this selection. Other case and interaction films are unchanged.
+
+The topic filter row has been removed; the card topic labels and two view tabs remain. Legacy topic URLs normalize to the unfiltered work view.

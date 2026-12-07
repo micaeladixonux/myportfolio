@@ -1,5 +1,5 @@
 import { mountCaseBranding } from '../project-branding.js?v=20261207-review2';
-import { projects, topics } from '../work-projects.js?v=20261207-review2';
+import { projects, topics } from '../work-projects.js?v=20261207-review3';
 
 mountCaseBranding();
 
@@ -8,7 +8,7 @@ const project = projects.find(item => item.href === pathname)
   || (/\/work\/agent-(handoff|scheduling)\//.test(pathname) ? projects.find(item => item.id === 'agents') : null);
 
 // Keep every return link pointed at Work; its existing session restoration
-// remembers the visitor's mode, topic and scroll position.
+// remembers the visitor's mode and scroll position.
 for (const link of document.querySelectorAll('.site-header .back,.site-header .back-link,.closing a')) {
   if (new URL(link.href, location.href).pathname.replace(/index\.html$/, '') !== '/work/') continue;
   link.href = '/work/';
