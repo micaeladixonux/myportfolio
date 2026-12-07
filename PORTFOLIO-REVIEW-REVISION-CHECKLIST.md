@@ -103,4 +103,17 @@ Micaela rejected the five-film pass as less engaging than Carbon. Matching frame
 - [x] Put the original Agents montage into the review gallery without retiming or additional cropping; use its matching, handoff, scheduling, reaction, queue, canvas and AR beats.
 - [x] Decode all 502 frames and verify hosted playback beside Carbon, correct 1160×870 dimensions, looping and no gallery console errors.
 - [x] Publish a one-film direction preview: https://77ab9f24.portfolio-2026-62m.pages.dev/work/. Production is unchanged.
-- [ ] Review this direction with Micaela before extending the approach to Marketing, Voice, Activation and Shared Albums.
+- [x] Review the restored Agents trailer with Micaela: “much better”; keep its energy but give Agents its own grid-based direction.
+- [ ] Extend an approved direction to Marketing, Voice, Activation and Shared Albums after the Agents review.
+
+## Agents-specific grid film
+
+- [x] Check source continuity: queue and campaign handoff belong together; Canvas is a separate brief.
+- [x] Author a continuous off-white grid, native queue edit/save, Reeva handoff status change and a separate Canvas artifact/agent prompt.
+- [x] Preserve original UI, fonts and controls; omit internal preview headers and invented product states.
+- [x] Render 10.8 seconds at 1160×870 / 60fps; decode all 648 frames. First and last rendered compositions match exactly.
+- [x] Check card-size framing, desktop/mobile playback, muted looping and no gallery console errors or horizontal overflow at 390px.
+- [x] Verify all 42 other cover assets remain byte-identical, including Carbon.
+- [x] Publish and verify https://36b24b2a.portfolio-2026-62m.pages.dev/work/: new Agents media loaded at 1160×870, muted and looping, with no console errors. The approved production deployment is unchanged.
+
+Source mapping, reproducible renderer and validation: `source-previews/agents-grid-direction/README.md`, `scripts/render-agents-grid-film.py`, `source-previews/agents-grid-direction/validation.json`.

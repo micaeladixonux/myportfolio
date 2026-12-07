@@ -1,0 +1,13 @@
+{
+  "dimensions": [
+    1160,
+    870
+  ],
+  "fps": 60.0,
+  "duration": 10.8,
+  "decoded_frames": 648,
+  "bytes": 2591147,
+  "sha256": "0474b23e946231f90e846fabbbbe76359b5eb06e8c1c8a8e01e03f06429394be",
+  "ui": "Native queue component layers, campaign handoff states and separate Canvas board. No redrawn text.",
+  "loop_frame_mean_difference": 0.0
+}

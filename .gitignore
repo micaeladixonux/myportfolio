@@ -15,3 +15,6 @@ source-previews/carbon-paced-case-covers/posters/
 source-previews/carbon-paced-case-covers/*.mp4
 source-previews/agents-camera-direction/*.mp4
 source-previews/agents-camera-direction/*.jpg
+source-previews/agents-grid-direction/*.mp4
+source-previews/agents-grid-direction/frame-*.jpg
+source-previews/agents-grid-direction/case-agents.jpg
