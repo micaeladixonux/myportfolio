@@ -58,5 +58,5 @@ Verified the deployed card hierarchy, native handoff and expanded context, galle
 - [x] Scroll the details inside the flipped AR card, with the full video height and native controls preserved.
 - [x] Start the details at the top on each flip.
 - [x] Verify desktop and 390px mobile: front/back remain the same height; scrolling reaches the video and playback does not flip the card.
-- [ ] Fit the original Carbon prototype to the laptop display in normal, expanded and mobile layouts.
+- [x] Fit the original Carbon prototype to the laptop display in normal, expanded and mobile layouts.
 - [ ] Publish both follow-up fixes to a review preview.

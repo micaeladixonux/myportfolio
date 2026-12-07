@@ -86,3 +86,18 @@ Source details: loading label node1342:41954; original Search group1341:41791. I
 
 Combined updated preview: https://5152c94b.portfolio-2026-62m.pages.dev/work/carbon-instincts/
 Preview deployment is complete; Micaela’s review and exact Carbon font/icon-export checks remain open.
+
+
+## Laptop display fit — 7 December 2026
+
+- [x] Inspect the original frame in Figma: node 1959:33357 is 1512×982.
+- [x] Identify the letterboxing: Figma reserves 48px on each side and 60px above/below its canvas, in addition to aspect-ratio gutters.
+- [x] Match the laptop aperture to the 1512:982 source ratio. Render the iframe at 1608×1102, then scale the complete source canvas to the display with ResizeObserver.
+- [x] Mask only Figma's surrounding presentation padding/navigation behind the bezel. Keep contain, fixed source content, footer=false and device-frame=false; do not crop any original form content.
+- [x] Verify normal and expanded desktop: the original canvas fills the display; Add New → Create Material → search → recommendations works, and all bottom actions remain visible.
+- [x] Verify 390px mobile in normal and expanded modes: full original screen fits with no internal black gutters; Add New opens the complete form including Create Material. Closing expanded mode retains the form state.
+- [x] Remove temporary mobile QA page; case.js syntax and scoped whitespace checks pass.
+- [x] Cache versions for case.css and case.js are 20261207-r9. Root gallery and root index were not changed.
+- [ ] Parent combined preview deployment.
+
+The embedded canvas remains dependent on Figma. The framing compensates for the current measured Figma player margins; if Figma changes its player chrome, recheck those margins against the source screen before changing the crop.
