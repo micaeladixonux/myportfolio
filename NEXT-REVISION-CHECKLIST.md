@@ -25,7 +25,7 @@ Source snapshot: `f053ea5`.
 - [x] Verify the shared gallery clock repeats and changed native players continue through multiple loops.
 - [x] Improve project-label/title/problem/body hierarchy across the gallery cards.
 - [x] Verify desktop/mobile layout, playback controls, flipping and return navigation.
-- [ ] Deploy a separate preview and share it for review.
+- [x] Deploy a separate preview and share it for review.
 - [ ] Publish this revision only after Micaela reviews it.
 
 The production deployment reads only an immutable archive of the approved commit. New changes are being developed in the portfolio checkout for the preview branch.
@@ -44,3 +44,10 @@ The production deployment reads only an immutable archive of the approved commit
 
 - Final integration: 21 runtime JavaScript syntax checks and 1,896 local HTML/CSS asset references passed; no missing referenced files.
 - Embedded native focus and scrolling are contained inside the prototype, keeping fresh case loads at the introduction.
+
+## Review deployment
+
+Preview: https://5152c94b.portfolio-2026-62m.pages.dev/#work
+Implementation commit: `e9fb868`.
+
+Verified the deployed card hierarchy, native handoff and expanded context, gallery return, and real AR video playback in the browser. The live custom domain remains on the reviewed `f053ea5` release; the new build was deployed only to `portfolio-refresh`.

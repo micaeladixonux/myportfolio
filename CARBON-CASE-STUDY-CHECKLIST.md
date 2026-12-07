@@ -83,3 +83,6 @@ Parent verified desktop and 390px mobile layouts, responsive material relationsh
 - [ ] Parent combined preview deployment and review with Micaela.
 
 Source details: loading label node1342:41954; original Search group1341:41791. Inspected source size45×45, magnifier stroke3.1px, artwork#464E5F, circle120×120. Source text-layer font is tokenized as fontFamily; the actual font family remains unverified, so the existing bundled Roboto is retained. These remaining fidelity limits must not be described as a pixel-perfect original export.
+
+Combined updated preview: https://5152c94b.portfolio-2026-62m.pages.dev/work/carbon-instincts/
+Preview deployment is complete; Micaela’s review and exact Carbon font/icon-export checks remain open.
