@@ -131,5 +131,14 @@ Shared Albums still needs distinct verified filter-result assets and the matchin
 - [x] Add AI onboarding case with original UI, interactive decisions, animation and rationale.
 - [x] Verify combined desktop/mobile experience: scheduling, campaign and Shared Albums native interactions; onboarding state navigation and visible mobile rationale feedback; no horizontal overflow at 390px.
 - [x] JavaScript syntax for 10 authored files, 55 local HTML/CSS references, deploy asset sizes and authored-source whitespace checks pass.
-- [ ] Publish and verify the combined review preview.
+- [x] Publish and verify the combined review preview.
 - [ ] Micaela review before updating production.
+
+Review preview: https://c345485f.portfolio-2026-62m.pages.dev/#work
+Implementation commit: `f275fbe`. Production remains at approved release `f053ea5`.
+
+- [x] Public gallery → new AI onboarding case → gallery return works; case state selection loads original controls.
+- [x] Public campaign uses the original dark surface; Shared Albums hero shows only Cupid shooting the arrow; scheduled work no longer contains the Gather stickers control.
+- [x] Local fonts, desktop/mobile interactions, CTA sizing, sample photo creation and native effect review/save were checked before deployment.
+
+The onboarding case is an interactive original-design walkthrough, not a recovered runnable app. Shared Albums now has five original PRD effect examples; paired per-photo generation results and Animate Me video remain outstanding. These scope notes stay in internal source documentation.

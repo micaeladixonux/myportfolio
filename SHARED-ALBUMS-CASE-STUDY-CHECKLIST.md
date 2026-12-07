@@ -84,3 +84,5 @@ Implementation boundaries, exact source component list and rebuild instructions 
 - [x] Check desktop and 390px layouts, original assets and no application console errors.
 
 Five suggestion examples are now available. Five paired transformations of the selected photo and the matching Animate Me video remain unverified; prepared source output continues to demonstrate review/save without live generation.
+
+- [x] Verified header-free Cupid hero on the deployed fidelity review: https://c345485f.portfolio-2026-62m.pages.dev/work/shared-albums/ .
