@@ -7,6 +7,8 @@ const here=import.meta.dirname;
 const sourceAssets=JSON.parse(fs.readFileSync(path.join(here,'source-assets.json'),'utf8'));
 const localSourceAssets={name:'local-source-assets',enforce:'pre',transform(code,id){if(!id.includes('@picsart/design-system')&&!id.includes('shared-albums-portfolio-source')&&!id.includes('/adapters/'))return;let result=code;for(const [url,local] of Object.entries(sourceAssets))result=result.split(url).join(local);return result===code?null:{code:result,map:null};}};
 const replacements={
+ '@/hooks/useFetchAnimation':'fetch-animation.ts',
+ '@/components/Preview/components/FilterOverlay$':'FilterOverlay-native.tsx',
  '@/components/Body/components/PrintGridItem$':'PrintGridItem-native.tsx',
  '@/components/Body/components/PrintScreen$':'PrintScreen-native.tsx',
  '@/hooks/useOnboardingAnimation':'onboarding-animation-native.ts',

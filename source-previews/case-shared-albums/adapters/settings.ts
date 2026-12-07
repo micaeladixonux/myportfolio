@@ -70,7 +70,7 @@ const DEFAULT_SETTINGS = {
     ],
     button_title: "Start your Valentine's album",
     info_text: 'Your album is only visible to the people you choose to add.',
-    icon: 'IconHeartOutline',
+    icon: null,
   },
   onboarding_create: {
     title: "Let's start your album",
@@ -299,11 +299,11 @@ const originalPhoto='./media/albums-filters.png';
 export const REMOTE_SETTINGS_CONFIG={shared_album_miniapp_config:{...SOURCE_REMOTE_SETTINGS_CONFIG.shared_album_miniapp_config,
  photo_whatsapp_share_enabled:false,
  ai_filters:{free_filter_count:3,free:[],paid:[
-  {id:'all-about-me',name:'All about me',previewUrl:originalPhoto},
-  {id:'retro-dance',name:'Retro Dance',previewUrl:originalPhoto},
-  {id:'cake-cutie',name:'Cake Cutie',previewUrl:originalPhoto},
-  {id:'master-cake',name:'Master Cake',previewUrl:originalPhoto},
-  {id:'bday-glow',name:'Bday Glow',previewUrl:originalPhoto}],
-  loading:{title:'The effect is being applied',subtitle:'Just a few more moments'},success_snackbar_message:'Your edit is ready'},
+  {id:'all-about-me',name:'All about me',previewUrl:'./media/effect-all-about-me.png'},
+  {id:'retro-dance',name:'Retro Dance',previewUrl:'./media/effect-retro-dance.png'},
+  {id:'cake-cutie',name:'Cake Cutie',previewUrl:'./media/effect-cake-cutie.png'},
+  {id:'master-cake',name:'Master Cake',previewUrl:'./media/effect-master-cake.png'},
+  {id:'bday-glow',name:'Bday Glow',previewUrl:'./media/effect-bday-glow.png'}],
+  loading:{title:'Your edit is being generated',subtitle:'Just a few moments'},success_snackbar_message:'Your edit is ready'},
  animate_me:{thumbnail_url:originalPhoto,name:'Animate me',webhook_id_paid:'',webhook_id_free:''}
 }};

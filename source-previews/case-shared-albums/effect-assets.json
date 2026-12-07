@@ -1,0 +1,25 @@
+{
+  "source": "Shared Album PRD design-example images",
+  "assets": [
+    {
+      "file": "public/media/effect-all-about-me.png",
+      "sha256": "fbf6b4e293ba3ea2af104f99f3b62065e4134bf030226389b44cf74557c94e2c"
+    },
+    {
+      "file": "public/media/effect-bday-glow.png",
+      "sha256": "b9155aa31946b58f5ccf303387a9b4012674cdeae337735f267b91046f881b00"
+    },
+    {
+      "file": "public/media/effect-cake-cutie.png",
+      "sha256": "715bb0df95db65122ad37d8b53d374a87d39ba6a317082185873d2f969100d1c"
+    },
+    {
+      "file": "public/media/effect-master-cake.png",
+      "sha256": "ce02c7401088cc81853431ccaf7ba2191a01aa70f240991d1272b8fe54be3dbb"
+    },
+    {
+      "file": "public/media/effect-retro-dance.png",
+      "sha256": "3011161d6b503562616f1bd970ecd6ed0788a0503591827988f8ef6f1251a53c"
+    }
+  ]
+}

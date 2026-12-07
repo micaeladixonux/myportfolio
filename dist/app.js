@@ -1,7 +1,7 @@
-import { sections, cardFace, content } from './print-content.js?v=20261207-r11';
+import { sections, cardFace, content } from './print-content.js?v=20261207-r14';
 import { createHoverTexture } from './hover-texture.js?v=20261207-r7';
 import { createProfilePortrait } from './profile.js?v=20261207-r7';
-import { initializeWorkGallery } from './work-gallery.js?v=20261207-r11';
+import { initializeWorkGallery } from './work-gallery.js?v=20261207-r14';
 
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 createHoverTexture(document.querySelector('#home'), document.querySelector('#hover-texture'), reducedMotion);

@@ -120,3 +120,16 @@ Source: `e000d52`, formatting cleanup `d2fbe26`, and readiness fix `f60e76f`.
 - [ ] Micaela reviews this preview before production publication.
 
 Shared Albums still needs distinct verified filter-result assets and the matching Animate Me video. Prepared sample results demonstrate generation/review/save; they are not live inference. Scheduling and campaign services also use local sample state. These limitations remain in their source README/checklists. The live custom domain remains at approved release `f053ea5`.
+
+
+## Source fidelity and public case cleanup — 7 December 2026
+
+- [x] Scheduled work: use locally served Gilroy, restore original falling-object interaction, remove internal acceptance/checkpoint copy; user confirms shipped.
+- [x] Campaign: restore original dark theme and remove internal demo/implementation notes; verify desktop/mobile.
+- [x] Remove redundant Try-style case entry links throughout existing public case pages; retain functional product controls.
+- [x] Shared Albums: isolated looping Cupid hero, original inset CTAs/loading, mocked photos, restored invitation art, five original Cupid examples. Paired generation outputs remain prepared source examples.
+- [x] Add AI onboarding case with original UI, interactive decisions, animation and rationale.
+- [x] Verify combined desktop/mobile experience: scheduling, campaign and Shared Albums native interactions; onboarding state navigation and visible mobile rationale feedback; no horizontal overflow at 390px.
+- [x] JavaScript syntax for 10 authored files, 55 local HTML/CSS references, deploy asset sizes and authored-source whitespace checks pass.
+- [ ] Publish and verify the combined review preview.
+- [ ] Micaela review before updating production.

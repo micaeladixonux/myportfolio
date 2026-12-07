@@ -1,0 +1,31 @@
+@use "@/styles/ds" as ds;
+.playground {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+.space {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  contain: layout paint;
+}
+.illustration {
+  position: absolute;
+  left: 0;
+  top: 0;
+  opacity: 0;
+  user-select: none;
+  pointer-events: none;
+}
+.art {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  pointer-events: none;
+}
+.art img {
+  position: absolute;
+  max-width: none;
+}

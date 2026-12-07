@@ -1,4 +1,4 @@
-import {motionMarkup,createCardMotion} from './work-motion.js?v=20261207-r11';
+import {motionMarkup,createCardMotion} from './work-motion.js?v=20261207-r14';
 export const workPieces=[
   {
     "id": "handoff",
@@ -6,8 +6,7 @@ export const workPieces=[
     "title": "A handover that keeps the thread.",
     "tone": "ink",
     "problem": "Changing specialists shouldn’t mean starting again.",
-    "decision": "The introduction happens in the existing conversation. People can see what was shared, keep Aura in the chat, bring her back, or stop a handover. Recovery is part of the flow.",
-    "kind": "Interactive prototype · sample conversation"
+    "decision": "The introduction happens in the existing conversation. People can see what was shared, keep Aura in the chat, bring her back, or stop a handover. Recovery is part of the flow."
   },
   {
     "id": "voice",
@@ -15,8 +14,7 @@ export const workPieces=[
     "title": "Same conversation. Another way in.",
     "tone": "rose",
     "problem": "Voice needs to feel continuous with the conversation, not like a separate app.",
-    "decision": "Listening, thinking, speaking and muted states share a quiet control surface. A live caption makes the response visible; the keyboard remains one tap away.",
-    "kind": "Interactive component · sample audio states"
+    "decision": "Listening, thinking, speaking and muted states share a quiet control surface. A live caption makes the response visible; the keyboard remains one tap away."
   },
   {
     "id": "carbon-search",
@@ -24,8 +22,7 @@ export const workPieces=[
     "title": "Make the wait understandable.",
     "tone": "mint",
     "problem": "Searching for the right dataset can feel like a black box.",
-    "decision": "A two-step search leads to recommended datasets. Each result keeps its match rationale visible, with an advanced search when the recommendations need refining.",
-    "kind": "Original search UI · motion study"
+    "decision": "A two-step search leads to recommended datasets. Each result keeps its match rationale visible, with an advanced search when the recommendations need refining."
   },
   {
     "id": "schedule",
@@ -33,8 +30,7 @@ export const workPieces=[
     "title": "Give the next run clear boundaries.",
     "tone": "ink",
     "problem": "“Do this every week” carries decisions about timing, cost and control.",
-    "decision": "A contextual suggestion opens a review of instructions, recurrence, time zone and credit limit. Confirmation leads to a task people can pause or change, with a receipt that keeps each result and its cost connected.",
-    "kind": "Interactive prototype · local sample tasks"
+    "decision": "A contextual suggestion opens a review of instructions, recurrence, time zone and credit limit. Confirmation leads to a task people can pause or change, with a receipt that keeps each result and its cost connected."
   },
   {
     "id": "reactions",
@@ -42,8 +38,7 @@ export const workPieces=[
     "title": "Small reactions. Clear feedback.",
     "tone": "lilac",
     "problem": "Feedback shouldn’t always need another message.",
-    "decision": "A compact reaction bar opens above the response. The selected reaction stays attached to that message, keeping the feedback and its context together.",
-    "kind": "Original reaction UI · animated layers"
+    "decision": "A compact reaction bar opens above the response. The selected reaction stays attached to that message, keeping the feedback and its context together."
   },
   {
     "id": "sage",
@@ -51,8 +46,7 @@ export const workPieces=[
     "title": "Take the suggestion into your room.",
     "tone": "sand",
     "problem": "A product image can’t tell you whether something will fit your space.",
-    "decision": "A product recommendation leads directly into room placement. The piece stays connected to the conversation while the person checks its scale and position in their space.",
-    "kind": "Original UI and 3D model · illustrative AR placement"
+    "decision": "A product recommendation leads directly into room placement. The piece stays connected to the conversation while the person checks its scale and position in their space."
   },
   {
   "id": "campaign",
@@ -60,8 +54,7 @@ export const workPieces=[
   "title": "Build a campaign with confidence.",
   "tone": "lilac",
   "problem": "People need to understand the creative, targeting and budget choices before committing ad spend.",
-  "decision": "A guided Google Ads setup brings country into Business, keeps creative choices editable, separates ad spend from generation credits, and ends with a review people can still change.",
-  "kind": "Original campaign popup · interactive prototype"
+  "decision": "A guided Google Ads setup brings country into Business, keeps creative choices editable, separates ad spend from generation credits, and ends with a review people can still change."
 },
   {
     "id": "carbon-feedback",
@@ -69,8 +62,7 @@ export const workPieces=[
     "title": "Make an AI suggestion editable.",
     "tone": "mint",
     "problem": "An AI-generated value should be a starting point, not an unquestionable answer.",
-    "decision": "Information, editing, regeneration and feedback are placed at the field where the decision happens. Manual entry remains available.",
-    "kind": "Original interface screens"
+    "decision": "Information, editing, regeneration and feedback are placed at the field where the decision happens. Manual entry remains available."
   },
   {
     "id": "matching",
@@ -78,8 +70,7 @@ export const workPieces=[
     "title": "Start with the task. Find the specialist.",
     "tone": "ink",
     "problem": "People know what they want to make before they know which agent they need.",
-    "decision": "Task-based starting points lead into a matched conversation. The specialist introduces their role while keeping the person’s request visible, so there is no need to repeat the brief.",
-    "kind": "Original matching prototype screens"
+    "decision": "Task-based starting points lead into a matched conversation. The specialist introduces their role while keeping the person’s request visible, so there is no need to repeat the brief."
   },
   {
     "id": "queue",
@@ -87,8 +78,7 @@ export const workPieces=[
     "title": "Keep creating while work is underway.",
     "tone": "lilac",
     "problem": "Waiting for a response shouldn’t make the composer unusable.",
-    "decision": "The queue makes pending input visible while the current response continues. It gives the next thought a place without confusing it with the work already in progress.",
-    "kind": "Motion captured from original components"
+    "decision": "The queue makes pending input visible while the current response continues. It gives the next thought a place without confusing it with the work already in progress."
   },
   {
   "id": "albums",
@@ -96,8 +86,7 @@ export const workPieces=[
   "title": "Shared memories, made together.",
   "tone": "rose",
   "problem": "An album needs to feel worth joining and easy to contribute to.",
-  "decision": "A welcome from Cupid, invitations to create together, AI edits that preserve the original, and conversations close to the photo. A product journey shaped through research, design and contributions to the codebase.",
-  "kind": "Original Shared Albums components"
+  "decision": "A welcome from Cupid, invitations to create together, AI edits that preserve the original, and conversations close to the photo. A product journey shaped through research, design and contributions to the codebase."
 },
   {
     "id": "carbon-rules",
@@ -105,8 +94,7 @@ export const workPieces=[
     "title": "Suggest the rule. Leave the decision.",
     "tone": "mint",
     "problem": "Reusing an allocation can save time, but the previous decision may not fit the next one.",
-    "decision": "The historic rule is a suggestion with a clear choice. The timeline and method expose the allocation so the person can inspect and adjust it.",
-    "kind": "Original interface details"
+    "decision": "The historic rule is a suggestion with a clear choice. The timeline and method expose the allocation so the person can inspect and adjust it."
   },
   {
     "id": "canvas",
@@ -114,8 +102,7 @@ export const workPieces=[
     "title": "Show where the agent is working.",
     "tone": "ink",
     "problem": "A busy indicator says something is happening, but not where.",
-    "decision": "Object-level presence makes an agent’s action legible on a shared canvas. Selection, movement and status stay connected to the item being changed.",
-    "kind": "Original canvas prototype captures"
+    "decision": "Object-level presence makes an agent’s action legible on a shared canvas. Selection, movement and status stay connected to the item being changed."
   },
 {
   "id": "carbon-material",
@@ -123,8 +110,7 @@ export const workPieces=[
   "title": "See what a material connects to.",
   "tone": "mint",
   "problem": "A material is part of a system, not an isolated record.",
-  "decision": "Composition, supplier, products and processes are connected in one view. The detail stays traceable while the person moves between the material and the things that depend on it.",
-  "kind": "Original material interface \u00b7 sample records"
+  "decision": "Composition, supplier, products and processes are connected in one view. The detail stays traceable while the person moves between the material and the things that depend on it."
 },
 {
   "id": "onboarding",
@@ -140,11 +126,10 @@ export const workPieces=[
   "title": "Make the allocation a visible choice.",
   "tone": "mint",
   "problem": "An allocation method needs to be inspectable before it is saved.",
-  "decision": "The method, included outputs and allocation controls sit together, so the person can review the basis of an allocation before saving it.",
-  "kind": "Original allocation interface \u00b7 motion study"
+  "decision": "The method, included outputs and allocation controls sit together, so the person can review the basis of an allocation before saving it."
 }
 ];
-const casePaths={handoff:'agent-handoff/',voice:'agent-voice/',albums:'shared-albums/',schedule:'agent-scheduling/',campaign:'marketing-campaign/','carbon-search':'carbon-instincts/#search','carbon-feedback':'carbon-instincts/#correction','carbon-rules':'carbon-instincts/#allocation','carbon-material':'carbon-instincts/#connections','carbon-method':'carbon-instincts/#allocation'};
+const casePaths={onboarding:'ai-onboarding/',handoff:'agent-handoff/',voice:'agent-voice/',albums:'shared-albums/',schedule:'agent-scheduling/',campaign:'marketing-campaign/','carbon-search':'carbon-instincts/#search','carbon-feedback':'carbon-instincts/#correction','carbon-rules':'carbon-instincts/#allocation','carbon-material':'carbon-instincts/#connections','carbon-method':'carbon-instincts/#allocation'};
 export function workContent(){return `<div class="dialog-body work-body"><header class="work-heading"><div><h2 class="dialog-title" id="dialog-title" tabindex="-1">The work, up close.</h2><p class="dialog-lead">The small decisions that make complex systems feel human.</p></div><div class="work-heading-note"><button class="motion-toggle" data-motion-toggle aria-pressed="false">Pause motion</button></div></header><div class="work-grid">${workPieces.map(p=>`<article class="work-card tone-${p.tone}" data-work-id="${p.id}"><div class="work-turn"><div class="work-face"><button class="work-preview" data-front-story="${p.id}" aria-label="Flip ${p.title}">${motionMarkup(p)}</button><div class="work-card-meta"><div><span>${p.project}</span><h3>${p.title}</h3></div><button class="work-story" data-story="${p.id}" aria-label="Flip ${p.title}">+</button></div></div><div class="work-reverse" role="group" tabindex="-1" data-return="${p.id}" aria-label="Back to ${p.title}" aria-describedby="${p.id}-question ${p.id}-decision" inert aria-hidden="true"><span>${p.project}</span><h3>${p.title}</h3><p class="work-question" id="${p.id}-question">${p.problem}</p><p class="work-decision" id="${p.id}-decision">${p.decision}</p>${p.id==='sage'?`<video class="work-detail-video" data-card-interactive controls muted loop playsinline preload="metadata" poster="./assets/work-originals/ar-demo-sage-room-poster.jpg" aria-label="Sage placing and adjusting an object in a real room"><source src="./assets/work-originals/ar-demo-sage-room.mp4" type="video/mp4"></video>`:''}${casePaths[p.id]?`<a class="work-case-link" data-case-link href="./work/${casePaths[p.id]}">Read the case study <span aria-hidden="true">↗</span></a>`:''}</div></div></article>`).join('')}</div></div>`;}
 export function initializeWorkGallery(root){
  const media=matchMedia('(prefers-reduced-motion: reduce)');

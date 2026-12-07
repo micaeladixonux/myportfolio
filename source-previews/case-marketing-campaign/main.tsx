@@ -43,7 +43,7 @@ function App(){
  useEffect(()=>{if(!notice)return;const timer=setTimeout(()=>setNotice(''),3500);return()=>clearTimeout(timer)},[notice]);
  return <><Main key={revision}/>{notice&&<div className="sample-notice" role="status">{notice}</div>}</>;
 }
-document.documentElement.classList.add('light');
+document.documentElement.classList.add('dark');
 function GalleryPlayer(){
  useFoundation({});
  const [time,setTime]=useState(2.5);

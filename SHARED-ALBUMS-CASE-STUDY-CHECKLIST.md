@@ -71,3 +71,16 @@
 Implementation boundaries, exact source component list and rebuild instructions are in `source-previews/case-shared-albums/README.md`.
 
 - [x] Delayed-parent readiness regression reproduced and repaired. With parent listener delayed three seconds, queued editing opens the filter rail; subsequent onboarding stays active after retry stops. Temporary QA files removed.
+
+## Original fidelity corrections — 7 December 2026
+
+- [x] Use the original Cupid shooting-arrow loop without the app header or onboarding screen crop.
+- [x] Restore Better Together artwork and original effect-loading animation.
+- [x] Match source Cascade Mobile-Web LG CTAs: 44px high, 24px inset, Gilroy 16/24 and original magenta.
+- [x] Mock initial photo contribution with three curated images; no personal uploads required.
+- [x] Add five distinct original PRD Cupid examples and matching suggestion/filter thumbnails.
+- [x] Verify native suggestion → detail → Add to album, preserving the original and adding the saved result.
+- [x] Remove redundant Try links and public implementation/QA notes.
+- [x] Check desktop and 390px layouts, original assets and no application console errors.
+
+Five suggestion examples are now available. Five paired transformations of the selected photo and the matching Animate Me video remain unverified; prepared source output continues to demonstrate review/save without live generation.

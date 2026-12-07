@@ -3,3 +3,10 @@
 .invitation-native{padding:16px}.invitation-native input,.invitation-native select{font:inherit;min-width:0;height:40px;border:1px solid #b7b7bf;border-radius:8px;background:#fff;padding:8px;color:#242429}.invitation-native input{flex:1;width:90px}.invitation-native select{max-width:100%}.invitation-native input:focus,.invitation-native select:focus{outline:2px solid #bd00cb;outline-offset:1px}.invitation-member{display:flex;align-items:center;gap:8px;min-height:44px}.invitation-member img,.invitation-avatar{width:36px;height:36px;flex:none;border-radius:50%;object-fit:cover}.invitation-avatar{display:grid;place-items:center;background:#f2f2f4}.invitation-member>div{display:flex;flex-direction:column;flex:1;min-width:0}.invitation-member>div>*{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
 .picker-header svg{fill:#17171b}
+
+/* Figma 14004:16997: Mobile-Web LG, 327 × 44 inside a 375px phone. */
+#root [class*="body-root-"]{box-sizing:border-box;min-width:0;width:100%;padding-inline:24px}
+#root [class*="onboarding-button-root-"]{width:100%;min-width:0;box-sizing:border-box}
+#root [class*="onboarding-button-root-"] button,#root [class*="our-memories-uploadButton-"] button{height:44px;min-height:44px;border-radius:24px;font-size:16px;line-height:24px;box-sizing:border-box;max-width:100%}
+#root [class*="onboarding-start-root-"],#root [class*="onboarding-create-root-"],#root [class*="onboarding-invite-root-"]{width:100%;min-width:0}
+.cupid-hero{position:fixed;inset:0;overflow:hidden;pointer-events:none}.cupid-hero>svg{width:100%;height:100%;display:block}

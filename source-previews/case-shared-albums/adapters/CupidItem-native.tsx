@@ -34,6 +34,9 @@ const CupidItem = ({
   return (
     <div
       className={classes.root}
+      role="button"
+      tabIndex={0}
+      onKeyDown={(event) => { if(event.key === 'Enter' || event.key === ' '){event.preventDefault();onClick(cupidEdit,index)} }}
       aria-label={ariaLabel}
       onClick={() => onClick(cupidEdit, index)}
     >

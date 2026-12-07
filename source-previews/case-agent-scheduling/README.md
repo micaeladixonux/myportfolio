@@ -25,3 +25,11 @@ The gallery uses a 460 × 940 native compact viewport, enlarged to approximately
 ## Ready handshake
 
 The native host repeats `schedule-ready` every 500ms while embedded until the first same-origin parent `schedule-scenario`, or a supported gallery `portfolio-motion`, acknowledges it. Listener registration precedes the first signal; acknowledgement and effect cleanup clear the interval. A browser harness delayed the parent listener by three seconds and confirmed the queued Review scenario opens after the next retry, with retries stopping afterwards.
+
+## Shipped case, original falling scene and native font
+
+Micaela confirmed the work is shipped. The public case now describes shipped work and design decisions; removed the internal acceptance/release checkpoint section, staging/debug commentary and repeated Try CTA. Internal evidence belongs in this adapter/checklist, not the public story.
+
+The previous imported working tree included a later tray/“Gather stickers” experiment. `TaskIllustrations.tsx`, `TaskIllustrations.module.scss` and `illustrationPhysics.js` are now exact copies of source commit `632c351` (original full-workspace falling illustration play) and substituted at build time. Original repositories are unchanged. These preserve the 21 source SVG pieces, staggered falling entrance, collision/settling, mouse-pointer nudge, responsive scale and reduced-motion static state.
+
+Cascade foundation declared `Gilroy-Fonts` but still used remote font URLs, which the isolated player CSP blocked. The build now maps all four original font faces (400/500/600/700) to the bundled source-identical local WOFF2 assets. The native body and form controls use Cascade’s `--fonts-gilroy`. Browser verification at desktop and 390px found Gilroy-Fonts on headings, labels, buttons, inputs and textareas, and no console errors. The original falling entrance and pointer physics were visually checked; mobile retains 21 pieces at the original smaller size.

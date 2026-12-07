@@ -36,12 +36,22 @@
 - [x] Root review preview deployment: https://b1aec868.portfolio-2026-62m.pages.dev/work/agent-scheduling/ .
 - [ ] Micaela review before production.
 
-## Boundaries
+## Publication context
 
-No published conversion/retention or production release claim. The November design review is not user research. The mobile acceptance report was partial. This case does not label the empty-state animation a research winner. Real cost estimates/enforcement, server persistence, physical-phone keyboard and notifications remain product/backend acceptance dependencies. Source sample prices and task results are demonstrations only.
+Micaela has confirmed this work is shipped. The public case reflects that confirmation. Historical implementation and acceptance notes remain private evidence, not a public caveat about release status.
 
 ## Delayed parent-script readiness
 
 - [x] Native child repeats its same-origin ready signal every 500ms while embedded, until the first supported parent scenario or gallery clock arrives. Cleanup cancels the retry timer.
 - [x] Rebuilt native output; original scheduling project untouched.
 - [x] Browser harness delayed the parent listener 3 seconds: 6 ready signals arrived before the listener, the seventh delivered Review, native Schedule task opened with Social content ideas, and no further ready signal arrived after acknowledgement. Temporary harness removed.
+
+## Shipped-work polish
+
+- [x] Remove public Evidence & boundaries/checkpoint section, its navigation entry, staging/QA commentary and Try CTA.
+- [x] Describe shipped work with public design rationale; no invented metrics.
+- [x] Restore original full-workspace falling/hover animation from source commit 632c351, preserving original assets and physics. Remove later tray/Gather stickers variation.
+- [x] Map all four Cascade Gilroy weights to source-identical local font files; set native body and form typography explicitly.
+- [x] Native build passes. Browser checks at desktop and 390px: original 21-piece drop and settled scene, pointer movement wakes physics, no Gather control, native headings/labels/buttons/inputs/textareas compute Gilroy-Fonts, no browser errors.
+- [x] Original source checkout unchanged; source snapshots and private provenance remain outside public output.
+- [ ] Root combined review preview and user review before production.

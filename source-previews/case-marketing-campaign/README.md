@@ -8,7 +8,7 @@ This adapter builds the **original Google Ads Manager creation popup**, not the 
 - Verified clean source HEAD: `60b148c70fb3e9a83d77f64a06bc78bd5dea302a`
 - Original imports: `Main`, `Header`, `Layout`, `Footer`, `ReviewPopup`, source store, native creative cards, targeting and copy models.
 - Original Cascade package installed: `@picsart/design-system` 13.19.4.
-- The original source is read-only. Vite aliases only the services and host bridge; `player.css` corrects the popup's viewport framing, light-theme secondary contrast and narrow review layout.
+- The original source is read-only. Vite aliases only the services and host bridge; `player.css` corrects the popup's dark-theme viewport framing and narrow review layout.
 - The gallery renders the real `VideoConceptCard` with the original catalog videos. It is a focused composition of two complete controls, not a cropped full application or screenshot slideshow.
 
 ## Build
@@ -67,3 +67,13 @@ Desktop Chrome through native UI:
 - Gallery pause freezes both video currentTime values; resume plays both. Case console and native popup console returned no errors.
 
 Root agent independently verified responsive review in IAB at390px and final gallery integration: full-width title, multiple visible scrolling tabs, readable Keep editing, full-label stacked CTA, return to Budget, selection0→2 and integrated card flip passed. The source adapter fixes double popup padding, header compression, stacked detail/copy grids, intrinsic tab widths, readable Keep editing and stacked full-label actions. Build passes; original lottie dependency emits its existing eval warning and Vite warns about the ~788KB JS chunk. CSP does not allow unsafe-eval; tested paths do not produce a runtime error.
+
+## Dark-theme and copy refinement
+
+The embedded popup and native gallery now use the original Cascade `.dark` theme from `src/styles.scss`. The public case shell remains off-white. Native Gilroy-Fonts, purple actions, inputs, panels, asset selection and Review all retain their source tokens. Removed the obsolete light-theme Back/Keep editing override. The popup notification also uses the native font token.
+
+Removed the public Try popup CTA, sample-data caption, TypeScript/build/service-adapter paragraph and extra demo disclaimers from decision copy. Kept the research comparison and public design rationale. Source/service/verification details remain here, outside the public build.
+
+During390px QA, corrected the native inline-button20px content wrapper clipping wrapped step labels. Budget options stack on narrow hosts so Recommended and descriptions remain legible. These are host-only responsive corrections; the original source checkout is untouched.
+
+Desktop and390px Business, Creative Assets, Budget and Review were inspected in dark mode, including white editable copy on native dark fields, readable Keep editing, full-label Build action and saved copy. Console returned no errors.

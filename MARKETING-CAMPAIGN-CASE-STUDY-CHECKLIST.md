@@ -42,3 +42,12 @@
 See `source-previews/case-marketing-campaign/README.md` for source provenance, reproduction, fixture boundaries and detailed verification.
 
 - [x] Delayed-parent readiness regression reproduced and repaired. With case JS delayed three seconds, Review now opens after acknowledgement; retry stops. Native gallery also accepts its late parent clock and stops retrying. Original product repository unchanged.
+
+## Dark theme and public-copy refinement
+- [x] Use original Cascade dark theme in the popup and gallery, with original Gilroy-Fonts.
+- [x] Keep the surrounding portfolio case off-white.
+- [x] Remove Try popup CTA and public engineering/demo commentary; retain rationale and supported study findings.
+- [x] Remove obsolete light-only secondary-button override.
+- [x] Fix wrapped mobile stage labels and stack budget choices so wording remains legible.
+- [x] Inspect Business, Creative Assets, Budget and Review atdesktop and390px; verify dark editing fields and readable footer actions.
+- [x] Build succeeds with original dependency warnings; no source-repo edits, commit or deployment.

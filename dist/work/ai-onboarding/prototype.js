@@ -1,0 +1,13 @@
+const base='../../assets/work-originals/approved/',screen=document.querySelector('#screen'),image=document.querySelector('#source-screen'),controls=document.querySelector('#controls');let state='offer';
+const descriptions={offer:'Your first AI generation is on us. Five credits to get started.',filters:'Apply an AI filter. A visual example connects a photo to a creative possibility.',editor:'The original editor result with Continue editing, Download and Enhance another actions.'};
+const rects={offer:[['See AI tools',5.8,85.3,88.7,6,'filters'],['Not now',29,92.6,42,4.4,'optional'],['Skip',82,6.9,13,3.3,'optional'],['Back',7,6.9,7,3.3,'optional']],filters:[['Pick a photo',11.4,49.5,77.1,5.9,'editor'],['Back',7,6.7,7,3.6,'offer'],['Skip',81.4,6.8,13,3.6,'optional']],editor:[['Back',8,6.8,7,3.2,'filters'],['Done',76.5,6.2,18,4,'finish'],['Continue editing',6.1,83.2,74.4,5.5,'continue'],['Download image',83.5,83.2,12,5.5,'save'],['Enhance another',6.1,89.7,89.1,5.5,'filters']]};
+const send=(type,extra={})=>parent.postMessage({type,...extra},location.origin);
+function show(name,notify=true){if(!rects[name])return;state=name;screen.dataset.state=name;delete screen.dataset.focus;screen.classList.remove('step-enter');image.src=base+'onboarding-'+(name==='editor'?'edit':name)+'.png';image.alt=descriptions[name];controls.replaceChildren();
+ if(name==='editor'){
+  const mask=document.createElement('div');mask.className='editor-clear';controls.append(mask);
+  const detail=document.createElement('div');detail.className='portrait-detail';detail.innerHTML='<img src="'+base+'onboarding-edit.png" alt="">';controls.append(detail);
+ }
+ rects[name].forEach(([label,x,y,w,h,action])=>{const b=document.createElement('button');b.className='hotspot';b.setAttribute('aria-label',label);b.style.cssText=`left:${x}%;top:${y}%;width:${w}%;height:${h}%`;b.addEventListener('click',()=>{controls.querySelectorAll('[data-selected]').forEach(el=>delete el.dataset.selected);b.dataset.selected='true';b.classList.remove('tap');void b.offsetWidth;b.classList.add('tap');if(rects[action])show(action);else{screen.dataset.focus=action==='continue'?'photo':'';send('onboarding-inspect',{action})}});controls.append(b)});
+ requestAnimationFrame(()=>screen.classList.add('step-enter'));if(notify)send('onboarding-state',{name});
+}
+let retry;const ready=()=>send('onboarding-ready');addEventListener('message',e=>{if(e.source!==parent||e.origin!==location.origin||e.data?.type!=='onboarding-step'||!rects[e.data.name])return;clearInterval(retry);show(e.data.name,false)});show('offer',false);if(parent!==window)retry=setInterval(ready,500);ready();
