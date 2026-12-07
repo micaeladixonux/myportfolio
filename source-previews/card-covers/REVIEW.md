@@ -32,3 +32,18 @@ All alternative source exports remain unchanged. Crops, camera movements, transi
 ## Validation
 
 All 22 MP4/JPEG pairs were checked for dimensions, decoded frames and nonempty first/last content. Pale Carbon UI was inspected visually as well as checked numerically. Browser checks cover 390px and desktop, all six case covers, lazy loading, looping, touch flip/return, filters/counts/reset and selected controls without underlines. Case agents exercised the original players and all 52 affected decision tabs after removing trade-off copy.
+
+## Second review: animated UI, rather than screenshot transitions
+
+The 7 December revision replaces the earlier whole-image dissolves with separately animated original UI groups. Shared controls stay in view while message bubbles, choice cards, receipts and field rows arrive or change. Source labels and values are retained. The original AR footage remains unchanged.
+
+- `scripts/render-launch-covers.py` builds the focused interaction films from original UI cutouts, the native voice waveform, the actual Cupid Lottie and original campaign video assets.
+- `scripts/render-case-launch-covers.py` supplies the Agents, Marketing and Voice case stories.
+- `scripts/render-selected-case-covers.py` supplies Activation, Carbon and Albums. Albums now leads with the actual photo/comment UI, not Cupid.
+- Original UI colours remain intact: Marketing/Agents are dark, Carbon/Albums are light, Voice keeps its light pink surface. The portfolio stage is neutral.
+- Timeline sheets in `launch-review/` are internal review artefacts, outside `dist`; they are not public case-study content.
+- Layout review covered desktop and 390px, compact numbered Albums tabs, Activation's original-ratio phone frames, smaller card logos and restored print-to-Work navigation.
+
+No missing original design states have been invented. Carbon's source contains placeholder material labels; those stay faithful to the source. The full interactive players remain the place to explore each flow.
+
+Final revised media validation: all 22 MP4s decoded end to end, with 960×720 posters and 30fps video; no oversize assets. Hosted review: https://b88f5e5a.portfolio-2026-62m.pages.dev/work/ — six case covers decode/play, interaction read/return pauses and resumes, and 390px view has no horizontal overflow.

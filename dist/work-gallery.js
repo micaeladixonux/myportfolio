@@ -1,9 +1,9 @@
 import {caseHrefForInteraction} from './work-projects.js';
-import {motionMarkup,createCardMotion} from './work-motion.js?v=20261207-atlas4';
+import {motionMarkup,createCardMotion} from './work-motion.js?v=20261207-review2';
 export const workPieces=[
   {
     "id": "handoff",
-    "project": "Picsart · AI Agents",
+    "project": "AI Agents",
     "title": "A handover that keeps the thread.",
     "tone": "ink",
     "problem": "Changing specialists shouldn’t mean starting again.",
@@ -11,7 +11,7 @@ export const workPieces=[
   },
   {
     "id": "voice",
-    "project": "Picsart · AI Agents",
+    "project": "AI Agents",
     "title": "Same conversation. Another way in.",
     "tone": "rose",
     "problem": "Voice needs to feel continuous with the conversation, not like a separate app.",
@@ -27,7 +27,7 @@ export const workPieces=[
   },
   {
     "id": "schedule",
-    "project": "Picsart · AI Agents",
+    "project": "AI Agents",
     "title": "Give the next run clear boundaries.",
     "tone": "ink",
     "problem": "“Do this every week” carries decisions about timing, cost and control.",
@@ -35,7 +35,7 @@ export const workPieces=[
   },
   {
     "id": "reactions",
-    "project": "Picsart · AI Agents",
+    "project": "AI Agents",
     "title": "Small reactions. Clear feedback.",
     "tone": "lilac",
     "problem": "Feedback shouldn’t always need another message.",
@@ -43,7 +43,7 @@ export const workPieces=[
   },
   {
     "id": "sage",
-    "project": "Picsart · AI Agents",
+    "project": "AI Agents",
     "title": "Take the suggestion into your room.",
     "tone": "sand",
     "problem": "A product image can’t tell you whether something will fit your space.",
@@ -67,7 +67,7 @@ export const workPieces=[
   },
   {
     "id": "matching",
-    "project": "Picsart · AI Agents",
+    "project": "AI Agents",
     "title": "Start with the task. Find the specialist.",
     "tone": "ink",
     "problem": "People know what they want to make before they know which agent they need.",
@@ -75,7 +75,7 @@ export const workPieces=[
   },
   {
     "id": "queue",
-    "project": "Picsart · AI Agents",
+    "project": "AI Agents",
     "title": "Keep creating while work is underway.",
     "tone": "lilac",
     "problem": "Waiting for a response shouldn’t make the composer unusable.",
@@ -99,7 +99,7 @@ export const workPieces=[
   },
   {
     "id": "canvas",
-    "project": "Picsart · AI Agents",
+    "project": "AI Agents",
     "title": "Show where the agent is working.",
     "tone": "ink",
     "problem": "A busy indicator says something is happening, but not where.",

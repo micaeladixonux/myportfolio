@@ -1,6 +1,6 @@
 import { speakingContent, thoughtsContent } from './editorial-content.js?v=20261207-shell2';
 export const sections = {
-  work: { title: 'Work gallery', kicker: 'Work, in the details', image: 'covers/case-agents.jpg', imageClass: 'work-print-primary', turn: -6 },
+  work: { title: 'Work gallery', kicker: 'Work, in the details', image: 'agents-system.png', imageClass: 'agent-thumb', turn: -6 },
   about: { title: 'About me', kicker: 'Designer, maker & human', image: '01-curating.png', portrait: true, turn: 5 },
   speaking: { title: 'Speaking', kicker: 'On stage & in conversation', image: '01-curating.png', imageClass: 'speaking-thumb', turn: -8 },
   thoughts: { title: 'Thoughts', kicker: 'Notes to self, and you', image: 'thoughts.svg', turn: 7 }
@@ -8,7 +8,7 @@ export const sections = {
 export const portrait = '<span class="portrait-crop"><img src="./assets/01-curating.png" alt="Micaela Dixon looking back at the camera"></span>';
 export function cardFace(id) {
   const s = sections[id];
-  const image = id === 'work' ? '<span class="work-print-composition"><img class="work-print-primary" draggable="false" src="./assets/covers/case-agents.jpg" alt=""><img class="work-print-detail" draggable="false" src="./assets/covers/case-albums.jpg" alt=""></span>' : s.portrait ? portrait : s.image ? '<img draggable="false" class="' + s.imageClass + '" src="./assets/' + s.image + '" alt="">' : '¿';
+  const image = s.portrait ? portrait : s.image ? '<img draggable="false" class="' + s.imageClass + '" src="./assets/' + s.image + '" alt="">' : '¿';
   return '<span class="card-image ' + (!s.image ? 'thought-art' : '') + '">' + image + '</span><span class="card-caption">' + s.title + '<small aria-hidden="true">↗</small></span>';
 }
 const email = 'mailto:ux.micaeladixon@gmail.com';

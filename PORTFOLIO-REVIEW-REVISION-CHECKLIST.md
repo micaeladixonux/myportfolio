@@ -1,0 +1,50 @@
+# Portfolio review revisions — 7 December 2026
+
+Review only; publish to production after Micaela reviews the changes.
+
+## Content and layout
+
+- [x] Remove Marketing’s “Study method and limits” disclosure and its copy.
+- [x] Remove Marketing’s “Why this choice” disclosure and its copy.
+- [x] Remove Activation’s “The decision” disclosures and their copy, in both journeys.
+- [x] Put Cadence and Audience comparison screens into phone frames.
+- [x] Fix Shared Albums spacing between topics and introduction, heading and decisions, tabs and rationale.
+- [x] Match Shared Albums’ compact segmented switch to Intent-led onboarding.
+- [x] Match the compact numbered decision-tab styling, including Keep the conversation in place. Confirmed by Micaela.
+- [x] Keep the actual comments prototype and its interactions intact.
+
+## Gallery and home
+
+- [x] Make company logos much smaller on cards.
+- [x] Rename the main AI Agents card to “AI Agents”.
+- [x] Match Back to home to the glass Back to work button, including its arrow.
+- [x] Remove the visible “Selected work” eyebrow.
+- [x] Restore the earlier single-image Work print; remove the Cupid inset.
+- [x] Replace Shared Albums’ case/next-project cover with real album/photo UI.
+
+## Motion direction
+
+- [x] Replace screenshot dissolves with separately animated UI elements: entrance, action, response, readable result.
+- [x] Review handoff and campaign examples before extending the motion treatment.
+- [x] Update the interaction previews using original product UI and assets.
+- [x] Give the six case-study covers short, distinct sequences showing intent → interaction → result.
+- [x] Keep original AR footage and Cupid in their relevant product interactions.
+- [x] Preserve looping, reduced-motion posters, offscreen pausing and tap-to-flip behaviour.
+
+## Verification and delivery
+
+- [x] Check desktop and 390px layouts, selected states and keyboard tabs.
+- [x] Check original prototype controls after disclosure removal.
+- [x] Inspect motion at intermediate frames and at actual card size for clipping, readable holds and continuity.
+- [x] Validate media and local links, then publish and verify a new review deployment.
+- [x] Update the checklist with completed work and any remaining source gaps.
+
+## Review delivery
+
+- Review URL: https://b88f5e5a.portfolio-2026-62m.pages.dev/work/
+- Live production remains on its approved version; this release is preview only.
+- Verified desktop and 390px layout, all six hosted case-cover videos, mobile details, tap-to-return, pause while reading and resume. No console errors in the final review tab.
+- Decoded all 22 videos end to end at 960×720 / 30fps; poster dimensions and file limits passed.
+- Checked 10 HTML pages and 74 reachable authored entrypoints; no missing local assets, links, anchors or syntax errors.
+- Render review caught and fixed voice background patches, incomplete text, queue tap alignment, a clipped source caption and the AI Agents transition overlap.
+- Source constraint: Carbon original exports contain placeholder material labels. Those remain unchanged; no invented values or completed result states were added.

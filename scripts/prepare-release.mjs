@@ -13,7 +13,7 @@ const assetOrigin = mode === 'preview' ? 'https://portfolio-refresh.portfolio-20
 const escape = value => String(value).replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 const mainPages = new Map([
   ['index.html', { url: '/', title: 'Micaela Dixon — The human side of AI', description: 'Staff Product Designer, Agentic Experiences at Picsart. I design, build and ship in code, with AI expertise and a PM mindset.', image: '/assets/covers/case-agents.jpg' }],
-  ['work/index.html', { url: '/work/', title: 'Selected work — Micaela Dixon', description: 'Explore six product design case studies and the interaction details behind them: AI agents, marketing, voice, activation, carbon data and shared creativity.', image: '/assets/covers/case-agents.jpg' }],
+  ['work/index.html', { url: '/work/', title: 'Work — Micaela Dixon', description: 'Explore six product design case studies and the interaction details behind them: AI agents, marketing, voice, activation, carbon data and shared creativity.', image: '/assets/covers/case-agents.jpg' }],
   ...projects.map(project => [project.href.slice(1) + 'index.html', {url:project.href, title:project.client === project.title ? project.title + ' — Micaela Dixon' : project.title + ' · ' + project.client + ' — Micaela Dixon', description:project.summary, image:project.poster || '/assets/covers/case-' + project.id + '.jpg'}]),
 ]);
 await mkdir(path.dirname(output), { recursive:true });

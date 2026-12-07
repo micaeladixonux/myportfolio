@@ -9,7 +9,7 @@ export const topics = [
 
 export const projects = [
   {
-    id: 'agents', poster: '/assets/covers/case-agents.jpg', title: 'Picsart AI Agents', client: 'Picsart',
+    id: 'agents', poster: '/assets/covers/case-agents.jpg', title: 'AI Agents', client: 'Picsart',
     summary: 'Creative agents that keep the person in control, from the first brief to the next scheduled task.',
     href: '/work/ai-agents/', previewId: 'handoff',
     tags: ['agentic-experiences', 'conversational-ux', 'complex-workflows'],

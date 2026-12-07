@@ -24,3 +24,24 @@
 .change-comparison{display:grid;gap:1px;background:#dcdce1;border:1px solid #dcdce1;border-radius:16px;overflow:hidden;margin:22px 0}.change-comparison>div{padding:17px 20px;background:#f0f0f3}.change-comparison span{font-size:11px;color:#68686f}.change-comparison p{font-size:14px!important;color:#35353b!important;margin:7px 0 0;line-height:1.5!important}.decision-copy{padding-top:25px}.decision-copy h3{font-size:25px}.decision-copy>p:not(.small-label){font-size:15px}.detail-note{display:none}.concept-path li{position:relative}.concept-path li+li:before{content:'↓';position:absolute;top:-17px;left:30px;color:#86868d}.concept-panel{background:#f1f1f4}.research-credit{color:#64646b}.tradeoff summary{font-size:13px;min-height:36px}.tradeoff{margin-top:18px;padding-top:12px}
 @media(min-width:1000px){.interaction-layout{grid-template-columns:minmax(280px,.9fr) minmax(360px,1.1fr);gap:48px}.decision-column{position:sticky;top:90px}.prototype-stage{position:static}.decision-tabs button{padding:13px 16px}.decision-copy{padding-inline:16px}.phone-shell{height:700px}}
 @media(max-width:650px){.interaction-layout{display:flex;flex-direction:column;gap:18px}.decision-column{display:contents}.decision-tabs{order:0}.decision-copy{order:1!important;padding:0 8px!important}.decision-copy .small-label{display:none}.decision-copy h3{font-size:23px;margin-bottom:10px}.decision-copy>p:not(.small-label){font-size:14px;line-height:1.5;margin-bottom:0}.tradeoff{margin-top:12px;padding-top:8px}.prototype-stage{order:2!important;width:100%}.phone-shell{height:min(680px,calc(100dvh - 140px));min-height:480px}.concept-panel{padding:24px}.concept-panel h3{font-size:25px}.concept-panel p:not(.small-label){font-size:14px}.research-credit{font-size:13px}}
+
+/* One fluid rhythm for the case shell; the native product player is untouched. */
+:root{--album-space-copy:clamp(20px,2vw,28px);--album-space-group:clamp(24px,2.4vw,32px)}
+.hero-copy .case-topics{margin-block:var(--album-space-copy)}
+#prototype .section-heading{margin-bottom:var(--album-space-group)}
+.decision-column{display:flex;flex-direction:column;gap:var(--album-space-copy);padding-top:0;min-width:0}
+.decision-column .decision-tabs{display:flex;flex-direction:column;gap:4px;width:min(100%,400px)}
+.decision-column .decision-tabs button{display:grid;grid-template-columns:18px minmax(0,1fr);align-items:center;gap:14px;min-height:48px;padding:12px 16px;font-size:15px;line-height:1.35;border-radius:16px}
+.decision-column .decision-tabs button span{align-self:center;font-size:11px;line-height:1;color:#7b7b82;font-variant-numeric:tabular-nums}
+.portfolio-liquid .decision-column .decision-copy{margin:0;padding:var(--album-space-copy)!important}
+.decision-column .decision-copy>p:last-child{margin-bottom:0}
+.portfolio-liquid .concept-switch{display:flex;flex-wrap:nowrap;width:fit-content;max-width:100%;gap:4px;padding:5px;border-radius:25px;margin:0 0 var(--album-space-group)}
+.portfolio-liquid .concept-switch>button{flex:0 1 auto;border:0;border-radius:22px;padding:13px 23px;font-size:14px;line-height:1.3;color:#6e6e73;white-space:nowrap}
+.portfolio-liquid .concept-switch>button[aria-selected=true]{color:#1d1d1f}
+@media(max-width:650px){
+ .interaction-layout{gap:var(--album-space-group)}
+ .decision-column{display:flex;width:100%;gap:var(--album-space-copy)}
+ .decision-column .decision-tabs{width:100%}
+ .decision-column .decision-tabs button{font-size:14px;min-height:46px;padding:12px 14px;gap:12px}
+ .portfolio-liquid .concept-switch>button{font-size:12px;padding:12px 10px}
+}

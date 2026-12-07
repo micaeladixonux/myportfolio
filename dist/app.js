@@ -1,4 +1,4 @@
-import { sections, cardFace, content } from './print-content.js?v=20261207-shell2';
+import { sections, cardFace, content } from './print-content.js?v=20261207-review2';
 import { createHoverTexture } from './hover-texture.js?v=20261207-r7';
 import { createProfilePortrait } from './profile.js?v=20261207-r7';
 

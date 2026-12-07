@@ -1,3 +1,11 @@
 .project-brands{display:inline-flex;align-items:center;gap:16px;min-height:34px;max-width:100%;margin-bottom:15px;vertical-align:middle}.project-brands img{display:block;object-fit:contain;width:auto;max-width:138px;height:23px;flex-shrink:0}.project-brands img.brand-google{height:28px;width:28px}.project-brands img.brand-openai{height:60px;width:134px;max-width:none;margin-block:-13px}.project-brands img.brand-carbon{height:34px;max-width:148px}.brand-divider{width:1px;height:20px;background:#cccdd1}.project-copy .project-brands{margin-bottom:13px}.project-copy .project-client{display:none}.project-brands+.eyebrow{margin-top:8px}@media(max-width:700px){.project-brands{gap:15px}.project-brands img{height:21px}}
 
 @media(max-width:700px){.project-brands img.brand-openai{width:116px;height:52px;margin-block:-9px}}
+
+/* Card marks identify the project quietly; case headers retain their larger marks. */
+.project-copy .project-brands{min-height:24px;height:24px;gap:10px;margin-bottom:10px}
+.project-copy .project-brands img{height:14px;max-width:84px}
+.project-copy .project-brands .brand-google{width:18px;height:18px}
+.project-copy .project-brands .brand-openai{width:90px;max-width:90px;height:40px;margin-block:-8px}
+.project-copy .project-brands .brand-carbon{width:23px;height:23px;max-width:23px;object-fit:cover;object-position:left}
+.project-copy .project-brands .brand-divider{height:13px}

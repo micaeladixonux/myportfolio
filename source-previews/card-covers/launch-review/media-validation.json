@@ -1,0 +1,134 @@
+[
+  {
+    "name": "albums",
+    "frames": 240,
+    "seconds": 8.0,
+    "bytes": 1036646
+  },
+  {
+    "name": "campaign",
+    "frames": 240,
+    "seconds": 8.0,
+    "bytes": 1460436
+  },
+  {
+    "name": "canvas",
+    "frames": 240,
+    "seconds": 8.0,
+    "bytes": 301936
+  },
+  {
+    "name": "carbon-feedback",
+    "frames": 240,
+    "seconds": 8.0,
+    "bytes": 116734
+  },
+  {
+    "name": "carbon-material",
+    "frames": 240,
+    "seconds": 8.0,
+    "bytes": 297468
+  },
+  {
+    "name": "carbon-method",
+    "frames": 240,
+    "seconds": 8.0,
+    "bytes": 220383
+  },
+  {
+    "name": "carbon-rules",
+    "frames": 240,
+    "seconds": 8.0,
+    "bytes": 199361
+  },
+  {
+    "name": "carbon-search",
+    "frames": 240,
+    "seconds": 8.0,
+    "bytes": 124935
+  },
+  {
+    "name": "case-activation",
+    "frames": 240,
+    "seconds": 8.0,
+    "bytes": 601317
+  },
+  {
+    "name": "case-agents",
+    "frames": 300,
+    "seconds": 10.0,
+    "bytes": 316396
+  },
+  {
+    "name": "case-albums",
+    "frames": 240,
+    "seconds": 8.0,
+    "bytes": 552530
+  },
+  {
+    "name": "case-carbon",
+    "frames": 240,
+    "seconds": 8.0,
+    "bytes": 171531
+  },
+  {
+    "name": "case-marketing",
+    "frames": 300,
+    "seconds": 10.0,
+    "bytes": 816110
+  },
+  {
+    "name": "case-voice",
+    "frames": 300,
+    "seconds": 10.0,
+    "bytes": 340815
+  },
+  {
+    "name": "handoff",
+    "frames": 240,
+    "seconds": 8.0,
+    "bytes": 651563
+  },
+  {
+    "name": "matching",
+    "frames": 240,
+    "seconds": 8.0,
+    "bytes": 296442
+  },
+  {
+    "name": "onboarding",
+    "frames": 240,
+    "seconds": 8.0,
+    "bytes": 442171
+  },
+  {
+    "name": "queue",
+    "frames": 240,
+    "seconds": 8.0,
+    "bytes": 162285
+  },
+  {
+    "name": "reactions",
+    "frames": 240,
+    "seconds": 8.0,
+    "bytes": 182358
+  },
+  {
+    "name": "sage",
+    "frames": 270,
+    "seconds": 9.0,
+    "bytes": 1777573
+  },
+  {
+    "name": "schedule",
+    "frames": 240,
+    "seconds": 8.0,
+    "bytes": 295816
+  },
+  {
+    "name": "voice",
+    "frames": 240,
+    "seconds": 8.0,
+    "bytes": 158273
+  }
+]

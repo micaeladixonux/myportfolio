@@ -1,7 +1,7 @@
 import {projectBrandMarkup} from '../project-branding.js';
-import {projects,topics,interactionTags,caseHrefForInteraction} from '../work-projects.js?v=20261207-atlas4';
-import {workPieces,interactionCard,initializeWorkGallery} from '../work-gallery.js?v=20261207-atlas2';
-import {motionMarkup,createCardMotion} from '../work-motion.js?v=20261207-atlas4';
+import {projects,topics,interactionTags,caseHrefForInteraction} from '../work-projects.js?v=20261207-review2';
+import {workPieces,interactionCard,initializeWorkGallery} from '../work-gallery.js?v=20261207-review2';
+import {motionMarkup,createCardMotion} from '../work-motion.js?v=20261207-review2';
 
 const panel=document.querySelector('#work-content'),viewButtons=[...document.querySelectorAll('[data-view]')],filters=document.querySelector('#topic-filters');
 const labels=Object.fromEntries(topics.map(topic=>[topic.id,topic.label])),views=['case-studies','interactions'],topicIds=['all',...topics.map(topic=>topic.id)],storageKey='portfolio-work-return';

@@ -1,0 +1,227 @@
+[
+  {
+    "id": "handoff",
+    "size": [
+      960,
+      720
+    ],
+    "duration": 8.0,
+    "fps": 30.0,
+    "bytes": 651563,
+    "posterSize": [
+      960,
+      720
+    ],
+    "initialMotionDifference": 35.824
+  },
+  {
+    "id": "campaign",
+    "size": [
+      960,
+      720
+    ],
+    "duration": 8.0,
+    "fps": 30.0,
+    "bytes": 1460436,
+    "posterSize": [
+      960,
+      720
+    ],
+    "initialMotionDifference": 112.604
+  },
+  {
+    "id": "reactions",
+    "size": [
+      960,
+      720
+    ],
+    "duration": 8.0,
+    "fps": 30.0,
+    "bytes": 182358,
+    "posterSize": [
+      960,
+      720
+    ],
+    "initialMotionDifference": 21.04
+  },
+  {
+    "id": "queue",
+    "size": [
+      960,
+      720
+    ],
+    "duration": 8.0,
+    "fps": 30.0,
+    "bytes": 162285,
+    "posterSize": [
+      960,
+      720
+    ],
+    "initialMotionDifference": 10.969
+  },
+  {
+    "id": "matching",
+    "size": [
+      960,
+      720
+    ],
+    "duration": 8.0,
+    "fps": 30.0,
+    "bytes": 296442,
+    "posterSize": [
+      960,
+      720
+    ],
+    "initialMotionDifference": 11.082
+  },
+  {
+    "id": "schedule",
+    "size": [
+      960,
+      720
+    ],
+    "duration": 8.0,
+    "fps": 30.0,
+    "bytes": 295816,
+    "posterSize": [
+      960,
+      720
+    ],
+    "initialMotionDifference": 14.596
+  },
+  {
+    "id": "voice",
+    "size": [
+      960,
+      720
+    ],
+    "duration": 8.0,
+    "fps": 30.0,
+    "bytes": 158273,
+    "posterSize": [
+      960,
+      720
+    ],
+    "initialMotionDifference": 11.43
+  },
+  {
+    "id": "albums",
+    "size": [
+      960,
+      720
+    ],
+    "duration": 8.0,
+    "fps": 30.0,
+    "bytes": 1036646,
+    "posterSize": [
+      960,
+      720
+    ],
+    "initialMotionDifference": 4.847
+  },
+  {
+    "id": "onboarding",
+    "size": [
+      960,
+      720
+    ],
+    "duration": 8.0,
+    "fps": 30.0,
+    "bytes": 442171,
+    "posterSize": [
+      960,
+      720
+    ],
+    "initialMotionDifference": 5.69
+  },
+  {
+    "id": "canvas",
+    "size": [
+      960,
+      720
+    ],
+    "duration": 8.0,
+    "fps": 30.0,
+    "bytes": 301936,
+    "posterSize": [
+      960,
+      720
+    ],
+    "initialMotionDifference": 25.509
+  },
+  {
+    "id": "carbon-search",
+    "size": [
+      960,
+      720
+    ],
+    "duration": 8.0,
+    "fps": 30.0,
+    "bytes": 124935,
+    "posterSize": [
+      960,
+      720
+    ],
+    "initialMotionDifference": 7.792
+  },
+  {
+    "id": "carbon-feedback",
+    "size": [
+      960,
+      720
+    ],
+    "duration": 8.0,
+    "fps": 30.0,
+    "bytes": 116734,
+    "posterSize": [
+      960,
+      720
+    ],
+    "initialMotionDifference": 9.641
+  },
+  {
+    "id": "carbon-rules",
+    "size": [
+      960,
+      720
+    ],
+    "duration": 8.0,
+    "fps": 30.0,
+    "bytes": 199361,
+    "posterSize": [
+      960,
+      720
+    ],
+    "initialMotionDifference": 14.831
+  },
+  {
+    "id": "carbon-material",
+    "size": [
+      960,
+      720
+    ],
+    "duration": 8.0,
+    "fps": 30.0,
+    "bytes": 297468,
+    "posterSize": [
+      960,
+      720
+    ],
+    "initialMotionDifference": 8.119
+  },
+  {
+    "id": "carbon-method",
+    "size": [
+      960,
+      720
+    ],
+    "duration": 8.0,
+    "fps": 30.0,
+    "bytes": 220383,
+    "posterSize": [
+      960,
+      720
+    ],
+    "initialMotionDifference": 7.588
+  }
+]
