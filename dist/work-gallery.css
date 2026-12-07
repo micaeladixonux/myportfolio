@@ -27,6 +27,10 @@
 .work-reverse .work-question{font-size:18px;line-height:1.35;margin:0;color:#38383c;max-width:36ch}
 .work-reverse .work-decision{padding-top:16px;border-top:1px solid #1d1d1f14;max-width:48ch}
 .work-detail-video{display:block;width:100%;height:300px;max-height:45vh;object-fit:contain;border-radius:18px;background:#e9e9eb;margin-top:4px;cursor:auto}
+/* The AR front sets the card height; its longer details scroll within it. */
+.work-card[data-work-id="sage"] .work-turn{position:relative}
+.work-card[data-work-id="sage"] .work-reverse{position:absolute;inset:0;min-height:0;overflow-y:auto;overscroll-behavior-y:contain;scrollbar-width:thin;scrollbar-color:#c5c5ca transparent}
+.work-card[data-work-id="sage"] .work-reverse>*{flex-shrink:0}
 .work-reverse:focus-visible,.work-card button:focus-visible,.motion-toggle:focus-visible{outline:3px solid #6d866f;outline-offset:3px}
 @media(max-width:650px){
  .work-body{padding:24px 12px}

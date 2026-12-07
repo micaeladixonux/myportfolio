@@ -51,3 +51,12 @@ Preview: https://5152c94b.portfolio-2026-62m.pages.dev/#work
 Implementation commit: `e9fb868`.
 
 Verified the deployed card hierarchy, native handoff and expanded context, gallery return, and real AR video playback in the browser. The live custom domain remains on the reviewed `f053ea5` release; the new build was deployed only to `portfolio-refresh`.
+
+## Card height and laptop fit follow-up
+
+- [x] Keep the AR card at its natural front height; prevent the video on the reverse from stretching the grid.
+- [x] Scroll the details inside the flipped AR card, with the full video height and native controls preserved.
+- [x] Start the details at the top on each flip.
+- [x] Verify desktop and 390px mobile: front/back remain the same height; scrolling reaches the video and playback does not flip the card.
+- [ ] Fit the original Carbon prototype to the laptop display in normal, expanded and mobile layouts.
+- [ ] Publish both follow-up fixes to a review preview.

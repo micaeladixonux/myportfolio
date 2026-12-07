@@ -167,6 +167,7 @@ export function initializeWorkGallery(root){
  function turn(card,on){
   card.classList.toggle('work-flipped',on);
   const front=card.querySelector('.work-face'),back=card.querySelector('.work-reverse');
+  if(on)back.scrollTop=0;
   front.inert=on;front.setAttribute('aria-hidden',String(on));
   front.querySelectorAll('button').forEach(b=>b.setAttribute('aria-expanded',String(on)));
   back.inert=!on;back.tabIndex=on?0:-1;back.setAttribute('aria-hidden',String(!on));
