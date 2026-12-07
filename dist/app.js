@@ -1,4 +1,4 @@
-import { sections, cardFace, content } from './print-content.js?v=20261207-about-trim';
+import { sections, cardFace, content } from './print-content.js?v=20261207-grid-print';
 import { createHoverTexture } from './hover-texture.js?v=20261207-r7';
 import { createProfilePortrait } from './profile.js?v=20261207-r7';
 
@@ -19,9 +19,9 @@ function placeMenu(){sectionMenu.classList.toggle('mobile-dock',mobileHome.match
 placeMenu();mobileHome.addEventListener('change',placeMenu);
 let portraitCleanup = null, spatialPreview = null;
 let activeSection = '', returnFocus = null, zIndex = 4, visibleMotion = new Set(), videoObserver;
-const printerReady = import('./printer.js?v=20261207-r7').then(({createPrinter}) => {
+const printerReady = import('./printer.js?v=20261207-ready').then(({createPrinter}) => {
   printer = createPrinter(document.querySelector('#printer'), reducedMotion);
-  requestAnimationFrame(() => requestAnimationFrame(() => { document.querySelector('.printer-fallback').hidden = true; }));
+  document.querySelector('.printer-fallback').hidden = true;
 }).catch(() => {
   document.querySelector('#printer').hidden = true;
   document.querySelector('.printer-fallback').hidden = false;
@@ -34,18 +34,21 @@ function imageLoaded(src) {
   return images.get(src);
 }
 imageLoaded('./assets/01-curating.png');
-imageLoaded('./assets/covers/case-agents.jpg');
-imageLoaded('./assets/covers/case-albums.jpg');
+imageLoaded('./assets/work-gallery-grid.jpg');
 
 async function printTexture(id) {
  const s = sections[id], c = document.createElement('canvas'); c.width = 600; c.height = 745;
  const ctx = c.getContext('2d'); ctx.fillStyle = '#fafafa'; ctx.beginPath(); ctx.roundRect(0, 0, 600, 745, 45); ctx.fill();
  ctx.save(); ctx.beginPath(); ctx.roundRect(38, 38, 524, 524, 24); ctx.clip();
  if (id === 'work') {
-   ctx.fillStyle = '#eeeeef'; ctx.fillRect(38,38,524,524);
-   const [main, detail] = await Promise.all([imageLoaded('./assets/covers/case-agents.jpg'),imageLoaded('./assets/covers/case-albums.jpg')]);
-   if(main){const side=Math.min(main.naturalWidth,main.naturalHeight);ctx.drawImage(main,(main.naturalWidth-side)/2,(main.naturalHeight-side)/2,side,side,38,38,524,524);}
-   if(detail){ctx.save();ctx.fillStyle='#fff';ctx.beginPath();ctx.roundRect(320,337,230,213,18);ctx.fill();ctx.beginPath();ctx.roundRect(328,345,214,197,12);ctx.clip();const side=Math.min(detail.naturalWidth,detail.naturalHeight);ctx.drawImage(detail,(detail.naturalWidth-side)/2,(detail.naturalHeight-side)/2,side,side,328,345,214,197);ctx.restore();}
+   ctx.fillStyle = '#f5f5f7'; ctx.fillRect(38,38,524,524);
+   const grid = await imageLoaded('./assets/' + s.image);
+   if (grid) {
+     ctx.filter = 'grayscale(1) contrast(1.15)';
+     const scale = Math.min(524 / grid.naturalWidth, 524 / grid.naturalHeight);
+     const width = grid.naturalWidth * scale, height = grid.naturalHeight * scale;
+     ctx.drawImage(grid, 38 + (524 - width) / 2, 38 + (524 - height) / 2, width, height);
+   }
  } else if (s.image) {
    const img = await imageLoaded('./assets/' + s.image);
    if (img) {

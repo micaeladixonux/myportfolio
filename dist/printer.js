@@ -90,6 +90,7 @@ export function createPrinter(canvas, reducedMotion) {
   let activePrint = null, yaw = -.12, targetYaw = -.12, frameId = 0, lastTime = 0;
   function size() {
     const { width, height } = canvas.getBoundingClientRect();
+    if (!width || !height) return;
     renderer.setSize(width, height, false);
     const viewHeight = 7.1;
     camera.left = -viewHeight * width / height / 2; camera.right = -camera.left;
@@ -124,6 +125,8 @@ export function createPrinter(canvas, reducedMotion) {
       }
     }
     renderer.render(scene, camera); lastTime = time;
+    // Reveal the real object only after its correctly sized first frame exists.
+    canvas.dataset.ready = 'true';
     if (activePrint || Math.abs(targetYaw - yaw) > .001) wake();
   }
   function wake() { if (!frameId) frameId = requestAnimationFrame(render); }

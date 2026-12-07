@@ -65,3 +65,14 @@ Review only; publish to production after Micaela reviews the changes.
 - [x] Verify desktop/mobile selection: all four decisions, Home/ArrowDown keyboard controls, 390px layout, no horizontal overflow.
 - [x] Remove the Shared Albums example paragraph and case link from About.
 - [x] Publish and verify both changes: https://9a5c64b3.portfolio-2026-62m.pages.dev/ — hosted tab styles match; About contains neither the Shared Albums paragraph nor its link. Preview only.
+
+## Home printing and shared chapter navigation
+
+- [x] Keep the simplified printer fallback hidden during startup; reveal the real 3D printer after its first correctly sized frame.
+- [x] Use an actual screenshot of all six case-study cards for the Work print, with Carbon in the first row.
+- [x] Apply the same monochrome treatment to the paper texture and settled print; retain the whole grid.
+- [x] Standardise all eight case-study chapter bars on Carbon’s glass highlight, typography, spacing, sticky behaviour and reading progress.
+- [x] Check print → Work → Back to home navigation and the 390px printed-card layout.
+- [x] Verify all eight chapter bars: consistent styles, working section links and moving glass selection; mobile scrolling uses 44px targets without page overflow.
+- [x] Verify the monochrome screenshot is used on the settled Work card and in its print texture.
+- [x] Publish and verify https://f252245e.portfolio-2026-62m.pages.dev/ — initial fallback hidden, rendered printer ready, complete monochrome Work screenshot loaded, shared chapter styling active. Preview only.
