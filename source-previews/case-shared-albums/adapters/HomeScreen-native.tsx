@@ -122,7 +122,7 @@ const HomeScreen = () => {
         handleDelete={handleDelete}
         setShowComments={setShowComments}
         onSaveComplete={() => scrollToFirstItemRef.current?.()}
-      />} 
+      />}
       {isBeforeAfterOpen && <BeforeAfterView
         isOpen={isBeforeAfterOpen}
         handleClose={closeBeforeAfter}
