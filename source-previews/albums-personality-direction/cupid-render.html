@@ -1,0 +1,17 @@
+<!doctype html><meta charset="utf-8"><title>Cupid native-frame renderer</title>
+<style>body{margin:0;background:#fff;font:16px system-ui}#art{width:1160px;height:870px}#art svg{display:block;width:100%;height:100%}nav{display:flex;align-items:center;gap:16px;padding:12px}button{font:inherit;padding:8px 20px}</style>
+<div id="art"></div><nav><button id="next">Next frame</button><output id="status">Loading</output></nav>
+<script src="../case-shared-albums/node_modules/lottie-web/build/player/lottie.min.js"></script>
+<script>
+(async()=>{
+ const data=await(await fetch('../case-shared-albums/public/media/native-f8558cc6-c310-4d11-9bc0-467f6f98d5ce.json')).json();
+ // Keep the original full-width gradient behind a wider editorial viewport.
+ // Artwork, transforms and timing are unchanged; only redundant backdrop layers are omitted.
+ data.layers=data.layers.filter(l=>!['Rectangle 50198 1',"Landing valentine's album"].includes(l.nm));
+ const art=document.querySelector('#art'),status=document.querySelector('#status');let f=0;
+ const a=lottie.loadAnimation({container:art,renderer:'svg',loop:false,autoplay:false,animationData:data,rendererSettings:{preserveAspectRatio:'xMidYMid meet'}});
+ function fit(){const svg=art.querySelector('svg');svg.setAttribute('viewBox','-62.5 152.5 500 375');const clip=svg.querySelector('defs clipPath rect');if(clip){clip.setAttribute('x','-62.5');clip.setAttribute('y','152.5');clip.setAttribute('width','500');clip.setAttribute('height','375');}}
+ function show(){a.goToAndStop(f*2,true);fit();status.textContent=`Frame ${f} of 80`;}
+ a.addEventListener('DOMLoaded',show);document.querySelector('#next').onclick=()=>{f=(f+1)%81;show();};
+})();
+</script>

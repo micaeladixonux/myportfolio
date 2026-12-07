@@ -58,8 +58,11 @@ PAPER = np.asarray(paper_opaque.convert('RGB'))
 PAPER = (PAPER.astype(float)*.62 + np.array([253,248,251])*.38).astype(np.uint8)
 CUPID = []
 for i in range(81):
-    # Source Lottie captured at 30fps. Frame geometry is preserved with a cover crop.
-    CUPID.append(np.asarray(ImageOps.fit(load(C/f'cupid-{i}.png'), (W, H), method=Image.Resampling.LANCZOS).convert('RGB')))
+    # Native SVG renders use one uniform 2.32× scale and a 4:3 editorial viewport.
+    # The previous html2canvas captures had flattened the portrait source geometry.
+    cupid_frame = load(OUT/'cupid-native'/f'cupid-{i}.jpg')
+    assert cupid_frame.size == (W, H)
+    CUPID.append(np.asarray(cupid_frame.convert('RGB')))
 
 NATIVE = {
     'invite-hearts': crop(C/'albums-invite.png', (146, 161, 590, 453), 8),

@@ -19,7 +19,7 @@ function placeMenu(){sectionMenu.classList.toggle('mobile-dock',mobileHome.match
 placeMenu();mobileHome.addEventListener('change',placeMenu);
 let portraitCleanup = null, spatialPreview = null;
 let activeSection = '', returnFocus = null, zIndex = 4, visibleMotion = new Set(), videoObserver;
-const printerReady = import('./printer.js?v=20261207-ready').then(({createPrinter}) => {
+const printerReady = import('./printer.js?v=20261207-red-button').then(({createPrinter}) => {
   printer = createPrinter(document.querySelector('#printer'), reducedMotion);
   document.querySelector('.printer-fallback').hidden = true;
 }).catch(() => {

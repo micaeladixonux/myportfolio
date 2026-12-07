@@ -135,3 +135,15 @@ Source mapping, reproducible renderer and validation: `source-previews/agents-gr
 - [x] Remove arrows from case-study cards and the interaction-card case links; preserve clickable cards, tags, the toggle and back-navigation arrows.
 - [x] Verify the home accents and gallery on desktop/mobile: both backgrounds resolve to the printer beige with dark text; no horizontal overflow at 390px. All six case cards remain links, opening AI Agents works, and all sixteen interaction case links have no arrow.
 - [x] Refresh the printed Work card with an actual screenshot of the new six-card grid; verify its hosted image loads with the existing black-and-white filter.
+
+## Cupid fit, red heartbeat and publication
+
+- [x] Replace distorted Cupid captures with native SVG frames using one proportional scale and a wider editorial viewport; preserve the rest of the Shared Albums film.
+- [x] Restore the original dark highlights behind “human” and “AI” following Micaela’s correction.
+- [x] Keep the pixel heart red and add a repeating double heartbeat; disable the animation for reduced motion.
+- [x] Match the printer’s top button to the heart’s red.
+- [x] Check desktop and 390px home layout; no horizontal overflow, the printer renders with its red button, and dark highlights are restored.
+- [x] Decode all 648 updated Albums frames at 1160×870 / 60fps; other cover films remain unchanged.
+- [x] Verify final preview https://586444c4.portfolio-2026-62m.pages.dev/: corrected Cupid film loaded and looping; red heartbeat and dark highlights confirmed.
+- [ ] Publish all approved updates to micaeladixon.com as requested.
+- [ ] Verify the production home, gallery playback and navigation.

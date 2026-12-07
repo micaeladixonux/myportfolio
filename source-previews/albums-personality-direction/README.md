@@ -13,7 +13,7 @@ Source controls and Gilroy text are cropped original pixels, not redrawn type.
 
 | Time | Content |
 | --- | --- |
-| 0–1.7s | Original native Cupid animation, uniformly cropped to the canvas |
+| 0–1.7s | Original native Cupid animation, re-rendered with a proportional 4:3 viewport |
 | 1.24–3.55s | Staggered native-proportioned photo stack; Better Together and original invitation control |
 | 3.55–6.13s | The same photo opens into a detail crop; native reaction picker and selected heart |
 | 6.03–9.48s | Two contributors' native comment rows beside the same photo |
@@ -35,11 +35,8 @@ The poster is the settled photo-and-comments composition at **7.60s**, not Cupid
 - `source-previews/card-covers/captures/albums-comments.png`: source action row
   `(24, 921, 760, 1024)`, comments heading `(32, 1036, 351, 1091)`, and Alex/Jamie
   rows `(32, 1135, 449, 1254)` / `(32, 1286, 468, 1406)`.
-- `source-previews/card-covers/captures/cupid-0.png` through `cupid-80.png`: native
-  Cupid hero captures, 81 frames at 30fps. They come from original animation
-  `native-f8558cc6-c310-4d11-9bc0-467f6f98d5ce.json` (375×718, 162 frames at 60fps).
-  Both the source hero and this composition preserve aspect ratio with a cover
-  crop. The Cupid character is not widened or vertically compressed.
+- `cupid-native/cupid-0.jpg` through `cupid-native/cupid-80.jpg`: native SVG renders, 81 frames at 30fps, captured through the local `cupid-render.html` controls at 1160×870. The original source is `native-f8558cc6-c310-4d11-9bc0-467f6f98d5ce.json` (375×718, 162 frames at 60fps). The editorial viewBox is `-62.5 152.5 500 375`: both axes use the same 2.32× scale. The original character, paths and timing are preserved, with more space around the bow and wings. Two redundant background rectangles are omitted so the original full-width gradient can fill the wider composition.
+- This replaces the earlier html2canvas captures, which had flattened the portrait geometry into 720×560 despite the live SVG's aspect-ratio setting. Applying proportional scaling later could not repair the already distorted captures.
 - `source-previews/case-shared-albums/public/media/background.png`, `memory-2.png`
   and `memory-3.png`: original seasonal paper artwork and sample photo assets.
 - Polaroid proportions come from the original `StackImage/styles.ts`: 130px square

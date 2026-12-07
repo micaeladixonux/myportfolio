@@ -59,7 +59,7 @@ export function createPrinter(canvas, reducedMotion) {
   // Mechanical button, mounted into the top shell.
   const buttonBase = new THREE.Mesh(new THREE.CylinderGeometry(.25, .25, .035, 48), seam);
   buttonBase.position.set(1.65, .84, .85); printer.add(buttonBase);
-  const button = new THREE.Mesh(new THREE.CylinderGeometry(.205, .205, .075, 48), new THREE.MeshStandardMaterial({ color: 0x424245, roughness: .42 }));
+  const button = new THREE.Mesh(new THREE.CylinderGeometry(.205, .205, .075, 48), new THREE.MeshStandardMaterial({ color: 0xe43d48, roughness: .42 }));
   button.position.set(1.65, .89, .85); button.castShadow = true; printer.add(button);
   const ledMaterial = new THREE.MeshStandardMaterial({ color: 0xc7c7cc, emissive: 0xd2d2d7, emissiveIntensity: .5 });
   const led = new THREE.Mesh(new THREE.SphereGeometry(.045, 14, 10), ledMaterial);

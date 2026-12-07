@@ -2,7 +2,6 @@
 :root {
   --paper: #fafafa;
   --ink: #1d1d1f;
-  --printer-cream: #e8ddc9;
   --muted: #6e6e73;
   --red: #424245;
   --line: #d2d2d7;
@@ -41,8 +40,16 @@ button:focus-visible, a:focus-visible,
 .wordmark, .dialog-home { color: #6e6e73; }
 .hero-aside, .intro-meta, .sheet-label, .printer-note,
 .menu-note, .board-hint { color: var(--muted); }
-.ink { background: var(--printer-cream); color: var(--ink); }
-.pixel-heart { color: #86868b; transition: color .18s ease; }
+.ink { background: #1d1d1f; color: #fafafa; }
+.pixel-heart { color: #e43d48; }
+.pixel-heart svg { transform-origin: center; animation: pixel-heartbeat 1.45s ease-in-out infinite; }
+@keyframes pixel-heartbeat {
+  0%, 36%, 100% { transform: scale(1); }
+  10% { transform: scale(1.12); }
+  19% { transform: scale(1); }
+  27% { transform: scale(1.08); }
+}
+@media (prefers-reduced-motion: reduce) { .pixel-heart svg { animation: none; } }
 .pixel-heart:hover, .pixel-heart:focus-visible { color: #e43d48; }
 .hover-texture { mix-blend-mode: multiply; }
 .grain { opacity: .018; }
