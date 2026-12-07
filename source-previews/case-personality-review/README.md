@@ -26,3 +26,7 @@ Final preview: https://79755902.portfolio-2026-62m.pages.dev/work/ (home at the 
 - Printed Work uses an updated screenshot of the actual grid with its existing monochrome filter.
 
 `hosted-gallery.jpg` shows the finished second row in the final hosted preview. The individual folders include frame reviews, source notes and full decode validation.
+
+## Approved publication
+
+Published on 7 December 2026 following Micaela’s request. Production deployment `1bb336af`, source `d6e96f2`: https://micaeladixon.com/. This also includes the final proportional Cupid render, restored dark home highlights, red double heartbeat and red printer button. Native rendering details are in the Albums folder. Live print-to-work navigation, gallery media loading/looping, desktop/mobile layout and indexing metadata were checked. `production-home.jpg` records the live home.

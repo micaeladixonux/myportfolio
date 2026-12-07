@@ -145,5 +145,5 @@ Source mapping, reproducible renderer and validation: `source-previews/agents-gr
 - [x] Check desktop and 390px home layout; no horizontal overflow, the printer renders with its red button, and dark highlights are restored.
 - [x] Decode all 648 updated Albums frames at 1160×870 / 60fps; other cover films remain unchanged.
 - [x] Verify final preview https://586444c4.portfolio-2026-62m.pages.dev/: corrected Cupid film loaded and looping; red heartbeat and dark highlights confirmed.
-- [ ] Publish all approved updates to micaeladixon.com as requested.
-- [ ] Verify the production home, gallery playback and navigation.
+- [x] Publish all approved updates to micaeladixon.com: production deployment `1bb336af`, source commit `d6e96f2`. Includes the approved gallery films, card cleanup, corrected Cupid, restored dark highlights, red heartbeat and red printer button.
+- [x] Verify the production home, print → Work → home navigation, six case cards without arrows and the three updated films loading/looping at 1160×870. Red heartbeat/dark highlights confirmed; 390px home has no overflow. Gallery console has no errors, production indexing metadata is enabled.
