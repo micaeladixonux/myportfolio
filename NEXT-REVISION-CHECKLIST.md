@@ -153,5 +153,8 @@ Current working checklist: [WORK-ARCHITECTURE-CHECKLIST.md](WORK-ARCHITECTURE-CH
 - [x] Finish and verify Work routing, filters and return state.
 - [x] Complete the full original Activation journey and its decisions.
 - [x] Integrate the main AI Agents case and consistent case navigation.
-- [ ] Deploy and verify the combined review preview.
+- [x] Deploy and verify the combined review preview.
 - [ ] Micaela review before production.
+
+Review preview: https://437229e0.portfolio-2026-62m.pages.dev/work/
+Implementation commit: `9626340`. Six full case studies and 16 interactions; animated previews in both grids. Original Activation branches expanded to 12 screen states and a 44-second motion loop. Public routing, filters, return state and AI destination checked. Production remains `f053ea5`.

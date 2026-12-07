@@ -35,8 +35,8 @@ Review iteration: 7 December 2026. Production remains on the approved release un
 - [x] Check local references, JavaScript syntax, no internal notes or redundant Try links.
 - [x] Verify integrated AI Agents: root independently opened native scheduling Review and handoff shared context; original controls and case tags work.
 - [x] Verify the rebuilt Activation journey and its main card preview.
-- [ ] Commit and deploy the combined Cloudflare review preview.
-- [ ] Verify the deployed preview and record its URL and source commit.
+- [x] Commit and deploy the combined Cloudflare review preview.
+- [x] Verify the deployed preview and record its URL and source commit.
 - [ ] Micaela review before production publication.
 
 Activation source finding: newer toolkit frames still contain unfinished placeholders. Earlier first-generation screens will remain a separately identified iteration rather than being presented as a continuous source flow when they were not connected.
@@ -46,3 +46,10 @@ Responsive checks: Work page passes 1280px desktop, 390px mobile and 320px narro
 Static verification: 1,943 local HTML/CSS asset and route references resolve; authored JavaScript syntax, deploy asset sizes and whitespace checks pass. Main public case pages contain no internal review/checkpoint copy or redundant Try links.
 
 Activation verification: 12 original screen states; video/photo/AI routes, cadence/audience variants, back/skip/restart, separate earlier creation flow, keyboard tab focus, 390px layout and visible rationale feedback passed. Full-case preview covers all three branches in a 44-second loop with pause/resume. Remaining source gaps are documented in `source-previews/case-ai-onboarding/README.md`.
+
+## Combined review preview
+
+- Preview: https://437229e0.portfolio-2026-62m.pages.dev/work/
+- Source commit: `9626340` — Build six-case Work page and expand Activation journeys.
+- Public checks: six cases, Activation topic (2 cases / 3 interactions), case opening, original AI intent → content → context → AI Playground, filtered return, and resetting to all six cards passed.
+- Production remains on approved release `f053ea5`; no main deployment or DNS change.
