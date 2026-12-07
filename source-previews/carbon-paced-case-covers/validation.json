@@ -1,0 +1,166 @@
+{
+  "contract": "Review-only 4:3, 1160\u00d7870, H.264/yuv420p, 60fps, muted, fast-start",
+  "films": [
+    {
+      "file": "case-activation.mp4",
+      "bytes": 426085,
+      "megabytes": 0.426,
+      "sha256": "d3569dfb9a3207eb435524247e3fc24d2ba1d276cc6342edfa0c8d1e55d716b6",
+      "codec": "h264",
+      "pixel_format": "yuv420p(progressive)",
+      "dimensions": [
+        1160,
+        870
+      ],
+      "fps": 60.0,
+      "duration_seconds": 8.8,
+      "decoded_frame_count": 528,
+      "full_decode_passed": true,
+      "audio_stream_present": false,
+      "fast_start": true,
+      "mp4_atom_order": [
+        "ftyp",
+        "moov",
+        "free",
+        "mdat"
+      ],
+      "under_5_MB": true,
+      "under_25_MB": true,
+      "poster_dimensions": [
+        1160,
+        870
+      ],
+      "decoded_first_last_mean_pixel_difference": 0.31668,
+      "loop_note": "Opaque travelling scene returns to the opening composition."
+    },
+    {
+      "file": "case-agents.mp4",
+      "bytes": 493544,
+      "megabytes": 0.494,
+      "sha256": "a6596e9fe93257b48b04785f548c5513f467cf7e7d37abda51df6817af0560f9",
+      "codec": "h264",
+      "pixel_format": "yuv420p(progressive)",
+      "dimensions": [
+        1160,
+        870
+      ],
+      "fps": 60.0,
+      "duration_seconds": 9.8,
+      "decoded_frame_count": 588,
+      "full_decode_passed": true,
+      "audio_stream_present": false,
+      "fast_start": true,
+      "mp4_atom_order": [
+        "ftyp",
+        "moov",
+        "free",
+        "mdat"
+      ],
+      "under_5_MB": true,
+      "under_25_MB": true,
+      "poster_dimensions": [
+        1160,
+        870
+      ],
+      "decoded_first_last_mean_pixel_difference": 0.158,
+      "loop_note": "Opaque travelling scene returns to the opening composition."
+    },
+    {
+      "file": "case-albums.mp4",
+      "bytes": 774143,
+      "megabytes": 0.774,
+      "sha256": "c5f3cbd3206a18fdc2bb244625b044fc62dfb4c89c44b66d52032e76c92cf665",
+      "codec": "h264",
+      "pixel_format": "yuv420p(progressive)",
+      "dimensions": [
+        1160,
+        870
+      ],
+      "fps": 60.0,
+      "duration_seconds": 10.4,
+      "decoded_frame_count": 624,
+      "full_decode_passed": true,
+      "audio_stream_present": false,
+      "fast_start": true,
+      "mp4_atom_order": [
+        "ftyp",
+        "moov",
+        "free",
+        "mdat"
+      ],
+      "under_5_MB": true,
+      "under_25_MB": true,
+      "poster_dimensions": [
+        1160,
+        870
+      ],
+      "decoded_first_last_mean_pixel_difference": 1.12638,
+      "loop_note": "Opaque travelling scene returns to the opening composition."
+    },
+    {
+      "file": "case-marketing.mp4",
+      "bytes": 1379038,
+      "megabytes": 1.379,
+      "sha256": "a9d595e60ebfcc3c9adec091ca9e838716d5abf61e7db4386f66b39004a33e3a",
+      "codec": "h264",
+      "pixel_format": "yuv420p(progressive)",
+      "dimensions": [
+        1160,
+        870
+      ],
+      "fps": 60.0,
+      "duration_seconds": 9.4,
+      "decoded_frame_count": 564,
+      "full_decode_passed": true,
+      "audio_stream_present": false,
+      "fast_start": true,
+      "mp4_atom_order": [
+        "ftyp",
+        "moov",
+        "free",
+        "mdat"
+      ],
+      "under_5_MB": true,
+      "under_25_MB": true,
+      "poster_dimensions": [
+        1160,
+        870
+      ],
+      "decoded_first_last_mean_pixel_difference": 0.49126,
+      "loop_note": "Opaque travelling scene returns to the opening composition."
+    },
+    {
+      "file": "case-voice.mp4",
+      "bytes": 463420,
+      "megabytes": 0.463,
+      "sha256": "b0b08bb7fe30a310ffd357422ae7467a6b05fafcfe69756bd9ae741f9db7f5d9",
+      "codec": "h264",
+      "pixel_format": "yuv420p(progressive)",
+      "dimensions": [
+        1160,
+        870
+      ],
+      "fps": 60.0,
+      "duration_seconds": 9.2,
+      "decoded_frame_count": 552,
+      "full_decode_passed": true,
+      "audio_stream_present": false,
+      "fast_start": true,
+      "mp4_atom_order": [
+        "ftyp",
+        "moov",
+        "free",
+        "mdat"
+      ],
+      "under_5_MB": true,
+      "under_25_MB": true,
+      "poster_dimensions": [
+        1160,
+        870
+      ],
+      "decoded_first_last_mean_pixel_difference": 0.46596,
+      "loop_note": "The tiny waveform/encoding difference is intentional; camera/composition returns to its opening frame."
+    }
+  ],
+  "all_passed": true
+}

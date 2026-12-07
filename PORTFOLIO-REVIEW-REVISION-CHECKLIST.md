@@ -1,6 +1,6 @@
 # Portfolio review revisions — 7 December 2026
 
-Review only; publish to production after Micaela reviews the changes.
+Approved revisions published on 7 December 2026. Further case-film refinements remain preview only until reviewed.
 
 ## Content and layout
 
@@ -76,3 +76,21 @@ Review only; publish to production after Micaela reviews the changes.
 - [x] Verify all eight chapter bars: consistent styles, working section links and moving glass selection; mobile scrolling uses 44px targets without page overflow.
 - [x] Verify the monochrome screenshot is used on the settled Work card and in its print texture.
 - [x] Publish and verify https://f252245e.portfolio-2026-62m.pages.dev/ — initial fallback hidden, rendered printer ready, complete monochrome Work screenshot loaded, shared chapter styling active. Preview only.
+
+## Approved production publication — 7 December 2026
+
+- [x] Publish the approved source commit `e42075a2dd8212522b68628cd0ffb2542a31623b` to the existing Cloudflare Pages production branch.
+- [x] Verify https://micaeladixon.com: printer readiness, monochrome Work print, six-case gallery order, Case studies / Interactions switch and return-home behaviour.
+- [x] Confirm production indexing metadata and preserve domain/email configuration.
+- Production deployment: `af7ea313` — https://af7ea313.portfolio-2026-62m.pages.dev/.
+
+## Carbon-paced case films — separate review
+
+- [x] Assign a dedicated motion agent and inspect the supplied Carbon film as the timing reference.
+- [x] Rebuild AI Agents, Marketing Studio, Voice Mode, Activation and Shared Albums previews with focused native UI, clear action/result beats and readable holds.
+- [x] Review each film at actual card size and check sharpness, framing, transitions, loop and matching poster. Enlarge Marketing's goal/budget details; correct Voice seams and Agents/Activation clipping.
+- [x] Verify dimensions, decoding, loading and desktop/mobile playback; preserve Carbon and all interaction films. Five 1160×870 / 60fps videos, 8.8–10.4 seconds, 0.43–1.38 MB each; all fully decoded.
+- [x] Remove poster-to-video opacity crossfades that briefly doubled text; version the changed media and module entrypoints to refresh returning browsers.
+- [x] Publish and verify the separate review deployment: https://ca9b6b86.portfolio-2026-62m.pages.dev/work/ — all six films load, loop and play muted, with no gallery console errors or horizontal overflow at 390px. These new films are not part of the approved production release above.
+
+Motion narrative, provenance and export validation: `source-previews/carbon-paced-case-covers/README.md` and `validation.json`. The existing Shared Albums prepared effect result remains visually close to its input; the film uses the original selection, generation and saved-result states without inventing a transformed photograph.

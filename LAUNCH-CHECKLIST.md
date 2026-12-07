@@ -37,3 +37,12 @@ This fix was checked in browser viewports, not on a physical iPhone.
 - [x] Push commit `b6fcf1d` and publish production `349096ae`; verify the new copy on micaeladixon.com after refresh.
 - [x] Refine both paragraphs into one shorter sentence retaining AI expertise, PM mindset, design/build/ship in code and PR/MR handoffs; check preview `d89282f7`, including mobile wrapping.
 - [x] Apply the user-selected final wording: “With AI expertise and a PM mindset, I design, build and ship in code, handing over PRs and MRs.”
+
+## Approved portfolio refresh — 7 December 2026
+
+- [x] Promote the reviewed `f252245e` version from source commit `e42075a2dd8212522b68628cd0ffb2542a31623b` to production deployment `af7ea313`.
+- [x] Verify the live custom domain, printer output, six-case gallery, view toggle and return home.
+- [x] Preserve the user-supplied Carbon film and its first-row placement, monochrome gallery print and shared chapter navigation.
+- [x] Keep the next five case-film revisions isolated for a separate review preview.
+
+Live: https://micaeladixon.com/ · Immutable deployment: https://af7ea313.portfolio-2026-62m.pages.dev/.

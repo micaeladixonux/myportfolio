@@ -9,7 +9,7 @@ export const topics = [
 
 export const projects = [
   {
-    id: 'agents', poster: '/assets/covers/case-agents.jpg', title: 'AI Agents', client: 'Picsart',
+    id: 'agents', poster: '/assets/covers/case-agents.jpg?v=20261207-case-films', title: 'AI Agents', client: 'Picsart',
     summary: 'Creative agents that keep the person in control, from the first brief to the next scheduled task.',
     href: '/work/ai-agents/', previewId: 'handoff',
     tags: ['agentic-experiences', 'conversational-ux', 'complex-workflows'],
@@ -23,25 +23,25 @@ export const projects = [
     interactionIds: ['carbon-search', 'carbon-feedback', 'carbon-rules', 'carbon-material', 'carbon-method'],
   },
   {
-    id: 'voice', poster: '/assets/covers/case-voice.jpg', title: 'Voice Mode', client: 'Picsart × OpenAI',
+    id: 'voice', poster: '/assets/covers/case-voice.jpg?v=20261207-case-films', title: 'Voice Mode', client: 'Picsart × OpenAI',
     summary: 'A spoken creative conversation, with visible states and a continuous path back to typing.',
     href: '/work/agent-voice/', previewId: 'voice',
     tags: ['conversational-ux', 'agentic-experiences'], interactionIds: ['voice'],
   },
   {
-    id: 'activation', poster: '/assets/covers/case-activation.jpg', title: 'Picsart Activation', client: 'Picsart',
+    id: 'activation', poster: '/assets/covers/case-activation.jpg?v=20261207-case-films', title: 'Picsart Activation', client: 'Picsart',
     summary: 'Connecting what someone wants to create with the tools, guidance and first experience that fit.',
     href: '/work/ai-onboarding/', previewId: 'onboarding', previewSrc: '/work/ai-onboarding/gallery.html',
     tags: ['activation', 'engagement'], interactionIds: ['onboarding'],
   },
   {
-    id: 'marketing', poster: '/assets/covers/case-marketing.jpg', title: 'AI Marketing Studio', client: 'Picsart × Google Ads',
+    id: 'marketing', poster: '/assets/covers/case-marketing.jpg?v=20261207-case-films', title: 'AI Marketing Studio', client: 'Picsart × Google Ads',
     summary: 'Turning campaign setup into clear, editable decisions about creative, audience and budget.',
     href: '/work/marketing-campaign/', previewId: 'campaign',
     tags: ['activation', 'complex-workflows'], interactionIds: ['campaign'],
   },
   {
-    id: 'albums', poster: '/assets/covers/case-albums.jpg', title: 'Shared Albums', client: 'Picsart',
+    id: 'albums', poster: '/assets/covers/case-albums.jpg?v=20261207-case-films', title: 'Shared Albums', client: 'Picsart',
     summary: 'A shared creative experience built around an invitation, personal memories and making things together.',
     href: '/work/shared-albums/', previewId: 'albums',
     tags: ['engagement', 'collaboration'], interactionIds: ['albums'],
