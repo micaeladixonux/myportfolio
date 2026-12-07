@@ -1,0 +1,1 @@
+import{c as l,j as o}from"./index-C260SQNb.js";const r=l({children:o.jsx("path",{fill:"#07130e",d:"M15.835 11.067H13.92L12.006 8.37l-5.972 8.404h1.919l4.053-5.707h1.914l-4.053 5.707h1.924zL21 18.339h-3.022V16.78l-2.143-3.016-2.131 3.01v1.565H3l9.006-12.678z"})});export{r as IconFluxColored};

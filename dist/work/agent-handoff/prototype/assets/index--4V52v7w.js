@@ -1,0 +1,1 @@
+import{c as a,j as o}from"./index-C260SQNb.js";const t=a({children:o.jsx("path",{d:"M6.664 5.423a5.75 5.75 0 0 1 5.75 5.75v1.654a4.25 4.25 0 0 0 4.25 4.25h4.588a.75.75 0 0 1 0 1.5h-4.588a5.75 5.75 0 0 1-5.75-5.75v-1.654a4.25 4.25 0 0 0-4.25-4.25H2.748a.75.75 0 0 1 0-1.5z"})});export{t as IconSwoosh};

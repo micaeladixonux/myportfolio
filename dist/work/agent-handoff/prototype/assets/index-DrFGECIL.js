@@ -1,0 +1,1 @@
+import{c as a,j as t}from"./index-C260SQNb.js";const s=a({children:t.jsx("path",{d:"M6.25 11.25a.75.75 0 0 1 0 1.5h-3.5a.75.75 0 0 1 0-1.5zm6.25 0a.75.75 0 0 1 0 1.5h-1a.75.75 0 0 1 0-1.5zm8.75 0a.75.75 0 0 1 0 1.5h-3.5a.75.75 0 0 1 0-1.5z"})});export{s as IconDashAndDot};

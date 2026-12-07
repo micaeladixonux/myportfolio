@@ -51,7 +51,7 @@ This revision replaces the earlier raster-camera implementation. Parent agent ow
 
 - Search and correction: three details, eight seconds each (24-second loop).
 - Allocation: suggestion/timeline, eight seconds each (16-second loop).
-- Method: eight-second control focus loop.
+- Method: eight-second overview plus eight-second distribution focus (16-second loop).
 - Connections: four original material panels, five seconds each (20-second loop).
 - Reduced motion renders a stable three-second state; the embedded player uses parent same-origin messages and pauses its Web Animations while setting currentTime.
 
@@ -60,3 +60,26 @@ This revision replaces the earlier raster-camera implementation. Parent agent ow
 Preview: https://f458bad5.portfolio-2026-62m.pages.dev/work/carbon-instincts/
 
 Parent verified desktop and 390px mobile layouts, responsive material relationships, embedded original prototype, zero outbound Figma links, gallery navigation/return and deployed gallery framing. The five gallery details run from shared crisp components; pause and flip suspension were checked across the integrated gallery.
+
+
+## Source-fidelity revision — next preview (7 December 2026)
+
+- [x] Open the original Figma prototype and follow Materials → Add New → Create Material → Associate a dataset → Recommended datasets → Advanced Dataset Search.
+- [x] Inspect the search label, stepper and 45×45 Search group in the original Figma design at 100%.
+- [x] Replace the older Silver 935 / Reasoning / 5-results search sequence with the verified dataset-association drawer, recommendations and clarification question.
+- [x] Keep the original material context: Steel, recycled content 50%; preserve the source's sample dataset records and previous-use tags.
+- [x] Fix the oval: search circle has explicit square width/height/minimums, aspect ratio 1:1 and no flex shrink. Icon has a fixed 45×45 viewport in every size.
+- [x] Recreate the inspected magnifier plus two filled sparkle shapes with native SVG. Figma's view-only SVG export stalled; this is an inspected reconstruction, not a successful original vector export.
+- [x] Frame gallery recommendations around one readable complete record. Show the apply and advanced-search actions in successive beats rather than squeezing the full drawer into a thumbnail.
+- [x] Update the case's search decision copy and tabs to match the verified source flow.
+- [x] Interpolate the parent clock between messages for smooth motion, loop beyond the first cycle, and honour explicit playing=false, document visibility and reduced motion.
+- [x] Remove the forced eight-second reset from every CSS animation, so animations retain their own durations.
+- [x] Use contain for the embedded original prototype so Create Material is not cropped off a short laptop screen. The same footer=false and no-outbound-link configuration remain.
+- [x] Browser QA: gallery at 326×254 shows full search, recommendation/action and refinement/composer details; circle90×90 and icon45×45 verified.
+- [x] Browser QA: actual case at 390px and 900px wide. All three recommended records and both actions fit the 440/450px stage. Clarification/composer fits; case circle120×120 and icon45×45 verified.
+- [x] Browser QA: a playing message at23 seconds automatically advances through24 into the second search cycle. Paused sparkle transforms and opacity remain identical across separate observations.
+- [x] Browser console has no errors. All three JavaScript files and scoped whitespace checks pass.
+- [x] Remove the temporary QA fixture after verification.
+- [ ] Parent combined preview deployment and review with Micaela.
+
+Source details: loading label node1342:41954; original Search group1341:41791. Inspected source size45×45, magnifier stroke3.1px, artwork#464E5F, circle120×120. Source text-layer font is tokenized as fontFamily; the actual font family remains unverified, so the existing bundled Roboto is retained. These remaining fidelity limits must not be described as a pixel-perfect original export.

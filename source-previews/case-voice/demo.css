@@ -2,3 +2,4 @@
 
 /* Frame the original voice controls without changing their size or appearance. */
 .voice-canvas #voice-call-mode{top:0;bottom:auto;height:100%}.voice-canvas #voice-call-mode>div:last-child{top:36px;bottom:auto}@media(max-width:500px){.voice-canvas #voice-call-mode>div:last-child{top:24px}}
+.voice-motion-paused *, .voice-motion-paused *::before, .voice-motion-paused *::after{animation-play-state:paused!important}

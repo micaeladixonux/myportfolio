@@ -1,0 +1,1 @@
+import{c as t,j as a}from"./index-C260SQNb.js";const n=t({children:a.jsx("path",{d:"M22 21H9.25l-.204-.01A2 2 0 0 1 7.25 19v-3.5a2 2 0 0 1 1.796-1.99l.204-.01H22zM14.954 3.01A2 2 0 0 1 16.75 5v3.5a2 2 0 0 1-1.796 1.99l-.204.01H2V3h12.75z"})});export{n as IconAutoSnappingOff};

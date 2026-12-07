@@ -1,0 +1,1 @@
+import{c as e,j as a}from"./index-C260SQNb.js";const r=e({children:a.jsx("path",{fillRule:"evenodd",d:"M2.15 12.26a.3.3 0 0 1 0-.52L8.9 7.843a.2.2 0 0 1 .3.173v3.234h12.05a.75.75 0 0 1 0 1.5H9.2v3.234a.2.2 0 0 1-.3.173z",clipRule:"evenodd"})});export{r as IconTriangleArrowLeft};

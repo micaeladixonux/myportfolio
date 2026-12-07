@@ -22,15 +22,16 @@ const sources={
  'carbon-method':[O+'carbon-method.png'],
  canvas:[O+'canvas.png']
 };
-const stillTimes={onboarding:5.5,campaign:2.5,albums:6,swipe:1.2,reactions:4.2,queue:7.4,schedule:5.2,'carbon-search':5,'carbon-feedback':2,'carbon-rules':6,matching:6,sage:8.5,canvas:6,'carbon-material':2,'carbon-method':6,handoff:10,voice:7.8};
-const durations={onboarding:15,campaign:12,albums:12,swipe:8,reactions:8,queue:12,schedule:10,'carbon-search':8,'carbon-feedback':8,'carbon-rules':9,matching:9,sage:14,canvas:9,'carbon-material':11,'carbon-method':10,handoff:12,voice:11};
+const stillTimes={onboarding:5.5,campaign:2.5,albums:6,swipe:1.2,reactions:4.2,queue:7.4,schedule:5.2,'carbon-search':5,'carbon-feedback':2,'carbon-rules':6,matching:8,sage:8.5,canvas:6,'carbon-material':2,'carbon-method':6,handoff:10,voice:7.8};
+const durations={onboarding:15,campaign:12,albums:12,swipe:8,reactions:8,queue:12,schedule:10,'carbon-search':8,'carbon-feedback':8,'carbon-rules':9,matching:12,sage:14,canvas:9,'carbon-material':11,'carbon-method':10,handoff:12,voice:11};
 const nativePreviews={
- handoff:'./work/agent-handoff/demo/?gallery=1&v=20261207-r3',
- 'carbon-search':'./work/carbon-instincts/gallery.html?detail=search&v=20261207-r3',
- 'carbon-feedback':'./work/carbon-instincts/gallery.html?detail=correction&v=20261207-r3',
- 'carbon-rules':'./work/carbon-instincts/gallery.html?detail=allocation&v=20261207-r3',
- 'carbon-material':'./work/carbon-instincts/gallery.html?detail=connections&v=20261207-r3',
- 'carbon-method':'./work/carbon-instincts/gallery.html?detail=method&v=20261207-r3'
+ matching:'./work-previews/matching/?v=20261207-r6',
+ handoff:'./work/agent-handoff/demo/?gallery=1&v=20261207-r6',
+ 'carbon-search':'./work/carbon-instincts/gallery.html?detail=search&v=20261207-r6',
+ 'carbon-feedback':'./work/carbon-instincts/gallery.html?detail=correction&v=20261207-r6',
+ 'carbon-rules':'./work/carbon-instincts/gallery.html?detail=allocation&v=20261207-r6',
+ 'carbon-material':'./work/carbon-instincts/gallery.html?detail=connections&v=20261207-r6',
+ 'carbon-method':'./work/carbon-instincts/gallery.html?detail=method&v=20261207-r6'
 };
 export function motionMarkup(p){
  if(nativePreviews[p.id])return `<iframe class="motion-frame" data-motion-frame="${p.id}" src="${nativePreviews[p.id]}" tabindex="-1" title="${p.title} — animated UI detail" aria-hidden="true" sandbox="allow-scripts allow-same-origin" allow="microphone 'none'; camera 'none'"></iframe>`;
@@ -233,7 +234,7 @@ export function createCardMotion(root){
  const resize=new ResizeObserver(()=>{entries.forEach(e=>e.draw?.(e.time));wake();});entries.forEach(e=>resize.observe(e.el));
  const button=root.querySelector('[data-motion-toggle]');
  function updateButton(){button.textContent=paused?'Play motion':'Pause motion';button.setAttribute('aria-pressed',String(paused));}
- button?.addEventListener('click',()=>{paused=!paused;updateButton();wake();});updateButton();
+ button?.addEventListener('click',()=>{paused=!paused;if(paused)entries.forEach(e=>{if(e.time<.1){e.time=stillTimes[e.id];e.draw?.(e.time);notify(e,false);}});updateButton();wake();});updateButton();
  const visibility=()=>wake(),preference=()=>{paused=reduced.matches;updateButton();wake();};document.addEventListener('visibilitychange',visibility);reduced.addEventListener('change',preference);
  return {block(value){blocked=value;wake();},dispose(){disposed=true;cancelAnimationFrame(raf);observer.disconnect();resize.disconnect();document.removeEventListener('visibilitychange',visibility);reduced.removeEventListener('change',preference);entries.forEach(e=>notify(e,false));}};
 }

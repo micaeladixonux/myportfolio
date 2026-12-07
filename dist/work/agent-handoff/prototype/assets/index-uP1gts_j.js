@@ -1,0 +1,1 @@
+import{c as t,j as o}from"./index-C260SQNb.js";const s=t({children:o.jsx("path",{d:"m5.703 3 3.621 1.23-.004 12.683 5.062-2.965-2.514-1.203-1.514-3.757 7.943 2.722v4.114L9.32 21l-3.617-2.008z"})});export{s as IconBing};

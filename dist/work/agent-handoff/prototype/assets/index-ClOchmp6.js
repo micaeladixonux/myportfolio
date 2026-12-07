@@ -1,0 +1,1 @@
+import{c as a,j as h}from"./index-C260SQNb.js";const t=a({children:h.jsx("path",{d:"M2 12a.75.75 0 0 1 .75-.75h3.5a.75.75 0 0 1 0 1.5h-3.5A.75.75 0 0 1 2 12m15 0a.75.75 0 0 1 .75-.75h3.5a.75.75 0 0 1 0 1.5h-3.5A.75.75 0 0 1 17 12m-8.5 0a.75.75 0 0 1 .75-.75h5.5a.75.75 0 0 1 0 1.5h-5.5A.75.75 0 0 1 8.5 12"})});export{t as IconDashLine};

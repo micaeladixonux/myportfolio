@@ -1,0 +1,1 @@
+import{c as a,j as t}from"./index-C260SQNb.js";const o=a({children:t.jsx("path",{d:"M12.75 2.75a.75.75 0 0 1 1.5 0v18.5a.75.75 0 0 1-1.5 0zm-3 0a.75.75 0 0 1 1.5 0v18.5a.75.75 0 0 1-1.5 0z"})});export{o as IconHandle};

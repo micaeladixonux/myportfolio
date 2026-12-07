@@ -1,0 +1,14 @@
+html,body,#root{height:100%;width:100%;overflow:hidden}
+.matching-player{height:100%;width:100%;display:grid;place-items:center;padding:28px;overflow:hidden;background:var(--background-colors-base)}
+.shot{width:min(100%,510px);opacity:var(--shot-opacity,1);transform:scale(var(--shot-scale,1));transform-origin:center}
+.starter-shot{position:relative}
+/* A close-up of the source's fourth starter, without shrinking the whole home UI. */
+.starter-shot [role=group]{display:block;max-width:none}
+.starter-shot [role=group]>button{width:100%}
+.starter-shot [role=group]>button:not([data-testid=home-starter-brand]){display:none}
+.tap-ring{position:absolute;right:21px;top:50%;width:30px;height:30px;margin-top:-15px;border:2px solid var(--primary-colors-base-default);border-radius:50%;pointer-events:none;opacity:var(--tap-opacity,0);transform:scale(var(--tap-scale,.7))}
+.matching-shot{display:flex;flex-direction:column;gap:22px}
+.question{padding-inline:10px;max-width:390px;opacity:var(--reply-opacity,0);transform:translateY(var(--reply-offset,8px));line-height:1.5}
+.question .text{line-height:1.5}
+@media(max-width:400px){.matching-player{padding:22px}.matching-shot{gap:18px}.question{padding-inline:6px}}
+@media(prefers-reduced-motion:reduce){.shot,.question,.tap-ring{transform:none!important}}

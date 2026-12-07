@@ -1,0 +1,1 @@
+import{c as a,j as r}from"./index-C260SQNb.js";const e=a({children:r.jsx("path",{d:"M18 2a4 4 0 0 1 4 4v12a4 4 0 0 1-3.794 3.995L18 22H6l-.206-.005a4 4 0 0 1-3.79-3.789L2 18V6a4 4 0 0 1 4-4zM6 3.5A2.5 2.5 0 0 0 3.5 6v12A2.5 2.5 0 0 0 6 20.5h12a2.5 2.5 0 0 0 2.5-2.5V6A2.5 2.5 0 0 0 18 3.5z"})});export{e as IconGridLarge};

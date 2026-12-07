@@ -30,10 +30,10 @@ export function createPrinter(canvas, reducedMotion) {
   const printer = new THREE.Group();
   printer.rotation.y = -.12;
   scene.add(printer);
-  const plastic = new THREE.MeshStandardMaterial({ color: 0xd8d8dc, roughness: .64, metalness: .06 });
-  const lightPlastic = new THREE.MeshStandardMaterial({ color: 0xededf0, roughness: .5, metalness: .05 });
+  const plastic = new THREE.MeshStandardMaterial({ color: 0xe8ddc9, roughness: .64, metalness: .03 });
+  const lightPlastic = new THREE.MeshStandardMaterial({ color: 0xfff3dc, roughness: .5, metalness: .025 });
   const dark = new THREE.MeshStandardMaterial({ color: 0x242426, roughness: .85 });
-  const seam = new THREE.MeshStandardMaterial({ color: 0x86868b, roughness: .8 });
+  const seam = new THREE.MeshStandardMaterial({ color: 0x9b9383, roughness: .8 });
   function roundedBox(w, h, d, radius, material, x = 0, y = 0, z = 0) {
     const r = Math.min(radius, w / 2, h / 2), s = new THREE.Shape();
     s.moveTo(-w / 2 + r, -h / 2); s.lineTo(w / 2 - r, -h / 2);
@@ -56,7 +56,7 @@ export function createPrinter(canvas, reducedMotion) {
   roundedBox(3.62, .18, .075, .07, dark, -.15, -.045, 1.65);
   roundedBox(3.43, .04, .09, .01, lightPlastic, -.15, -.13, 1.71);
   for (let i = 0; i < 7; i++) roundedBox(.55, .035, .03, .01, seam, 1.7, -.11 - i * .065, 1.56);
-  // Small red mechanical button, mounted into the top shell.
+  // Mechanical button, mounted into the top shell.
   const buttonBase = new THREE.Mesh(new THREE.CylinderGeometry(.25, .25, .035, 48), seam);
   buttonBase.position.set(1.65, .84, .85); printer.add(buttonBase);
   const button = new THREE.Mesh(new THREE.CylinderGeometry(.205, .205, .075, 48), new THREE.MeshStandardMaterial({ color: 0x424245, roughness: .42 }));

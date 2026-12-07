@@ -1,0 +1,1 @@
+import{c as o,j as s}from"./index-C260SQNb.js";const r=o({children:s.jsx("path",{d:"M11.24 4.433 21 3v8.536l-9.76.084zM21 21v-8.494l-9.76-.022v7.146zm-10.644-1.497v-7.06L3.021 12.4v6.113zM3 5.55l7.356-.99v7.06l-7.335.043z"})});export{r as IconWindows};

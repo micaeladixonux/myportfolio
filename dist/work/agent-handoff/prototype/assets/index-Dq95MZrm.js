@@ -1,0 +1,1 @@
+import{c as h,j as t}from"./index-C260SQNb.js";const e=h({width:48,children:t.jsx("path",{d:"M11.588 6v9.737h4.578V18H9.223V6zm8.288 12h-2.367V6h2.366zM30.034 6v2.263h-3.24V18h-2.367V8.263h-3.221V6zm8.656 2.263h-4.97v2.554h4.542v2.229H33.72v2.691h5.058V18h-7.423V6h7.337z"})});export{e as IconTextLite};

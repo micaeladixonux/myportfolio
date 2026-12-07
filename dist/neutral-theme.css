@@ -41,8 +41,8 @@ button:focus-visible, a:focus-visible,
 .hero-aside, .intro-meta, .sheet-label, .printer-note,
 .menu-note, .board-hint { color: var(--muted); }
 .ink { background: #1d1d1f; color: #fafafa; }
-.pixel-heart { color: #86868b; }
-.pixel-heart:hover { color: #424245; }
+.pixel-heart { color: #86868b; transition: color .18s ease; }
+.pixel-heart:hover, .pixel-heart:focus-visible { color: #e43d48; }
 .hover-texture { mix-blend-mode: multiply; }
 .grain { opacity: .018; }
 
@@ -84,8 +84,8 @@ button:focus-visible, a:focus-visible,
 .thought-art { background: #eeeeef !important; color: #1d1d1f; }
 .status-dot { background: #86868b; }
 .printer-fallback {
-  background: linear-gradient(140deg, #fff, #b8b8bd);
-  box-shadow: 8px 16px 20px #0002, inset -7px -10px 8px #86868b44;
+  background: linear-gradient(140deg, #fff3dc, #d3c7b2);
+  box-shadow: 8px 16px 20px #0002, inset -7px -10px 8px #9b938344;
 }
 .fallback-slot { background: #242426; }
 

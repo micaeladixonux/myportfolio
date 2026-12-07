@@ -1,0 +1,1 @@
+import{c as e,j as l}from"./index-C260SQNb.js";const o=e({children:l.jsx("path",{fillRule:"evenodd",d:"M2.65 2.027a.5.5 0 0 0-.624.623L7.86 21.651a.5.5 0 0 0 .944.031l3.527-9.293a.1.1 0 0 1 .058-.058l9.294-3.528a.5.5 0 0 0-.031-.944zm15.77 6.41L4.014 4.015 8.436 18.42l2.492-6.565a1.6 1.6 0 0 1 .928-.928z",clipRule:"evenodd"})});export{o as IconCursorSelect};

@@ -1,7 +1,7 @@
-import { sections, cardFace, content } from './print-content.js?v=20261207-r3';
-import { createHoverTexture } from './hover-texture.js?v=20261207-r3';
-import { createProfilePortrait } from './profile.js?v=20261207-r3';
-import { initializeWorkGallery } from './work-gallery.js?v=20261207-r3';
+import { sections, cardFace, content } from './print-content.js?v=20261207-r6';
+import { createHoverTexture } from './hover-texture.js?v=20261207-r6';
+import { createProfilePortrait } from './profile.js?v=20261207-r6';
+import { initializeWorkGallery } from './work-gallery.js?v=20261207-r6';
 
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 createHoverTexture(document.querySelector('#home'), document.querySelector('#hover-texture'), reducedMotion);
@@ -20,7 +20,7 @@ function placeMenu(){sectionMenu.classList.toggle('mobile-dock',mobileHome.match
 placeMenu();mobileHome.addEventListener('change',placeMenu);
 let portraitCleanup = null, spatialPreview = null, workCleanup = null;
 let activeSection = '', returnFocus = null, zIndex = 4, visibleMotion = new Set(), videoObserver;
-const printerReady = import('./printer.js?v=20261207-r3').then(({createPrinter}) => {
+const printerReady = import('./printer.js?v=20261207-r6').then(({createPrinter}) => {
   printer = createPrinter(document.querySelector('#printer'), reducedMotion);
 }).catch(() => {
   document.querySelector('#printer').hidden = true;

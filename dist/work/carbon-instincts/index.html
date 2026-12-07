@@ -9,8 +9,8 @@
   <meta name="description" content="An interactive case study on designing understandable, editable AI experiences for carbon accounting. By Micaela Dixon.">
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../assets/PPNeueMontreal-Medium.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./case.css?v=20261207-r3">
-  <script src="./case.js?v=20261207-r3" type="module"></script>
+  <link rel="stylesheet" href="./case.css?v=20261207-r6">
+  <script src="./case.js?v=20261207-r6" type="module"></script>
 </head>
 <body>
   <a class="skip-link" href="#story">Skip to the case study</a>
@@ -30,7 +30,7 @@
       <figure class="hero-visual">
         <div class="visual-topline"><span>Carbon Instincts</span><button id="hero-motion" class="icon-button" aria-label="Pause preview motion" aria-pressed="false"><span aria-hidden="true">Ⅱ</span></button></div>
         <div id="hero-lens" class="ui-stage hero-lens" aria-label="Animated Carbon Instincts dataset search"></div>
-        <figcaption><span class="tiny-number" id="hero-index">01 / 03</span><span id="hero-caption">Make the wait understandable.</span><a href="#search" aria-label="Go to the search decision">↗</a></figcaption>
+        <figcaption><span class="tiny-number" id="hero-index">01 / 03</span><span id="hero-caption">Keep the search inside the task.</span><a href="#search" aria-label="Go to the search decision">↗</a></figcaption>
       </figure>
     </section>
 
@@ -43,10 +43,10 @@
     </section>
 
     <section id="search" class="decision-section wrap section-space" aria-labelledby="search-heading">
-      <div class="section-heading"><div><p class="eyebrow">01 / Finding the right dataset</p><h2 id="search-heading">Give the wait<br><span>some meaning.</span></h2></div><p>A loading state is part of the conversation. It should help someone understand what is happening—and what they can do next.</p></div>
+      <div class="section-heading"><div><p class="eyebrow">01 / Finding the right dataset</p><h2 id="search-heading">Find a match.<br><span>Keep the context.</span></h2></div><p>Creating a material is only the first step. The next is finding a dataset that represents it—and giving someone a way to refine the match.</p></div>
       <div class="decision-lab" data-lab="search">
         <div class="lab-visual"><div class="lab-toolbar"><span>Dataset assistant</span><button class="motion-control" aria-label="Pause search animation" aria-pressed="false" data-motion="search">Ⅱ</button></div><div class="ui-stage" data-ui="search"></div></div>
-        <div class="lab-insight"><div class="decision-tabs" role="tablist" aria-label="Search decisions"><button role="tab" aria-selected="true" aria-controls="search-panel" id="search-tab-0" data-step="0"><span>01</span> Confirm intent</button><button role="tab" aria-selected="false" aria-controls="search-panel" id="search-tab-1" tabindex="-1" data-step="1"><span>02</span> Show progress</button><button role="tab" aria-selected="false" aria-controls="search-panel" id="search-tab-2" tabindex="-1" data-step="2"><span>03</span> Keep a way out</button></div><div class="decision-copy" id="search-panel" role="tabpanel" aria-labelledby="search-tab-0" tabindex="0"><h3>Make the interpretation visible.</h3><p>The assistant repeats the material it is looking for before moving forward. That gives the person a chance to catch a misunderstanding early.</p><div class="tradeoff"><span>The tradeoff</span><p>An extra confirmation adds a moment, but makes the system’s interpretation inspectable before the search.</p></div></div></div>
+        <div class="lab-insight"><div class="decision-tabs" role="tablist" aria-label="Search decisions"><button role="tab" aria-selected="true" aria-controls="search-panel" id="search-tab-0" data-step="0"><span>01</span> Associate a dataset</button><button role="tab" aria-selected="false" aria-controls="search-panel" id="search-tab-1" tabindex="-1" data-step="1"><span>02</span> Review the matches</button><button role="tab" aria-selected="false" aria-controls="search-panel" id="search-tab-2" tabindex="-1" data-step="2"><span>03</span> Refine the search</button></div><div class="decision-copy" id="search-panel" role="tabpanel" aria-labelledby="search-tab-0" tabindex="0"><h3>Keep the search inside the task.</h3><p>After a material is created, the same drawer moves to “Associate a dataset”. The completed first step stays visible while the system searches.</p><div class="tradeoff"><span>The tradeoff</span><p>Keeping the context reduces the jump between tasks. A loading state should indicate activity without inventing progress or promising a match.</p></div></div></div>
       </div>
 
     </section>

@@ -1,0 +1,1 @@
+import{c as e,j as a}from"./index-C260SQNb.js";const d=e({children:a.jsx("path",{fillRule:"evenodd",d:"M6 8a4 4 0 1 0 0 8h12a4 4 0 0 0 0-8zm0 1.5a2.5 2.5 0 0 0 0 5h12a2.5 2.5 0 0 0 0-5z",clipRule:"evenodd"})});export{d as IconRoundDash};

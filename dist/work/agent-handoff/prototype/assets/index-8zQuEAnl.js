@@ -1,0 +1,1 @@
+import{c as o,j as e}from"./index-C260SQNb.js";const s=o({children:e.jsx("path",{fill:"#00adef",d:"m3 5.547 7.356-.998.003 7.075-7.352.042zm7.353 6.893.005 7.08-7.353-1.009v-6.118zm.891-8.021L20.997 3v8.533l-9.753.079zM21 12.506 20.998 21l-9.754-1.373-.013-7.14 9.769.017z"})});export{s as IconWindowsColored};

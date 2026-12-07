@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Carbon Instincts motion detail</title><link rel="stylesheet" href="./ui.css?v=20261207-r3"><style>*{box-sizing:border-box}html,body{height:100%;margin:0;overflow:hidden;background:#f7f8fc}body{padding:18px;display:grid;place-items:center}#gallery-ui{width:100%;height:100%;border-radius:14px;overflow:hidden;background:white;box-shadow:0 8px 35px #25395608;pointer-events:none}.ui-scene{height:100%}.ui-header{padding:20px 23px 16px}.ui-header h3{font-size:21px}.search-progress{height:calc(100% - 91px);padding:16px}.search-orb{width:65px;height:65px}.search-orb svg{width:34px;height:34px}.progress-steps{gap:13px;margin-top:3px}.search-progress{gap:9px}.impact-form{padding:25px}.impact-form .ui-header,.impact-form .second-field{display:none}.fill-options{margin:8px 0 35px}.impact-field{margin:0}.impact-field input{height:59px}.field-tools{margin-top:18px}.method-form{padding:23px}.method-form .ui-header,.method-form .ui-bottom{display:none}.method-options{margin-top:0}.method-options button{font-size:11px}.historical-rule{margin:32px 20px}.material-detail{padding:25px}.material-detail>header,.material-delete{display:none}.material-grid{display:block;margin:0}.material-grid>section{display:none}.material-grid>section.gallery-selected{display:block}.material-heading{font-size:15px;padding-bottom:20px}.material-heading>span{display:none}.composition-rows span,.process-rows p{font-size:14px;padding:13px}.product-rows>div{padding:11px}.supplier-card{min-height:200px}.timeline-form{padding:22px}.timeline-form .ui-header h3{font-size:16px}.period-controls{margin:18px 0}.allocation-track{height:130px}@media(max-width:420px){body{padding:10px}.fill-options{gap:12px}.fill-ai{font-size:13px}.impact-form{padding:23px}.field-tools>div{gap:10px}.method-form{padding:20px}.method-options button{font-size:10px}.historical-rule{margin:30px 17px}.material-detail{padding:22px}.product-icon{width:55px;height:55px}.material-heading{font-size:13px}}
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Carbon Instincts motion detail</title><link rel="stylesheet" href="./ui.css?v=20261207-r6"><style>*{box-sizing:border-box}html,body{height:100%;margin:0;overflow:hidden;background:#f7f8fc}body{padding:18px;display:grid;place-items:center}#gallery-ui{width:100%;height:100%;border-radius:14px;overflow:hidden;background:white;box-shadow:0 8px 35px #25395608;pointer-events:none}.ui-scene{height:100%}.ui-header{padding:20px 23px 16px}.ui-header h3{font-size:21px}.search-progress{height:calc(100% - 91px);padding:16px}.search-orb{width:65px;height:65px}.search-orb svg{width:34px;height:34px}.progress-steps{gap:13px;margin-top:3px}.search-progress{gap:9px}.impact-form{padding:25px}.impact-form .ui-header,.impact-form .second-field{display:none}.fill-options{margin:8px 0 35px}.impact-field{margin:0}.impact-field input{height:59px}.field-tools{margin-top:18px}.method-form{padding:23px}.method-form .ui-header,.method-form .ui-bottom{display:none}.method-options{margin-top:0}.method-options button{font-size:11px}.historical-rule{margin:32px 20px}.material-detail{padding:25px}.material-detail>header,.material-delete{display:none}.material-grid{display:block;margin:0}.material-grid>section{display:none}.material-grid>section.gallery-selected{display:block}.material-heading{font-size:15px;padding-bottom:20px}.material-heading>span{display:none}.composition-rows span,.process-rows p{font-size:14px;padding:13px}.product-rows>div{padding:11px}.supplier-card{min-height:200px}.timeline-form{padding:22px}.timeline-form .ui-header h3{font-size:16px}.period-controls{margin:18px 0}.allocation-track{height:130px}@media(max-width:420px){body{padding:10px}.fill-options{gap:12px}.fill-ai{font-size:13px}.impact-form{padding:23px}.field-tools>div{gap:10px}.method-form{padding:20px}.method-options button{font-size:10px}.historical-rule{margin:30px 17px}.material-detail{padding:22px}.product-icon{width:55px;height:55px}.material-heading{font-size:13px}}
 
 /* Card-sized scenes expose one complete UI detail at a time. */
 .method-overview .output-ranges,.method-overview .ui-bottom{display:none}
@@ -73,4 +73,51 @@
  .supplier-card footer{gap:7px}
  .supplier-card footer small{font-size:10px}
 }
-</style><script type="module" src="./gallery.js?v=20261207-r3"></script></head><body><div id="gallery-ui" aria-hidden="true"></div></body></html>
+
+/* Portrait cards frame the actual dataset drawer, one complete detail per beat. */
+.dataset-header{display:block;padding:20px 22px 14px}
+.dataset-header h3{font-size:20px}
+.dataset-header p,.dataset-stepper{display:none}
+.dataset-loading{padding:15px 20px 28px;gap:16px}
+.dataset-loading .search-orb{width:100px;height:100px;min-width:100px;min-height:100px;flex:0 0 100px}
+.dataset-recommendations{padding:22px;justify-content:center}
+.scene-search-1 .dataset-header{display:none}
+.dataset-recommendations h4{font-size:17px;margin-bottom:15px}
+.dataset-result{padding:15px}
+.dataset-result strong{font-size:15px;line-height:20px}
+.dataset-result p{font-size:13px;line-height:19px;margin:6px 0 10px}
+.dataset-result>span{font-size:11px;line-height:16px}
+.dataset-result:not(:first-child){display:none}
+.dataset-actions{display:block;margin-top:16px}
+.dataset-actions .ui-button{min-height:36px;font-size:12px}
+.dataset-actions small,.dataset-actions .dataset-advanced{display:none}
+.recommendation-alternative .dataset-actions .ui-button:first-child{display:none}
+.recommendation-alternative .dataset-actions .dataset-advanced{display:inline-flex}
+.dataset-conversation{padding:22px;gap:22px}
+.scene-search-2 .dataset-header{display:none}
+.dataset-conversation .dataset-context{font-size:13px;line-height:19px}
+.dataset-question{font-size:14px;max-width:100%}
+.dataset-composer{padding:10px}
+.dataset-input-mode{display:none}
+.dataset-composer>p{font-size:12px}
+@media(max-height:300px){
+ .dataset-header{padding:18px 18px 10px;border:0}
+ .dataset-header h3{font-size:18px}
+ .dataset-loading{padding:7px 18px 22px;gap:14px}
+ .dataset-loading .search-orb{width:90px;height:90px;min-width:90px;min-height:90px;flex:0 0 90px}
+ .dataset-searching{font-size:14px;line-height:21px}
+ .dataset-recommendations{padding:18px}
+ .dataset-recommendations h4{font-size:15px;line-height:20px;margin-bottom:10px}
+ .dataset-result{padding:11px 12px}
+ .dataset-result strong{font-size:13px;line-height:18px}
+ .dataset-result p{font-size:12px;line-height:17px;margin:3px 0 7px}
+ .dataset-result>span{font-size:10px;line-height:14px}
+ .dataset-actions{margin-top:12px}
+ .dataset-actions .ui-button{font-size:12px;min-height:33px;padding:8px 10px}
+ .dataset-conversation{padding:16px;gap:13px}
+ .dataset-conversation .dataset-context{font-size:12px;line-height:18px}
+ .dataset-question{font-size:12px;line-height:18px;padding:12px}
+ .dataset-composer{padding:8px 10px}
+ .dataset-composer>p{font-size:12px}
+}
+</style><script type="module" src="./gallery.js?v=20261207-r6"></script></head><body><div id="gallery-ui" aria-hidden="true"></div></body></html>

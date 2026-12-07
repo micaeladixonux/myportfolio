@@ -1,0 +1,1 @@
+import{c as e,j as a}from"./index-C260SQNb.js";const h=e({children:a.jsx("path",{fillRule:"evenodd",d:"M2 12a.75.75 0 0 1 .75-.75h7.4a.75.75 0 0 1 0 1.5h-7.4A.75.75 0 0 1 2 12m11.1 0a.75.75 0 0 1 .75-.75h7.4a.75.75 0 0 1 0 1.5h-7.4a.75.75 0 0 1-.75-.75",clipRule:"evenodd"})});export{h as IconDash2};

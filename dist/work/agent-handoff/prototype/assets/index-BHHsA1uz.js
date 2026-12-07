@@ -1,0 +1,1 @@
+import{c as h,j as l}from"./index-C260SQNb.js";const s=h({children:l.jsx("path",{d:"M8.302 4h1.486l2.256 11.79 2.522-9.276h1.475l1.236 6.939 3.256-4.102h1.466v8.59h-1.5v-5.755l-2.937 3.604h-1.438l-.934-5L12.66 20H11.2L9.146 9.525l-1.258 8.11H6.442l-2.94-3.473v5.224h-1.5v-7.541H3.5v-.006l3.13 3.697z"})});export{s as IconEasingSharp};

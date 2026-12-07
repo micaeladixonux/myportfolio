@@ -1,0 +1,1 @@
+import{c,j as r}from"./index-C260SQNb.js";const a=c({children:r.jsx("path",{d:"M20.61 9.025a.75.75 0 0 1 1.278.787c-4.538 7.36-15.239 7.36-19.777 0a.75.75 0 0 1 1.277-.787c3.953 6.409 13.27 6.409 17.223 0"})});export{a as IconArc};

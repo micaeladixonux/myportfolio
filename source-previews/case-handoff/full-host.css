@@ -1,0 +1,9 @@
+/* The portfolio hosts the complete source UI without a replacement shell. */
+.portfolio-motion-paused *, .portfolio-motion-paused *::before, .portfolio-motion-paused *::after{animation-play-state:paused!important}
+
+[class*="HomeChrome-module__notice"]{display:none!important}
+
+/* A selected explanation must not freeze the arrival keyframe before it is visible. */
+.portfolio-reading [class*="AgentMatchBadge-module__matchBadge"],
+.portfolio-reading [class*="AgentMatchBadge-module__matchPortrait"]{animation:none!important;opacity:1;transform:none}
+.portfolio-reading [class*="AgentMatchBadge-module__matchPortrait"]::after{display:none}

@@ -1,0 +1,1 @@
+import{c as o,j as r}from"./index-C260SQNb.js";const e=o({children:r.jsx("path",{fill:"#000",d:"M8.989 15.022H3.01V21h5.978zm5.995-5.979H9.007v5.977h5.977zM20.99 3h-5.978v5.978h5.977z"})});export{e as IconTopazColored};

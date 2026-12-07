@@ -1,0 +1,1 @@
+import{c as t,j as e}from"./index-C260SQNb.js";const a=t({children:e.jsx("path",{d:"M15.258 16H13.76L12 13.109 10.24 16H8.743l2.514-4.114L8.892 8h1.485L12 10.663 13.623 8h1.497l-2.365 3.886z"})});export{a as IconCapitalLetterX};

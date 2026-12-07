@@ -1,0 +1,1 @@
+import{c as a,j as t}from"./index-C260SQNb.js";const r=a({children:t.jsx("path",{d:"M4 8a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h18v-1.5H4.5a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1H22V8z"})});export{r as IconRoundStart};

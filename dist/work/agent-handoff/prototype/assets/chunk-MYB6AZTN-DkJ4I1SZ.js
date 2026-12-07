@@ -1,0 +1,1 @@
+var a={height:"auto",alignItems:"flex-start",justifyContent:"flex-start",padding:"0 16px 16px"},e={...a,flexWrap:"wrap",rowGap:10},t={...a,flexDirection:"column",alignItems:"stretch",rowGap:8},r=3,i={"& .model-info-card__description":{display:"-webkit-box",WebkitLineClamp:3,WebkitBoxOrient:"vertical",overflow:"hidden"}};export{r as M,e as S,i as a,t as b};

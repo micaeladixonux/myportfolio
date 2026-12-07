@@ -1,0 +1,1 @@
+import{c as o,j as t}from"./index-C260SQNb.js";const r=o({children:t.jsx("path",{d:"M12.447 11.554h8.552V3h-8.552zM11.555 21H3v-8.553h8.554zm.892 0H21v-8.553h-8.553zm-.892-9.446H3V3h8.554z"})});export{r as IconMicrosoft};

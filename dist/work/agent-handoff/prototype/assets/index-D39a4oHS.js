@@ -1,0 +1,1 @@
+import{c as t,j as l}from"./index-C260SQNb.js";const i=t({children:l.jsxs(l.Fragment,{children:[l.jsx("path",{fill:"#000",fillOpacity:".65",d:"M4.215 16.5 12 21V3L4.215 7.5z"}),l.jsx("path",{fill:"#000",fillOpacity:".65",d:"m12 21 7.785-4.5L12 12l-7.785 4.5z"})]})});export{i as IconLumaBlackColored};

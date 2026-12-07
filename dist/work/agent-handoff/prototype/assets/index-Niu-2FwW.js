@@ -1,0 +1,1 @@
+import{c as t,j as e}from"./index-C260SQNb.js";const o=t({children:e.jsx("path",{d:"M21 5.05v14.039l-3.127.765V4.146zM10.992 12v6.741l-3.057.626v-8.132zM6.127 5.745v12.51L3 19.158V4.842zm9.869 11.675-2.85-.833V9.915l2.85-.765z"})});export{o as IconBytedance};

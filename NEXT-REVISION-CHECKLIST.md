@@ -1,0 +1,46 @@
+# Published baseline and next review
+
+## Published to micaeladixon.com
+
+- [x] Publish the reviewed `f053ea5` snapshot without the new edits.
+- [x] Deploy an isolated Git archive to Cloudflare Pages production (`main`).
+- [x] Verify the custom-domain home and handoff case route.
+
+Production release: https://d6d6684e.portfolio-2026-62m.pages.dev
+Live site: https://micaeladixon.com/
+Source snapshot: `f053ea5`.
+
+## Next preview — awaiting review before publication
+
+- [x] Make the printer shell cream while keeping the portfolio off-white/grey.
+- [x] Turn the pixel heart red on hover and keyboard focus.
+- [x] Remove the additional handoff thumbnail headline.
+- [x] Replace the older Carbon search with the verified associate-dataset/recommendations/refinement flow; keep the icon truly circular.
+- [x] Remove implementation/disclaimer copy from card details.
+- [x] Replace the low-resolution matching thumbnail with the current original design.
+- [x] Find the original Sage AR demonstration in Haykanush's Slack conversation.
+- [x] Add the AR video to its card details with in-page playback.
+- [x] Use the actual full glassy handoff prototype, preserving its source layout.
+- [x] Remove repeated shared-context and handoff-pause links from the case study.
+- [x] Verify the shared gallery clock repeats and changed native players continue through multiple loops.
+- [x] Improve project-label/title/problem/body hierarchy across the gallery cards.
+- [x] Verify desktop/mobile layout, playback controls, flipping and return navigation.
+- [ ] Deploy a separate preview and share it for review.
+- [ ] Publish this revision only after Micaela reviews it.
+
+The production deployment reads only an immutable archive of the approved commit. New changes are being developed in the portfolio checkout for the preview branch.
+
+## Verification findings
+
+- Gallery reading state no longer blocks all motion after returning from a case study. Returning restores the card front; scrolling past a flipped card resumes the visible previews. An explicit visitor pause remains paused after returning.
+- Card controls and video controls remain independent. Flipping back pauses the AR video. The web copy contains the original video pixels without audio.
+- Handoff uses the complete original source app; matching uses its original native starter, badge and avatar components. Source handoff reducer: 7 tests passed.
+- Checked gallery/card fit at 390px and desktop; Carbon stages at 326px, 390px and 900px.
+- Carbon follows the verified source prototype and inspected icon geometry. Original SVG export stalled; exact source font is still unverified. The original Figma prototype remains embedded for direct interaction.
+
+## Remaining source fidelity check
+
+- [ ] Verify the exact Carbon typeface and obtain the original icon export when Figma export is responsive.
+
+- Final integration: 21 runtime JavaScript syntax checks and 1,896 local HTML/CSS asset references passed; no missing referenced files.
+- Embedded native focus and scrolling are contained inside the prototype, keeping fresh case loads at the introduction.
