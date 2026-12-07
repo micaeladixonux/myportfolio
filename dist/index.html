@@ -7,6 +7,8 @@
   <title>Micaela Dixon — The human side of AI</title>
   <meta name="description" content="Micaela Dixon. Staff Product Designer, Agentic Experiences at Picsart. Designing the human side of AI.">
   <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <link rel="modulepreload" href="./printer.js?v=20261207-r7">
+  <link rel="modulepreload" href="./assets/three.module.js">
   <link rel="preload" href="./assets/PPNeueMontreal-Medium.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./style.css?v=20261207-r15">
   <link rel="stylesheet" href="./studio.css?v=20261207-r15">
@@ -17,7 +19,7 @@
   <link rel="stylesheet" href="./refinements.css">
   <link rel="stylesheet" href="./priorities.css?v=20261207-r15">
 <link rel="stylesheet" href="./work-gallery.css?v=20261207-r7">
-  <link rel="stylesheet" href="./neutral-theme.css?v=20261207-r16">
+  <link rel="stylesheet" href="./neutral-theme.css?v=20261207-shell2">
 </head>
 <body>
   <a class="skip-link" href="#section-menu">Skip to sections</a>
@@ -31,7 +33,7 @@
     <section class="print-studio" aria-label="Explore my portfolio">
       <div class="printer-wrap" id="printer-wrap">
         <canvas id="printer" aria-hidden="true"></canvas>
-        <div class="printer-fallback" hidden aria-hidden="true"><div class="fallback-top">MD / LITTLE PRINT STUDIO</div><div class="fallback-slot"></div></div>
+        <div class="printer-fallback" aria-hidden="true"><div class="fallback-top">MD / LITTLE PRINT STUDIO</div><div class="fallback-slot"></div></div>
       </div>
       <nav class="section-menu" id="section-menu" aria-label="Explore the portfolio">
         <button data-print="work" aria-label="Work"><span class="nav-mobile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></span><span class="nav-desktop-label">Work</span><span class="nav-mobile-label" aria-hidden="true">Work</span><span class="menu-icon" aria-hidden="true">＋</span></button>
@@ -44,7 +46,7 @@
       <span class="sr-only" id="printer-status" role="status" aria-live="polite"></span>
     </section>
     <section class="intro" aria-labelledby="intro-title">
-      <h1 id="intro-title"><span>Designing the</span><span class="headline-bottom"><span class="human-pair"><span class="ink">human</span><button class="pixel-heart" data-print="about" aria-label="Print a little about Micaela"><svg viewBox="0 0 13 12" aria-hidden="true"><path d="M2 1h3v1h3V1h3v1h1v1h1v4h-1v1h-1v1h-1v1H9v1H8v1H5v-1H4v-1H3V9H2V8H1V7H0V3h1V2h1z" fill="currentColor"/><path d="M2 3h2v1H2zm-1 1h1v2H1z" fill="#fff" opacity=".4"/></svg></button></span><span class="ai-pair">side of <span class="ink ai-word">AI.</span></span></span></h1>
+      <h1 id="intro-title" aria-label="Designing the human side of AI."><span>Designing the</span><span class="headline-bottom"><span class="human-pair"><span class="ink">human</span><button class="pixel-heart" data-print="about" aria-label="Print a little about Micaela"><svg viewBox="0 0 13 12" aria-hidden="true"><path d="M2 1h3v1h3V1h3v1h1v1h1v4h-1v1h-1v1h-1v1H9v1H8v1H5v-1H4v-1H3V9H2V8H1V7H0V3h1V2h1z" fill="currentColor"/><path d="M2 3h2v1H2zm-1 1h1v2H1z" fill="#fff" opacity=".4"/></svg></button></span><span class="ai-pair">side of <span class="ink ai-word">AI.</span></span></span></h1>
       <p class="hero-aside">With AI expertise and a PM mindset, I design, build and ship in code, handing over PRs and MRs.</p>
     </section>
     <button id="clear-prints" hidden>Clear the desk</button>
@@ -52,6 +54,6 @@
   <dialog id="detail-dialog" aria-labelledby="dialog-title"><div class="dialog-shell"><header class="dialog-header"><a class="dialog-home" href="#">micaela dixon</a><button class="close-dialog" aria-label="Close window"><span aria-hidden="true">×</span></button></header><div id="dialog-content"></div></div></dialog>
   <div class="grain" aria-hidden="true"></div>
   <noscript><div class="noscript">This little print studio needs JavaScript. <a href="https://www.linkedin.com/in/micaelacdixon/" target="_blank" rel="noopener">Say hello</a> or <a href="https://www.linkedin.com/in/micaelacdixon/">find me on LinkedIn</a>.</div></noscript>
-  <script type="module" src="./app.js?v=20261207-r16"></script>
+  <script type="module" src="./app.js?v=20261207-shell2"></script>
 </body>
 </html>

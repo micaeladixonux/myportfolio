@@ -2,19 +2,19 @@ import {renderScene,renderMaterial} from './ui.js?v=20261207-r6';
 const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
 const labs = {
   search: [
-    {title:'Keep the search inside the task.',body:'After a material is created, the same drawer moves to “Associate a dataset”. The completed first step stays visible while the system searches.',tradeoff:'Keeping the context reduces the jump between tasks. A loading state should indicate activity without inventing progress or promising a match.'},
-    {title:'Offer a recommendation to inspect.',body:'The original flow presents recommended datasets as individual records, including a label for a dataset used before. Applying one remains an explicit decision.',tradeoff:'A previous choice gives context, but is not proof that a dataset fits this material. The recommendation still needs review.'},
-    {title:'Let the person refine the match.',body:'“Try Advanced Dataset Search” opens a conversation about additional requirements for Steel, recycled content 50%. The material stays in the question, so refinement has a clear starting point.',tradeoff:'A short list is faster to scan. Conversation takes longer, but gives a person room to express requirements that the initial match missed.'}
+    {title:'Keep the search inside the task.',body:'After a material is created, the same drawer moves to “Associate a dataset”. The completed first step stays visible while the system searches.'},
+    {title:'Offer a recommendation to inspect.',body:'The original flow presents recommended datasets as individual records, including a label for a dataset used before. Applying one remains an explicit decision.'},
+    {title:'Let the person refine the match.',body:'“Try Advanced Dataset Search” opens a conversation about additional requirements for Steel, recycled content 50%. The material stays in the question, so refinement has a clear starting point.'}
   ],
   correction: [
-    {title:'Offer assistance without requiring it.',body:'“Click to fill with AI” sits beside manual entry. People with the right information already have a direct path into the task.',tradeoff:'Two paths introduce a choice. Keeping them together makes the boundary between assistance and control clear.'},
-    {title:'Put control beside the value.',body:'Editing, regeneration, information and removal belong to the field they affect. A person can work on one value without starting the whole form again.',tradeoff:'More controls can add visual noise. Their placement keeps the actions local to the value under review.'},
-    {title:'Attach feedback to its context.',body:'Thumbs-up and thumbs-down feedback sit with the generated field. Feedback stays connected to the field and suggestion it refers to.',tradeoff:'A feedback signal needs context to be useful. A reaction alone does not establish why a suggestion was wrong or prove the model improved.'}
+    {title:'Offer assistance without requiring it.',body:'“Click to fill with AI” sits beside manual entry. People with the right information already have a direct path into the task.'},
+    {title:'Put control beside the value.',body:'Editing, regeneration, information and removal belong to the field they affect. A person can work on one value without starting the whole form again.'},
+    {title:'Attach feedback to its context.',body:'Thumbs-up and thumbs-down feedback sit with the generated field. Feedback stays connected to the field and suggestion it refers to.'}
   ],
   allocation: [
-    {title:'Reuse is a suggestion.',body:'A familiar supplier prompts a historical allocation rule. Apply and Ignore sit together, making reuse a deliberate choice.',tradeoff:'Automatic reuse would be faster. Asking first gives the person a chance to notice when this allocation is different.'},
-    {title:'Make the basis of allocation inspectable.',body:'The method, selected outputs and allocation controls sit in one view. People can inspect what is included before saving the decision.',tradeoff:'Keeping the controls together supports review, while asking the interface to handle a lot of detail clearly.'},
-    {title:'Show the time a rule applies to.',body:'A timeline makes the allocation period visible. The original design places period and mode controls beside the bar that represents the allocation.',tradeoff:'A period is easier to inspect visually, but its boundaries still need to be explicit before the allocation is finished.'}
+    {title:'Reuse is a suggestion.',body:'A familiar supplier prompts a historical allocation rule. Apply and Ignore sit together, making reuse a deliberate choice.'},
+    {title:'Make the basis of allocation inspectable.',body:'The method, selected outputs and allocation controls sit in one view. People can inspect what is included before saving the decision.'},
+    {title:'Show the time a rule applies to.',body:'A timeline makes the allocation period visible. The original design places period and mode controls beside the bar that represents the allocation.'}
   ]
 };
 
@@ -23,7 +23,7 @@ function watchStage(view,paused=false){const state={paused,visible:false};stageS
 document.querySelectorAll('[data-lab]').forEach(lab=>{
  const id=lab.dataset.lab,tabs=[...lab.querySelectorAll('[role=tab]')],panel=lab.querySelector('[role=tabpanel]'),view=lab.querySelector('.ui-stage');
  const motion=watchStage(view),motionButton=lab.querySelector('[data-motion]');
- function select(index,focus=false){const item=labs[id][index];tabs.forEach((tab,i)=>{tab.setAttribute('aria-selected',String(i===index));tab.tabIndex=i===index?0:-1;});panel.setAttribute('aria-labelledby',tabs[index].id);panel.querySelector('h3').textContent=item.title;panel.querySelector(':scope > p').textContent=item.body;panel.querySelector('.tradeoff p').textContent=item.tradeoff;renderScene(view,id,index);motion.sync();if(focus)tabs[index].focus();}
+ function select(index,focus=false){const item=labs[id][index];tabs.forEach((tab,i)=>{tab.setAttribute('aria-selected',String(i===index));tab.tabIndex=i===index?0:-1;});panel.setAttribute('aria-labelledby',tabs[index].id);panel.querySelector('h3').textContent=item.title;panel.querySelector(':scope > p').textContent=item.body;renderScene(view,id,index);motion.sync();if(focus)tabs[index].focus();}
  tabs.forEach((tab,index)=>{tab.addEventListener('click',()=>select(index));tab.addEventListener('keydown',e=>{if(!['ArrowRight','ArrowDown','ArrowLeft','ArrowUp','Home','End'].includes(e.key))return;e.preventDefault();select(e.key==='Home'?0:e.key==='End'?tabs.length-1:(index+(['ArrowRight','ArrowDown'].includes(e.key)?1:-1)+tabs.length)%tabs.length,true);});});
  motionButton.addEventListener('click',()=>{motion.state.paused=!motion.state.paused;motion.sync();motionButton.setAttribute('aria-pressed',String(motion.state.paused));motionButton.setAttribute('aria-label',`${motion.state.paused?'Play':'Pause'} ${id} animation`);motionButton.textContent=motion.state.paused?'▶':'Ⅱ';});select(0);
 });
@@ -47,8 +47,10 @@ new ResizeObserver(fitPrototype).observe(laptopScreen);fitPrototype();
 function loadPrototype(){clearTimeout(loadTimer);mount.replaceChildren();const iframe=document.createElement('iframe');iframe.src=prototypeUrl;iframe.title='Carbon Instincts interactive prototype';iframe.allowFullscreen=true;iframe.allow='fullscreen';mount.append(iframe);cover.hidden=true;document.querySelector('#reset-prototype').hidden=false;document.querySelector('#expand-prototype').hidden=false;status.textContent='Loading…';iframe.addEventListener('load',()=>{clearTimeout(loadTimer);status.textContent='';});loadTimer=setTimeout(()=>{status.textContent='Taking longer than expected. Restart to reload.';},20000);}
 document.querySelector('#load-prototype').addEventListener('click',loadPrototype);document.querySelector('#reset-prototype').addEventListener('click',loadPrototype);
 const shell=document.querySelector('#prototype-shell'),expandButton=document.querySelector('#expand-prototype'),tools=document.querySelector('.prototype-tools');
-function expandPrototype(on){shell.classList.toggle('expanded',on);tools.classList.toggle('expanded-tools',on);document.body.classList.toggle('prototype-expanded',on);expandButton.textContent=on?'Close ×':'Expand ↗';expandButton.setAttribute('aria-expanded',String(on));}
+function expandPrototype(on){document.querySelector('#prototype-viewport').classList.toggle('is-expanded',on);shell.classList.toggle('expanded',on);tools.classList.toggle('expanded-tools',on);document.body.classList.toggle('prototype-expanded',on);expandButton.textContent=on?'Close ×':'Expand ↗';expandButton.setAttribute('aria-expanded',String(on));}
 expandButton.addEventListener('click',()=>expandPrototype(!shell.classList.contains('expanded')));document.addEventListener('keydown',e=>{if(e.key==='Escape'&&shell.classList.contains('expanded')){expandPrototype(false);expandButton.focus();}});
 const navLinks=[...document.querySelectorAll('.chapter-nav a')];let navFrame=0;
 function syncChapter(){navFrame=0;const current=navLinks.filter(link=>document.querySelector(link.hash)?.getBoundingClientRect().top<=190).at(-1);navLinks.forEach(link=>{if(link===current)link.setAttribute('aria-current','location');else link.removeAttribute('aria-current');});}
 addEventListener('scroll',()=>{if(!navFrame)navFrame=requestAnimationFrame(syncChapter);},{passive:true});addEventListener('resize',syncChapter);syncChapter();
+
+const desktopChoice=document.querySelector('#show-desktop-prototype');desktopChoice.addEventListener('click',()=>{const open=desktopChoice.getAttribute('aria-expanded')!=='true';desktopChoice.setAttribute('aria-expanded',String(open));document.querySelector('#desktop-prototype').classList.toggle('is-open',open);desktopChoice.innerHTML=open?'Hide the desktop experience <span aria-hidden="true">−</span>':'Open the full desktop experience <span aria-hidden="true">＋</span>';requestAnimationFrame(fitPrototype)});

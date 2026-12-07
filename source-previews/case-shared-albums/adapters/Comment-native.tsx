@@ -190,7 +190,7 @@ const Comment = ({
                 size={ButtonSizeSM}
                 onClick={handleDelete}
                 skin={ButtonSkins[button_skin]}
-                aria-label='delete-comment-button'
+                aria-label='Delete comment'
               />,
               <Button
                 key="save-edit"
@@ -199,7 +199,7 @@ const Comment = ({
                 onClick={handleEditSave}
                 isDisabled={!editText || editText === comment.text}
                 skin={ButtonSkins[button_skin]}
-                aria-label='send-comment-button'
+                aria-label='Save comment'
               />,
             ]}
           />
@@ -218,12 +218,18 @@ const Comment = ({
               <IconEditOutline
                 className={classes.actionIcon}
                 onClick={handleEdit}
-                aria-label='edit-existing-comment-button'
+                aria-label='Edit comment'
+                role='button'
+                tabIndex={0}
+                onKeyDown={event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); handleEdit(event as unknown as Parameters<typeof handleEdit>[0]); } }}
               />
               <IconDelete
                 className={classes.actionIcon}
                 onClick={handleDelete}
-                aria-label='delete-existing-comment-button'
+                aria-label='Delete comment'
+                role='button'
+                tabIndex={0}
+                onKeyDown={event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); handleDelete(); } }}
               />
             </div>
           ) : (

@@ -1,5 +1,5 @@
 import {caseHrefForInteraction} from './work-projects.js';
-import {motionMarkup,createCardMotion} from './work-motion.js?v=20261208-work1';
+import {motionMarkup,createCardMotion} from './work-motion.js?v=20261207-atlas4';
 export const workPieces=[
   {
     "id": "handoff",

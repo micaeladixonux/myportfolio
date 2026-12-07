@@ -5,8 +5,14 @@ import fs from 'node:fs';
 const original='/Users/micaeladixon/Documents/ChatGPT/shared-albums-portfolio-source/src';
 const here=import.meta.dirname;
 const sourceAssets=JSON.parse(fs.readFileSync(path.join(here,'source-assets.json'),'utf8'));
-const localSourceAssets={name:'local-source-assets',enforce:'pre',transform(code,id){if(!id.includes('@picsart/design-system')&&!id.includes('shared-albums-portfolio-source')&&!id.includes('/adapters/'))return;let result=code;for(const [url,local] of Object.entries(sourceAssets))result=result.split(url).join(local);return result===code?null:{code:result,map:null};}};
+const localSourceAssets={name:'local-source-assets',enforce:'pre',transform(code,id){
+ const input=code;
+ if(id.includes('/BaseBottomSheet/BaseBottomSheet/'))code=code.replace('"aria-label": "Touch area",\n      role: "button",\n      tabIndex: 0','"aria-hidden": true,\n      tabIndex: -1').replace('"aria-label": "Bottom sheet overlay"','"aria-label": "Close sheet"');
+ if(id.includes('/Tabs/Tab/'))code=code.replace('role: "tab",','role: "tab", "aria-selected": Boolean(isActive),');
+ if(!id.includes('@picsart/design-system')&&!id.includes('shared-albums-portfolio-source')&&!id.includes('/adapters/'))return;let result=code;for(const [url,local] of Object.entries(sourceAssets))result=result.split(url).join(local);return result===input?null:{code:result,map:null};}};
 const replacements={
+ '@/components/Header/components/Tabs/Tabs$':'Tabs-native.tsx',
+ '@/components/InteractionButtons/consts/data':'interaction-labels.ts',
  '@/hooks/useFetchAnimation':'fetch-animation.ts',
  '@/components/Preview/components/FilterOverlay$':'FilterOverlay-native.tsx',
  '@/components/Body/components/PrintGridItem$':'PrintGridItem-native.tsx',

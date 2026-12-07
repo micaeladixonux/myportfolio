@@ -37,7 +37,8 @@ const CupidItem = ({
       role="button"
       tabIndex={0}
       onKeyDown={(event) => { if(event.key === 'Enter' || event.key === ' '){event.preventDefault();onClick(cupidEdit,index)} }}
-      aria-label={ariaLabel}
+      data-gallery-item={ariaLabel}
+      aria-label={cupidEdit.sourceExample ? ['All about me example','Retro Dance example','Cake Cutie example','Master Cake example','Bday Glow example'][Number(cupidEdit.id.split('-').at(-1))] || 'Open suggested edit' : `Open memory ${index + 1}`}
       onClick={() => onClick(cupidEdit, index)}
     >
       {isLoading && <Skeleton className={classes.skeleton} />}

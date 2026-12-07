@@ -9,39 +9,39 @@ export const topics = [
 
 export const projects = [
   {
-    id: 'agents', title: 'Picsart AI Agents', client: 'Picsart',
+    id: 'agents', poster: '/assets/covers/case-agents.jpg', title: 'Picsart AI Agents', client: 'Picsart',
     summary: 'Creative agents that keep the person in control, from the first brief to the next scheduled task.',
     href: '/work/ai-agents/', previewId: 'handoff',
     tags: ['agentic-experiences', 'conversational-ux', 'complex-workflows'],
     interactionIds: ['handoff', 'schedule', 'reactions', 'sage', 'matching', 'queue', 'canvas'],
   },
   {
-    id: 'marketing', title: 'AI Marketing Studio', client: 'Picsart × Google Ads',
+    id: 'marketing', poster: '/assets/covers/case-marketing.jpg', title: 'AI Marketing Studio', client: 'Picsart × Google Ads',
     summary: 'Turning campaign setup into clear, editable decisions about creative, audience and budget.',
     href: '/work/marketing-campaign/', previewId: 'campaign',
     tags: ['activation', 'complex-workflows'], interactionIds: ['campaign'],
   },
   {
-    id: 'voice', title: 'Voice Mode', client: 'Picsart × OpenAI',
+    id: 'voice', poster: '/assets/covers/case-voice.jpg', title: 'Voice Mode', client: 'Picsart × OpenAI',
     summary: 'A spoken creative conversation, with visible states and a continuous path back to typing.',
     href: '/work/agent-voice/', previewId: 'voice',
     tags: ['conversational-ux', 'agentic-experiences'], interactionIds: ['voice'],
   },
   {
-    id: 'activation', title: 'Picsart Activation', client: 'Picsart',
+    id: 'activation', poster: '/assets/covers/case-activation.jpg', title: 'Picsart Activation', client: 'Picsart',
     summary: 'Connecting what someone wants to create with the tools, guidance and first experience that fit.',
     href: '/work/ai-onboarding/', previewId: 'onboarding', previewSrc: '/work/ai-onboarding/gallery.html',
     tags: ['activation', 'engagement'], interactionIds: ['onboarding'],
   },
   {
-    id: 'carbon', title: 'Carbon Instincts', client: 'Carbon Instincts',
+    id: 'carbon', poster: '/assets/covers/case-carbon.jpg', title: 'Carbon Instincts', client: 'Carbon Instincts',
     summary: 'Making carbon data and AI recommendations understandable, traceable and open to correction.',
     href: '/work/carbon-instincts/', previewId: 'carbon-search',
     tags: ['conversational-ux', 'complex-workflows'],
     interactionIds: ['carbon-search', 'carbon-feedback', 'carbon-rules', 'carbon-material', 'carbon-method'],
   },
   {
-    id: 'albums', title: 'Shared Albums', client: 'Picsart',
+    id: 'albums', poster: '/assets/covers/case-albums.jpg', title: 'Shared Albums', client: 'Picsart',
     summary: 'A shared creative experience built around an invitation, personal memories and making things together.',
     href: '/work/shared-albums/', previewId: 'albums',
     tags: ['engagement', 'collaboration'], interactionIds: ['albums'],

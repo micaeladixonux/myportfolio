@@ -30,7 +30,7 @@ function NativeApp(){
   const screen=name==='onboarding'||name==='reset'?'onboarding-start':name==='invite'?'onboarding-invite':name==='print'?'print':'home';resetFixture(screen);
   if(name==='comments'||name==='editing')setAppStore({portfolioScenario:name,selectedImageId:'memory-0',isPreviewOpen:true} as any);
   setRevision(n=>n+1);
-  if(name==='cupid-edits')requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelector('[aria-label="suggestions-0"]')?.scrollIntoView({block:'center',behavior:'smooth'})));
+  if(name==='cupid-edits')requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelector('[data-gallery-item="suggestions-0"]')?.scrollIntoView({block:'center',behavior:'smooth'})));
  }
  function scrollGalleryItem(selector:string){const el=document.querySelector(selector),root=document.querySelector('[class*="layout-root-"]');if(el&&root){const a=el.getBoundingClientRect(),b=root.getBoundingClientRect();root.scrollTop+=a.top-b.top-(root.clientHeight-a.height)/2;}}
  function galleryFrame(time:number,playing:boolean){
@@ -45,7 +45,7 @@ function NativeApp(){
     if(phase===3)getAppStore().setUploadedFiles(memories.slice(0,3).map(p=>({id:p.id,location:p.url})),memories.slice(0,3));
     if(phase===5)getAppStore().startOnboardingAnimation(true,0);
     setRevision(n=>n+1);
-    if(phase===6)requestAnimationFrame(()=>scrollGalleryItem('[aria-label="suggestions-0"]'));
+    if(phase===6)requestAnimationFrame(()=>scrollGalleryItem('[data-gallery-item="suggestions-0"]'));
    }else{
     if(phase===6){resetFixture('home');const s=getAppStore();s.setAlbumContent([{id:'saved-gallery',url:resultPhoto,ownerId:'demo-you',creatorId:'demo-you',generationType:'ai_filter'},...memories]);s.setNewAlbumItemId('saved-gallery');setRevision(n=>n+1);requestAnimationFrame(()=>scrollGalleryItem('[aria-label="our-memories-0"]'))}
     else {

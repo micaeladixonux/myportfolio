@@ -4,7 +4,8 @@
   "type": "module",
   "scripts": {
     "dev": "python3 -m http.server 4173 --bind 127.0.0.1 --directory dist",
-    "deploy:preview": "npx wrangler@4.169.1 pages deploy dist --project-name portfolio-2026 --branch portfolio-refresh",
-    "deploy": "npx wrangler@4.169.1 pages deploy dist --project-name portfolio-2026 --branch main"
+    "deploy:preview": "node scripts/prepare-release.mjs preview && npx wrangler@4.169.1 pages deploy .release/preview --project-name portfolio-2026 --branch portfolio-refresh",
+    "deploy": "node scripts/prepare-release.mjs production && npx wrangler@4.169.1 pages deploy .release/production --project-name portfolio-2026 --branch main",
+    "prepare:preview": "node scripts/prepare-release.mjs preview"
   }
 }

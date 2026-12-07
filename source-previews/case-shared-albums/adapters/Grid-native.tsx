@@ -70,6 +70,7 @@ const Grid = ({ images, isLoading }: Props) => {
             {!isLoading && (
               <Button
                 className={classes.cross}
+                aria-label={`Remove photo ${index + 1}`}
                 skin={ButtonSkinAbsoluteWhite}
                 centerIcon={IconDelete}
                 onClick={() => handleRemove(image.id)}

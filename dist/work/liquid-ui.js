@@ -2,7 +2,7 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 document.body.classList.add('portfolio-liquid');
 
 const outsideProduct = el => !el.closest('.ui-stage,.laptop-screen,.work-preview,.phone-shell,.product-window');
-const surfaces = '.project-link,.prototype-stage,.iteration-visual,.concept-panel,.system-path>li,.constraint-grid>article,.voice-diagram>div,.state-path,.review-grid>article';
+const surfaces = '.project-link,.prototype-stage,.iteration-visual,.voice-diagram>div,.state-path';
 const controls = '.case-topics a,.topic-row button,.site-header .back,.site-header .back-link,.prototype-controls button,.campaign-controls button,.media-controls button,.window-caption button,.motion-toggle,.motion-button,.motion-control';
 function decorate(root=document) {
   root.querySelectorAll('.work-card').forEach(el=>el.classList.add('liquid-card'));
@@ -36,7 +36,7 @@ function selection(group) {
 }
 document.querySelectorAll('[role="tablist"],.variant-control>div').forEach(group=>{if(outsideProduct(group))selection(group)});
 
-const chapterNav=document.querySelector('nav[aria-label="Case study chapters"]');
+const chapterNav=document.querySelector('nav[aria-label="Case study chapters"],nav[aria-label="AI Agents chapters"]');
 if(chapterNav){
   chapterNav.classList.add('liquid-chapters');
   const rail=chapterNav.querySelector('.wrap');

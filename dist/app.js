@@ -1,4 +1,4 @@
-import { sections, cardFace, content } from './print-content.js?v=20261207-r15';
+import { sections, cardFace, content } from './print-content.js?v=20261207-shell2';
 import { createHoverTexture } from './hover-texture.js?v=20261207-r7';
 import { createProfilePortrait } from './profile.js?v=20261207-r7';
 
@@ -21,6 +21,7 @@ let portraitCleanup = null, spatialPreview = null;
 let activeSection = '', returnFocus = null, zIndex = 4, visibleMotion = new Set(), videoObserver;
 const printerReady = import('./printer.js?v=20261207-r7').then(({createPrinter}) => {
   printer = createPrinter(document.querySelector('#printer'), reducedMotion);
+  requestAnimationFrame(() => requestAnimationFrame(() => { document.querySelector('.printer-fallback').hidden = true; }));
 }).catch(() => {
   document.querySelector('#printer').hidden = true;
   document.querySelector('.printer-fallback').hidden = false;
@@ -33,19 +34,24 @@ function imageLoaded(src) {
   return images.get(src);
 }
 imageLoaded('./assets/01-curating.png');
-imageLoaded('./assets/agents-system.png');
+imageLoaded('./assets/covers/case-agents.jpg');
+imageLoaded('./assets/covers/case-albums.jpg');
 
 async function printTexture(id) {
  const s = sections[id], c = document.createElement('canvas'); c.width = 600; c.height = 745;
  const ctx = c.getContext('2d'); ctx.fillStyle = '#fafafa'; ctx.beginPath(); ctx.roundRect(0, 0, 600, 745, 45); ctx.fill();
  ctx.save(); ctx.beginPath(); ctx.roundRect(38, 38, 524, 524, 24); ctx.clip();
- if (s.image) {
+ if (id === 'work') {
+   ctx.fillStyle = '#eeeeef'; ctx.fillRect(38,38,524,524);
+   const [main, detail] = await Promise.all([imageLoaded('./assets/covers/case-agents.jpg'),imageLoaded('./assets/covers/case-albums.jpg')]);
+   if(main){const side=Math.min(main.naturalWidth,main.naturalHeight);ctx.drawImage(main,(main.naturalWidth-side)/2,(main.naturalHeight-side)/2,side,side,38,38,524,524);}
+   if(detail){ctx.save();ctx.fillStyle='#fff';ctx.beginPath();ctx.roundRect(320,337,230,213,18);ctx.fill();ctx.beginPath();ctx.roundRect(328,345,214,197,12);ctx.clip();const side=Math.min(detail.naturalWidth,detail.naturalHeight);ctx.drawImage(detail,(detail.naturalWidth-side)/2,(detail.naturalHeight-side)/2,side,side,328,345,214,197);ctx.restore();}
+ } else if (s.image) {
    const img = await imageLoaded('./assets/' + s.image);
    if (img) {
      ctx.filter = 'grayscale(1) contrast(1.15)';
      if (s.portrait) ctx.drawImage(img, 1024, 1024, 512, 512, 38, 38, 524, 524);
      else if (id === 'thoughts') ctx.drawImage(img,38,38,524,524);
-     else if (id === 'work') ctx.drawImage(img, 1120, 50, 1200, 1200, 38, 38, 524, 524);
      else ctx.drawImage(img, 0, 0, 1024, 1536, 38, 38, 524, 524);
      ctx.filter = 'none';
    }

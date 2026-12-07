@@ -4,3 +4,9 @@ node_modules
 *.zip
 *.tar.gz
 source-assets/
+
+.release/
+
+__pycache__/
+source-previews/card-covers/captures/
+source-previews/claude-covers/original/

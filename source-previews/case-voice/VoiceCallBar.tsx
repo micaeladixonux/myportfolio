@@ -69,7 +69,7 @@ function VoiceCallBar({ onSwitchToKeyboard }: VoiceCallBarProps) {
   useEffect(() => {
     if (status !== 'connecting') return;
     window.requestAnimationFrame(() => {
-      document.getElementById('voice-call-keyboard-button')?.focus();
+      document.getElementById('voice-call-keyboard-button')?.focus({ preventScroll: true });
     });
   }, [status]);
 

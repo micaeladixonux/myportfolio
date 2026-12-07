@@ -1,0 +1,88 @@
+<!doctype html><meta charset="utf-8"><title>Portfolio native UI capture</title>
+<style>body{font:16px system-ui;background:#eee}button{padding:16px;margin:12px}iframe{display:block;border:0;background:#fff}pre{white-space:pre-wrap}</style>
+<button id="capture">Capture styled Marketing and Albums</button><button id="choices">Capture Marketing choices</button><button id="handoffvoice">Capture Handoff and Voice</button><pre id="status">Ready</pre><iframe id="source"></iframe>
+<script>
+const frame=document.querySelector('iframe'),status=document.querySelector('#status'),button=document.querySelector('button');
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const dataCache=new Map();
+async function dataUrl(url,base=location.href){const absolute=new URL(url,base).href;if(absolute.startsWith('data:'))return absolute;if(!dataCache.has(absolute))dataCache.set(absolute,fetch(absolute).then(r=>r.blob()).then(blob=>new Promise(resolve=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.readAsDataURL(blob)})).catch(()=>absolute));return dataCache.get(absolute)}
+async function embedUrls(value,base){const matches=[...value.matchAll(/url\(["']?([^"')]+)["']?\)/g)];for(const match of matches){value=value.replace(match[0],'url("'+await dataUrl(match[1],base)+'")')}return value}
+const color=value=>value.replace(/color\(srgb ([0-9.]+) ([0-9.]+) ([0-9.]+)(?: \/ ([0-9.]+))?\)/g,(_,r,g,b,a)=>`rgba(${Math.round(+r*255)},${Math.round(+g*255)},${Math.round(+b*255)},${a||1})`);
+async function open(src,w,h){frame.style.width=w+'px';frame.style.height=h+'px';await new Promise(r=>{frame.onload=r;frame.src=src});await wait(1400);const doc=frame.contentDocument;await doc.fonts.ready;await new Promise((resolve,reject)=>{const script=doc.createElement('script');script.src='/__capture/html2canvas.js';script.onload=resolve;script.onerror=reject;doc.head.append(script)});}
+async function shot(clip=null){
+ const win=frame.contentWindow,doc=frame.contentDocument;
+ const originals=[doc.documentElement,...doc.documentElement.querySelectorAll('*')];
+ const records=[];const pseudo=[];
+ for(let i=0;i<originals.length;i++){
+  const el=originals[i];el.setAttribute('data-native-capture',i);
+  if(el.tagName==='SCRIPT'||el.tagName==='STYLE')continue;
+  const cs=win.getComputedStyle(el),properties=[];
+  for(const prop of cs){if(!prop.startsWith('--'))properties.push([prop,color(cs.getPropertyValue(prop))]);}
+  for(const property of properties){if(property[1].includes('url('))property[1]=await embedUrls(property[1],doc.baseURI)}
+  const imageSrc=el.tagName==='IMG'?await dataUrl(el.currentSrc||el.src,doc.baseURI):null;
+  const svgSrc=el.tagName.toLowerCase()==='image'?await dataUrl(el.getAttribute('href')||el.getAttribute('xlink:href'),doc.baseURI):null;
+  let rasterSrc=null;
+  if(el.tagName==='CANVAS'){try{rasterSrc=el.toDataURL('image/png')}catch{}}
+  if(el.tagName==='VIDEO'){try{const c=doc.createElement('canvas');c.width=el.videoWidth||640;c.height=el.videoHeight||960;c.getContext('2d').drawImage(el,0,0,c.width,c.height);rasterSrc=c.toDataURL('image/png')}catch{if(el.poster)rasterSrc=await dataUrl(el.poster,doc.baseURI)}}
+  records.push({i,properties,imageSrc,rasterSrc,svgSrc,scrollTop:el.scrollTop,scrollLeft:el.scrollLeft});
+  for(const state of ['::before','::after']){const ps=win.getComputedStyle(el,state);if(ps.content==='none'||ps.content==='normal')continue;const rules=[];for(const prop of ps){if(!prop.startsWith('--'))rules.push(prop+':'+color(ps.getPropertyValue(prop))+'!important')}pseudo.push(`[data-native-capture="${i}"]${state}{${rules.join(';')}}`)}
+ }
+ const css=[];
+ for(const sheet of doc.styleSheets){try{css.push(await embedUrls([...sheet.cssRules].map(rule=>rule.cssText).join('\n'),sheet.href||doc.baseURI))}catch{}}
+ const clone=doc.body.cloneNode(true);
+ for(const bad of clone.querySelectorAll('script,iframe'))bad.remove();
+ for(const {i,properties,imageSrc,rasterSrc,svgSrc,scrollTop,scrollLeft} of records){
+  let el=clone.getAttribute('data-native-capture')===String(i)?clone:clone.querySelector(`[data-native-capture="${i}"]`);
+  if(!el)continue;
+  if(rasterSrc){const replacement=doc.createElement('img');for(const attr of el.attributes)replacement.setAttribute(attr.name,attr.value);replacement.src=rasterSrc;el.replaceWith(replacement);el=replacement;}
+  if(imageSrc){el.setAttribute('src',imageSrc);el.removeAttribute('srcset')}
+  if(svgSrc){el.setAttribute('href',svgSrc);el.removeAttribute('xlink:href')}
+  for(const [name,value] of properties)el.style.setProperty(name,value,'important');
+
+ }
+ for(const {i,scrollTop,scrollLeft} of records){if(scrollTop||scrollLeft){const el=clone.querySelector(`[data-native-capture="${i}"]`);if(el)for(const child of el.children){child.style.setProperty('translate',`${-scrollLeft}px ${-scrollTop}px`,'important')}}}
+ const style=doc.createElement('style');style.textContent=css.join('\n')+'\n'+pseudo.join('\n')+'\n*::-webkit-scrollbar{display:none!important} *{animation:none!important;transition:none!important}';clone.prepend(style);
+ clone.setAttribute('xmlns','http://www.w3.org/1999/xhtml');
+ const w=parseInt(frame.style.width),h=parseInt(frame.style.height);
+ const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><foreignObject x="0" y="0" width="100%" height="100%">${new XMLSerializer().serializeToString(clone)}</foreignObject></svg>`;
+ const img=new Image();
+ await new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=()=>reject(new Error('SVG rendering failed'));img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)});
+ const canvas=doc.createElement('canvas');const crop=clip||{x:0,y:0,width:w,height:h};canvas.width=crop.width*2;canvas.height=crop.height*2;
+ canvas.getContext('2d').drawImage(img,crop.x,crop.y,crop.width,crop.height,0,0,canvas.width,canvas.height);
+ return canvas.toDataURL('image/png');
+}
+function save(data,name='marketing-albums-native.json'){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000)}
+button.onclick=async()=>{button.disabled=true;const results={};try{
+ await open('/work/marketing-campaign/prototype/',1180,850);
+ for(const name of ['business','assets','budget','review']){status.textContent='Capturing styled Marketing '+name;frame.contentWindow.postMessage({type:'campaign-scenario',name},location.origin);await wait(1500);results['campaign-'+name]=await shot();}
+ await open('/work/shared-albums/prototype/',390,844);
+ for(const [name,scenario] of [['welcome','onboarding'],['invite','invite'],['editing','editing'],['comments','comments']]){status.textContent='Capturing styled Albums '+name;frame.contentWindow.postMessage({type:'album-scenario',name:scenario},location.origin);await wait(1700);results['albums-'+name]=await shot();}
+ save(results);status.textContent='Complete: '+Object.keys(results).length+' original styled frames';
+ }catch(e){status.textContent=e.stack;save(results)}button.disabled=false};
+document.querySelector('#choices').onclick=async()=>{const results={};try{
+ await open('/work/marketing-campaign/prototype/?gallery=1',520,400);
+ for(const [index,time] of [0,2.5,6.5].entries()){
+  status.textContent='Capturing Marketing selection '+index;
+  frame.contentWindow.postMessage({type:'portfolio-motion',time,playing:false},location.origin);
+  await wait(1400);results['campaign-choice-'+index]=await shot();
+ }
+ save(results);status.textContent='Complete: 3 native selection frames';
+ }catch(e){status.textContent=e.stack;save(results)}};
+document.querySelector('#handoffvoice').onclick=async()=>{const results={};try{
+ await open('/work/agent-handoff/prototype/',800,650);
+ for(const decision of ['reason','progress','context']){
+  status.textContent='Capturing Handoff '+decision;
+  frame.contentWindow.postMessage({type:'handoff-decision',decision},location.origin);
+  await wait(2100);results['handoff-'+decision]=await shot();
+ }
+ await open('/work/agent-voice/demo/',640,536);
+ status.textContent='Capturing native Voice waveform';
+ for(let i=0;i<20;i++){const c=frame.contentDocument.querySelector('canvas');if(c)results['voice-wave-'+String(i).padStart(3,'0')]=c.toDataURL('image/png');await wait(100)}
+ for(const decision of ['listening','speaking']){
+  status.textContent='Capturing Voice '+decision;
+  frame.contentWindow.postMessage({type:'voice-decision',decision},location.origin);
+  await wait(1200);results['voice-'+decision]=await shot({x:0,y:56,width:640,height:480});
+ }
+ save(results,'handoff-voice-native.json');status.textContent='Complete: 25 handoff and voice frames';
+ }catch(e){status.textContent=e.stack;save(results,'handoff-voice-native.json')}};
+</script>

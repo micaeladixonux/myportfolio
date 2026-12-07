@@ -9,5 +9,5 @@ export const getChat=(s:any)=>({isAgentTyping:s.thinking});
 export default function useAgentDetails(){return {data:{agent_name:'Aura',display_name:'Aura'}};}
 export const useTranslator=()=>((value:string)=>value);
 export const toggleVoiceMute=()=>updateVoice({isMuted:!state.isMuted});
-export const unlockVoiceAudio=()=>{};
+export const unlockVoiceAudio=()=>updateVoice({needsAudioUnlock:false});
 export const readVoiceInputFrequencyData=()=>false;

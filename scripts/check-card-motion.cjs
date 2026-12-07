@@ -1,0 +1,16 @@
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const file=process.argv[2]||require('node:path').join(__dirname,'../dist/work-motion.js'),code=fs.readFileSync(file,'utf8').split('export function createCardMotion')[1];
+const listeners=new Map(),documentListeners=new Map(),observers=[],frames=new Map();let nextFrame=1;
+const media={matches:false,addEventListener:(_,fn)=>listeners.set('change',fn),removeEventListener:()=>listeners.delete('change')};
+const videoListeners=new Map(),video={src:'',dataset:{src:'/cover.mp4'},paused:true,readyState:0,muted:false,loads:0,plays:0,pause(){this.paused=true},load(){this.loads++},play(){this.paused=false;this.plays++;return Promise.resolve()},addEventListener:(n,f)=>videoListeners.set(n,f),removeEventListener:n=>videoListeners.delete(n)};
+let flipped=false;const el={dataset:{},closest:s=>s==='[data-work-id]'?{dataset:{workId:'handoff'}}:flipped?{}:null,querySelector:s=>s==='video.cover-video'?video:null};
+const root={querySelectorAll:()=>[el],closest:()=>null},doc={hidden:false,addEventListener:(n,f)=>documentListeners.set(n,f),removeEventListener:n=>documentListeners.delete(n)};
+const context={stillTimes:{},matchMedia:()=>media,document:doc,location:{origin:'http://local'},requestAnimationFrame:fn=>{const id=nextFrame++;frames.set(id,fn);return id},cancelAnimationFrame:id=>frames.delete(id),IntersectionObserver:class{constructor(fn){this.fn=fn;this.disconnected=false;observers.push(this)}observe(){}disconnect(){this.disconnected=true}},ResizeObserver:class{observe(){}disconnect(){}},console};
+vm.createContext(context);vm.runInContext('function createCardMotion'+code+';this.createCardMotion=createCardMotion;',context);
+const flush=()=>{for(const [id,fn] of [...frames]){frames.delete(id);fn(1000)}};
+const runtime=context.createCardMotion(root,{paused:false});observers[0].fn([{target:el,isIntersecting:true}]);observers[1].fn([{target:el,isIntersecting:true,intersectionRatio:1}]);video.readyState=3;videoListeners.get('loadeddata')();flush();assert.equal(video.paused,false);assert.equal(el.dataset.videoReady,'true');
+runtime.block(true);flush();assert.equal(video.paused,true);runtime.block(false);flush();assert.equal(video.paused,false);
+flipped=true;runtime.block(false);flush();assert.equal(video.paused,true);flipped=false;runtime.block(false);flush();assert.equal(video.paused,false);
+media.matches=true;listeners.get('change')();flush();assert.equal(video.paused,true);assert.equal(el.dataset.videoReady,'false');media.matches=false;listeners.get('change')();flush();assert.equal(video.paused,false);assert.equal(el.dataset.videoReady,'true','loaded videos must become visible again after reduced motion is turned off');
+doc.hidden=true;documentListeners.get('visibilitychange')();flush();assert.equal(video.paused,true);doc.hidden=false;documentListeners.get('visibilitychange')();flush();assert.equal(video.paused,false);
+runtime.dispose();assert.equal(video.paused,true);assert.equal(listeners.size,0);assert.equal(documentListeners.size,0);assert.equal(videoListeners.size,0);assert(observers.every(o=>o.disconnected));assert.equal(frames.size,0);console.log('PASS: reduced-motion restore, flip/read pause, page visibility, disposal');

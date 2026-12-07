@@ -9,9 +9,7 @@ import { Carousel } from '@picsart/design-system/components/Carousel';
 import SourcePhoto from './source-photo';
 import { Text } from '@picsart/design-system/components/Text';
 
-import useGenerateAnimation from '@/components/Preview/components/Filters/hooks/useGenerateAnimation';
 import useGenerateFilter from '@/components/Preview/components/Filters/hooks/useGenerateFilter';
-import AnimateMe from '@/components/Preview/components/AnimateMe';
 import { IAppStore, useAppStore } from '@/store';
 import useStyles from '@/components/Preview/components/Filters/styles';
 
@@ -45,9 +43,7 @@ const Filters = ({
   const selectedFilterId = filterState?.selectedFilterId ?? null;
 
   const filters =
-    remoteSettings.shared_album_miniapp_config.ai_filters?.paid ?? []; // TODO: remove one filters aren't optional
-  const webhookId =
-    remoteSettings.shared_album_miniapp_config.animate_me.webhook_id_paid;
+    (remoteSettings.shared_album_miniapp_config.ai_filters?.paid ?? []).slice(0,1); // TODO: remove one filters aren't optional
 
   const { handleGenerateFilter } = useGenerateFilter({
     imageId,
@@ -56,30 +52,19 @@ const Filters = ({
     isPreviewOpen,
   });
 
-  const { handleGenerateAnimation } = useGenerateAnimation({
-    imageId,
-    imageUrl,
-    isNewGenerated,
-    isPreviewOpen,
-    webhookId,
-  });
-
   const isGeneratingAnimation = filterState?.isGeneratingAnimation ?? false;
 
   return (
     <div className={classes.root}>
       <Carousel isMultiSlide hideArrows hidePagination>
-        <AnimateMe
-          defaultThumbnail={imageUrl}
-          selectedFilterId={selectedFilterId ?? ''}
-          filterState={filterState}
-          isGeneratingAnimation={isGeneratingAnimation}
-          handleGenerateAnimation={handleGenerateAnimation}
-        />
+
         {filters.map((filter) => (
           <ImageFrame
             key={filter.id}
             className={classes.filterItem}
+            role="button"
+            aria-label={`Apply ${filter.name}`}
+            onKeyDown={(event) => {if(event.key === 'Enter' || event.key === ' '){event.preventDefault();if(imageId === 'memory-0' && !filterState?.isGeneratingFilter && !isGeneratingAnimation)handleGenerateFilter(filter.id)}}}
             isInteractive
             isActive={selectedFilterId === filter.id}
             isDisabled={

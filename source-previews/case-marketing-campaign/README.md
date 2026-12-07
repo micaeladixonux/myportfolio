@@ -77,3 +77,9 @@ Removed the public Try popup CTA, sample-data caption, TypeScript/build/service-
 During390px QA, corrected the native inline-button20px content wrapper clipping wrapped step labels. Budget options stack on narrow hosts so Recommended and descriptions remain legible. These are host-only responsive corrections; the original source checkout is untouched.
 
 Desktop and390px Business, Creative Assets, Budget and Review were inspected in dark mode, including white editable copy on native dark fields, readable Keep editing, full-label Build action and saved copy. Console returned no errors.
+
+## Atlas audit revision — 7 December 2026
+
+- Source popup overlays use presentation semantics rather than pretending to be enormous buttons. The actual dialog, close control and Back control now have meaningful names. These build-time semantic changes leave source UI and the original checkout untouched.
+- The public case keeps the recorded one-page/guided study comparison, clearly preceding the later popup. Its comparison graphic is a structural flow diagram, not a reconstructed original research screenshot. Exact original A/B study screen captures have not been recovered.
+- Decision rationale and the native popup sit together; secondary tradeoff/method detail is expandable. Public implementation caveats remain excluded.

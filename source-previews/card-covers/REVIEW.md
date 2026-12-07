@@ -1,0 +1,34 @@
+# Cover review and implementation — 7 December 2026
+
+Reviewed Claude app chat `AI agents UI feature video`, including the completed 16-cover export before its later dot-grid renders. Download retained locally as `source-previews/claude-covers/original/`. Original chat: https://claude.ai/chat/ae84e810-99c8-4723-b4f5-ab038f7e1235
+
+## Findings applied
+
+- The original films open/close on white; a visible UI frame now starts each clip and transitions connect directly to the next visible frame.
+- Full-case covers need a broader story than a single interaction. Separate `case-*` covers are supplied for the six case cards; interaction covers remain focused.
+- The Marketing film used a light interface; both new covers use styled captures from the actual dark native player.
+- Claude's Activation film shows only the earlier first-generation offer. The main case now uses original high-resolution intent → video content → destination exports. The earlier flow stays on its interaction card.
+- Claude's own handoff notes identify invented Carbon copy/values and reaction/voice/queue dialogue. Those films are not used. The original exported UI text and original source animation are used instead.
+- The matching and scheduling films use matching original UI. Retain the useful footage, remove blank entrance/exit, slow it slightly, and replace only the connected white outer stage with a neutral dot grid. Enclosed white UI pixels are preserved. No screen-wide magenta wipes.
+- Cupid is captured directly from its original Lottie at 30fps; no fake substitute animation, app header or white initial frame.
+- Video loads near the viewport; original poster remains until video has a decoded frame. Offscreen, flipped, hidden-tab and reduced-motion states pause motion. No global Pause button restored.
+- Logos use the real brand assets separately from video framing.
+
+## Source fidelity
+
+All alternative source exports remain unchanged. Crops, camera movements, transitions and demonstration timing are editorial. They illustrate original UI states rather than establishing measured product outcomes. Unsupported original assets remain listed in case checklists, not silently filled with generated material.
+
+`render-card-covers.py` takes original exports as input and renders 960×720 H.264 card loops and JPEG posters. Large film rendering and raw frame capture are local authoring tools, not shipped code. Captured native UI is inspected before use. The interactive case players remain available separately.
+
+## Final source captures
+
+- Handoff was recaptured from the current original prototype after the retained film revealed clipped text in a pan. The full message, transfer and shared-context receipt remain intact.
+- Voice uses the original control/status pixels and 20 frames from the actual native waveform canvas; the full transcript is preserved in the case prototype, while the card focuses on controls.
+- Marketing uses original Business, video-selection (0 → 1 → 2) and budget UI.
+- Shared Albums pairs the original Cupid Lottie with original Polaroid and comments details.
+- AR uses seconds 18–27 of the real demo, showing placement and movement of the object in the camera view; the long original remains on the card details.
+- Source crop coordinates and reproducible renders live in `scripts/render-card-covers.py`. The native styled capture utility lives in `capture-tool/`; temporarily serve it at `/__capture/` for authoring and remove it from `dist` before release. Raw captures and the original Claude archive stay outside the deployed site.
+
+## Validation
+
+All 22 MP4/JPEG pairs were checked for dimensions, decoded frames and nonempty first/last content. Pale Carbon UI was inspected visually as well as checked numerically. Browser checks cover 390px and desktop, all six case covers, lazy loading, looping, touch flip/return, filters/counts/reset and selected controls without underlines. Case agents exercised the original players and all 52 affected decision tabs after removing trade-off copy.

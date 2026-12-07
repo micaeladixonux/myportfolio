@@ -10,3 +10,5 @@
 #root [class*="onboarding-button-root-"] button,#root [class*="our-memories-uploadButton-"] button{height:44px;min-height:44px;border-radius:24px;font-size:16px;line-height:24px;box-sizing:border-box;max-width:100%}
 #root [class*="onboarding-start-root-"],#root [class*="onboarding-create-root-"],#root [class*="onboarding-invite-root-"]{width:100%;min-width:0}
 .cupid-hero{position:fixed;inset:0;overflow:hidden;pointer-events:none}.cupid-hero>svg{width:100%;height:100%;display:block}
+
+.portfolio-sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
