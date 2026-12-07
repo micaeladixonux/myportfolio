@@ -1,0 +1,146 @@
+@use "@/styles/ds" as ds;
+.handoff {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: ds.$spacings-s8-var;
+  width: 100%;
+  max-width: 640px;
+  padding: ds.$spacings-s12-var 0;
+  align-self: flex-start;
+  > [role="status"] {
+    max-width: 100%;
+  }
+}
+.actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: ds.$spacings-s8-var;
+  &:empty {
+    display: none;
+  }
+}
+.contextToggle {
+  display: flex;
+  align-items: center;
+  gap: ds.$spacings-s4-var;
+  padding: ds.$spacings-s8-var 0;
+  border: 0;
+  background: transparent;
+  color: ds.$text-color-tint-2-var;
+  cursor: pointer;
+  svg {
+    width: 12px;
+    height: 12px;
+    transition: transform 160ms ease;
+  }
+  &[aria-expanded="true"] svg {
+    transform: rotate(180deg);
+  }
+  &:hover {
+    color: ds.$text-color-base-var;
+  }
+  &:focus-visible {
+    @include ds.focus-ring;
+  }
+}
+.context {
+  display: flex;
+  flex-direction: column;
+  gap: ds.$spacings-s16-var;
+  width: 100%;
+  max-width: 480px;
+  padding: ds.$spacings-s16-var;
+  border: 1px solid var(--canvas-edge);
+  border-radius: ds.$corner-radius-r16-var;
+  background: var(--canvas-glass);
+}
+.contextItem {
+  display: flex;
+  flex-direction: column;
+  gap: ds.$spacings-s4-var;
+  overflow-wrap: anywhere;
+}
+.visual {
+  display: flex;
+  align-items: center;
+  gap: ds.$spacings-s12-var;
+  padding: ds.$spacings-s8-var;
+  border: 1px solid var(--canvas-edge);
+  border-radius: ds.$corner-radius-r12-var;
+  background: var(--canvas-control-fill);
+  text-align: left;
+  cursor: pointer;
+  img {
+    width: 52px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: ds.$corner-radius-r8-var;
+  }
+  > div {
+    display: flex;
+    flex-direction: column;
+    gap: ds.$spacings-s4-var;
+  }
+  &:focus-visible {
+    @include ds.focus-ring;
+  }
+}
+.continuity {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: ds.$spacings-s8-var;
+  padding-top: ds.$spacings-s12-var;
+  border-top: 1px solid var(--canvas-edge);
+}
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+  padding: ds.$spacings-s12-var;
+  background: rgb(0 0 0 / 65%);
+  backdrop-filter: blur(5px);
+}
+.preview {
+  display: flex;
+  flex-direction: column;
+  gap: ds.$spacings-s16-var;
+  max-width: 720px;
+  width: 100%;
+  max-height: 90dvh;
+  padding: ds.$spacings-s16-var;
+  border: 1px solid var(--canvas-edge);
+  border-radius: ds.$corner-radius-r20-var;
+  background: var(--canvas-popup);
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: ds.$spacings-s12-var;
+    > div {
+      display: flex;
+      flex-direction: column;
+      gap: ds.$spacings-s4-var;
+    }
+  }
+  > img {
+    max-height: 68dvh;
+    min-height: 0;
+    width: 100%;
+    object-fit: contain;
+    border-radius: ds.$corner-radius-r12-var;
+  }
+}
+.paused *::after {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .contextToggle svg {
+    transition: none;
+  }
+}

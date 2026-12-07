@@ -1,7 +1,7 @@
-import { sections, cardFace, content } from './print-content.js?v=20261207-carbon';
-import { createHoverTexture } from './hover-texture.js';
-import { createProfilePortrait } from './profile.js';
-import { initializeWorkGallery } from './work-gallery.js?v=20261207-carbon';
+import { sections, cardFace, content } from './print-content.js?v=20261207-r3';
+import { createHoverTexture } from './hover-texture.js?v=20261207-r3';
+import { createProfilePortrait } from './profile.js?v=20261207-r3';
+import { initializeWorkGallery } from './work-gallery.js?v=20261207-r3';
 
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 createHoverTexture(document.querySelector('#home'), document.querySelector('#hover-texture'), reducedMotion);
@@ -20,7 +20,7 @@ function placeMenu(){sectionMenu.classList.toggle('mobile-dock',mobileHome.match
 placeMenu();mobileHome.addEventListener('change',placeMenu);
 let portraitCleanup = null, spatialPreview = null, workCleanup = null;
 let activeSection = '', returnFocus = null, zIndex = 4, visibleMotion = new Set(), videoObserver;
-const printerReady = import('./printer.js').then(({createPrinter}) => {
+const printerReady = import('./printer.js?v=20261207-r3').then(({createPrinter}) => {
   printer = createPrinter(document.querySelector('#printer'), reducedMotion);
 }).catch(() => {
   document.querySelector('#printer').hidden = true;
@@ -38,7 +38,7 @@ imageLoaded('./assets/agents-system.png');
 
 async function printTexture(id) {
  const s = sections[id], c = document.createElement('canvas'); c.width = 600; c.height = 745;
- const ctx = c.getContext('2d'); ctx.fillStyle = '#f9f8ef'; ctx.beginPath(); ctx.roundRect(0, 0, 600, 745, 45); ctx.fill();
+ const ctx = c.getContext('2d'); ctx.fillStyle = '#fafafa'; ctx.beginPath(); ctx.roundRect(0, 0, 600, 745, 45); ctx.fill();
  ctx.save(); ctx.beginPath(); ctx.roundRect(38, 38, 524, 524, 24); ctx.clip();
  if (s.image) {
    const img = await imageLoaded('./assets/' + s.image);
@@ -51,11 +51,11 @@ async function printTexture(id) {
      ctx.filter = 'none';
    }
  } else {
-   ctx.fillStyle = '#bd3d28'; ctx.fillRect(38, 38, 524, 524); ctx.fillStyle = '#f8f6eb';
+   ctx.fillStyle = '#e5e5e7'; ctx.fillRect(38, 38, 524, 524); ctx.fillStyle = '#1d1d1f';
    ctx.font = '430px Georgia'; ctx.textAlign = 'center'; ctx.fillText('¿', 300, 465); ctx.textAlign = 'left';
  }
  ctx.restore();
- ctx.fillStyle = '#292d24'; ctx.font = '56px Montreal, sans-serif'; ctx.fillText(s.title, 38, 655);
+ ctx.fillStyle = '#1d1d1f'; ctx.font = '56px Montreal, sans-serif'; ctx.fillText(s.title, 38, 655);
  ctx.font = '18px Montreal, sans-serif'; ctx.fillText('MICAELA DIXON / LITTLE PRINT STUDIO', 38, 706);
  return c;
 }

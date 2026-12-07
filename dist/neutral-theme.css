@@ -1,0 +1,163 @@
+/* Portfolio surfaces only. The original work keeps its own product colours. */
+:root {
+  --paper: #fafafa;
+  --ink: #1d1d1f;
+  --muted: #6e6e73;
+  --red: #424245;
+  --line: #d2d2d7;
+  --glass: linear-gradient(145deg, #ffffffdf, #ffffff73 55%, #f5f5f7b8);
+  --glass-shadow: inset 0 1px 1px #fff, 0 8px 28px #1d1d1f08;
+  color-scheme: light;
+}
+
+body {
+  background: radial-gradient(ellipse at 12% 28%, #fff 0, transparent 48%),
+    radial-gradient(ellipse at 95% 85%, #e8e8ed 0, transparent 50%), #f5f5f7;
+}
+::selection { background: #d9d9de; color: #1d1d1f; }
+button:focus-visible, a:focus-visible,
+.work-reverse:focus-visible, .work-card button:focus-visible,
+.motion-toggle:focus-visible, .work-case-link:focus-visible {
+  outline-color: #424245;
+}
+
+.paper {
+  background: linear-gradient(120deg, #ffffff70, #fafafa33 50%, #ffffff91);
+  border-color: #ffffffed;
+  box-shadow: inset 0 1px 2px #fff, inset 0 -1px 2px #fff9,
+    0 14px 50px #1d1d1f09;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+.masthead {
+  background: var(--glass);
+  border-color: #fff;
+  box-shadow: var(--glass-shadow);
+  backdrop-filter: blur(26px);
+  -webkit-backdrop-filter: blur(26px);
+}
+.home-identity .wordmark, .home-identity .credential,
+.wordmark, .dialog-home { color: #6e6e73; }
+.hero-aside, .intro-meta, .sheet-label, .printer-note,
+.menu-note, .board-hint { color: var(--muted); }
+.ink { background: #1d1d1f; color: #fafafa; }
+.pixel-heart { color: #86868b; }
+.pixel-heart:hover { color: #424245; }
+.hover-texture { mix-blend-mode: multiply; }
+.grain { opacity: .018; }
+
+.section-menu {
+  background: var(--glass);
+  border-color: #fff;
+  box-shadow: inset 0 2px 2px #fff, inset 0 -1px 2px #d2d2d733,
+    0 9px 24px #1d1d1f0b, 0 2px 3px #ffffffb0;
+  backdrop-filter: blur(30px);
+  -webkit-backdrop-filter: blur(30px);
+}
+.section-menu button:hover {
+  color: var(--ink);
+  background: #ffffffd9;
+  box-shadow: 0 2px 8px #1d1d1f0b;
+}
+.section-menu button.is-printed, .section-menu button.is-printed:hover { color: var(--ink); }
+.header-right > a, .home-identity .header-right > a,
+.close-dialog, .pause-motion, .text-button, .motion-toggle,
+#clear-prints, .work-story, .work-case-link {
+  color: var(--ink);
+  background: var(--glass);
+  border-color: #fff;
+  box-shadow: inset 0 1px 1px #fff, 0 3px 12px #1d1d1f08;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+.pause-motion:hover, .text-button:hover { background: #1d1d1f; color: #fff; }
+.work-story:hover, .work-case-link:hover, .header-right > a:hover { background: #fff; }
+
+.print-card {
+  background: linear-gradient(150deg, #fff, #f5f5f7);
+  box-shadow: 0 2px 3px #1d1d1f12, 2px 8px 16px #1d1d1f1a;
+}
+.print-card:hover { box-shadow: 0 3px 4px #1d1d1f14, 3px 11px 22px #1d1d1f24; }
+.print-card::after { background: #e5e5e7b5; border-color: #d2d2d74d; }
+.print-card .card-image, .portrait-crop, .portrait-inline { background: #ededf0; }
+.portrait-inline { border-color: #fff; box-shadow: 0 3px 6px #1d1d1f20; }
+.thought-art { background: #eeeeef !important; color: #1d1d1f; }
+.status-dot { background: #86868b; }
+.printer-fallback {
+  background: linear-gradient(140deg, #fff, #b8b8bd);
+  box-shadow: 8px 16px 20px #0002, inset -7px -10px 8px #86868b44;
+}
+.fallback-slot { background: #242426; }
+
+dialog {
+  background: linear-gradient(130deg, #ffffffe0, #f5f5f7f5 55%, #ededf0f2);
+  border-color: #fff;
+  box-shadow: inset 0 1px 2px #fff, inset 0 -1px 1px #fff9,
+    0 26px 90px #1d1d1f30;
+  backdrop-filter: blur(36px);
+  -webkit-backdrop-filter: blur(36px);
+}
+dialog::backdrop { background: #1d1d1f24; backdrop-filter: blur(12px); }
+.dialog-header {
+  background: #fafafab8;
+  border-bottom-color: #ffffffd9;
+  backdrop-filter: blur(28px);
+  -webkit-backdrop-filter: blur(28px);
+}
+.gallery-front, .work-face {
+  background: linear-gradient(140deg, #ffffffda, #ffffff70);
+  border-color: #fff;
+  box-shadow: inset 0 1px 1px #fff, 0 9px 24px #1d1d1f08;
+}
+.gallery-back, .work-reverse {
+  background: linear-gradient(145deg, #fdfdfdf5, #eaeaedf0);
+  border-color: #fff;
+  box-shadow: inset 0 1px 1px #fff, 0 9px 24px #1d1d1f08;
+}
+.work-card-meta span, .work-reverse > span { color: var(--muted); }
+.flip-hint { background: #1d1d1fdb; }
+.gallery-feature-copy .tiny { color: #a1a1a6; }
+.gallery-feature-copy p { color: #d2d2d7; }
+.gallery-feature-copy button { background: #fafafa; color: #1d1d1f; }
+.gallery-front .media-portrait, .about-photo { background: #fafafa; }
+.about-photo { box-shadow: 3px 7px 14px #1d1d1f20; }
+.dither-portrait figcaption, .about-copy .tiny { color: var(--muted); }
+.about-copy .role, .case-role { color: #424245; }
+.case-row, .case-end, .about-links, .event-row, .guest-lectures {
+  border-color: #d2d2d77a;
+}
+
+.article-feature, .recording-card, .recording-card + article,
+.thought-note, .thought-note + article {
+  background: linear-gradient(140deg, #ffffffbd, #eeeeef85);
+  border-color: #fff;
+  box-shadow: inset 0 1px 1px #fff, 0 6px 22px #1d1d1f05;
+}
+.recording-card .media-glyph { color: #86868b; }
+.recording-card:hover, .recording-card:focus-within {
+  background: linear-gradient(140deg, #fff, #f0f0f3d9);
+  border-color: #fff;
+  box-shadow: 0 14px 32px #1d1d1f10, inset 0 1px 1px #fff;
+}
+.recording-card:hover .media-glyph, .recording-card:focus-within .media-glyph { color: #1d1d1f; }
+.recording-card .text-button:hover, .recording-card .text-button:focus-visible {
+  background: #fff; color: #1d1d1f; box-shadow: 0 3px 12px #1d1d1f10;
+}
+.event-row .event-kind { color: #6e6e73; }
+.event-cover { background: #f5f5f7; }
+.event-cover-heading, .event-cover-camp .event-cover-heading { background: #e8e8ed; color: #1d1d1f; }
+.event-cover-kind { background: #fffffff2; color: #424245; }
+
+@media (max-width:650px) {
+  #section-menu.mobile-dock {
+    background: linear-gradient(145deg, #ffffffe6, #f5f5f7c9);
+    border-color: #fff;
+    box-shadow: inset 0 1px 1px #fff, 0 10px 36px #1d1d1f1a;
+  }
+  #section-menu.mobile-dock button { color: #6e6e73; }
+  #section-menu.mobile-dock button.is-current,
+  #section-menu.mobile-dock button:focus-visible {
+    color: #1d1d1f; background: #fff; box-shadow: 0 2px 10px #1d1d1f08;
+  }
+  #section-menu.mobile-dock button:active { background: #fff; }
+}

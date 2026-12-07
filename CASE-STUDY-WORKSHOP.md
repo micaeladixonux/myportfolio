@@ -4,9 +4,9 @@ Started 7 December 2026. Working draft for discussion with Micaela. The first Ca
 
 ## First version — Carbon Instincts
 
-Micaela selected Carbon Instincts as the first case study. Preview: https://c9505fb9.portfolio-2026-62m.pages.dev/work/carbon-instincts/
+Micaela selected Carbon Instincts as the first case study. Preview: https://f458bad5.portfolio-2026-62m.pages.dev/work/carbon-instincts/
 
-The standalone page uses original UI assets, interactive search/correction/allocation details, material relationship hotspots, full-size image inspection, and the original hosted Figma prototype. Carbon gallery card backs link to their corresponding chapters and preserve gallery state on return. See `CARBON-CASE-STUDY-CHECKLIST.md` for implementation, verification and remaining editorial questions. The handoff outline below remains a future candidate, not the current first build.
+The revised Carbon page uses source-matched animated HTML/SVG details for search, correction, allocation and material relationships, with the original hosted Figma prototype inside a PNG laptop frame. Full-image inspection, outbound Figma links and helper banners have been removed. Carbon gallery cards reuse the new animated components. Aura → Reeva handoff and Voice now also have standalone interactive first versions using their original source components. The portfolio shell is off-white/light grey. See the three implementation checklists and `PORTFOLIO-REFINEMENT-CHECKLIST.md` for verification and remaining work.
 
 ## What we are making
 

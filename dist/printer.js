@@ -12,8 +12,8 @@ export function createPrinter(canvas, reducedMotion) {
   const camera = new THREE.OrthographicCamera(-5.7, 5.7, 3.7, -3.7, .1, 100);
   camera.position.set(6, 7.7, 12);
   camera.lookAt(0, 0, .65);
-  scene.add(new THREE.HemisphereLight(0xffffff, 0x777b67, 1.5));
-  const sun = new THREE.DirectionalLight(0xfffcf0, 2.7);
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x77777b, 1.5));
+  const sun = new THREE.DirectionalLight(0xffffff, 2.7);
   sun.position.set(-4, 8, 5);
   sun.castShadow = true;
   sun.shadow.mapSize.set(2048, 2048);
@@ -22,7 +22,7 @@ export function createPrinter(canvas, reducedMotion) {
   sun.shadow.normalBias = .035;
   sun.shadow.radius = 5; sun.shadow.blurSamples = 12;
   scene.add(sun);
-  const fill = new THREE.DirectionalLight(0xf1f4fc, 1.3);
+  const fill = new THREE.DirectionalLight(0xf5f5f7, 1.3);
   fill.position.set(4, 2, -4);
   scene.add(fill);
   const ground = new THREE.Mesh(new THREE.PlaneGeometry(30, 30), new THREE.ShadowMaterial({ opacity: .16 }));
@@ -30,10 +30,10 @@ export function createPrinter(canvas, reducedMotion) {
   const printer = new THREE.Group();
   printer.rotation.y = -.12;
   scene.add(printer);
-  const plastic = new THREE.MeshStandardMaterial({ color: 0xd9dccd, roughness: .64, metalness: .06 });
-  const lightPlastic = new THREE.MeshStandardMaterial({ color: 0xe8eadd, roughness: .5, metalness: .05 });
-  const dark = new THREE.MeshStandardMaterial({ color: 0x242922, roughness: .85 });
-  const seam = new THREE.MeshStandardMaterial({ color: 0x82887a, roughness: .8 });
+  const plastic = new THREE.MeshStandardMaterial({ color: 0xd8d8dc, roughness: .64, metalness: .06 });
+  const lightPlastic = new THREE.MeshStandardMaterial({ color: 0xededf0, roughness: .5, metalness: .05 });
+  const dark = new THREE.MeshStandardMaterial({ color: 0x242426, roughness: .85 });
+  const seam = new THREE.MeshStandardMaterial({ color: 0x86868b, roughness: .8 });
   function roundedBox(w, h, d, radius, material, x = 0, y = 0, z = 0) {
     const r = Math.min(radius, w / 2, h / 2), s = new THREE.Shape();
     s.moveTo(-w / 2 + r, -h / 2); s.lineTo(w / 2 - r, -h / 2);
@@ -59,9 +59,9 @@ export function createPrinter(canvas, reducedMotion) {
   // Small red mechanical button, mounted into the top shell.
   const buttonBase = new THREE.Mesh(new THREE.CylinderGeometry(.25, .25, .035, 48), seam);
   buttonBase.position.set(1.65, .84, .85); printer.add(buttonBase);
-  const button = new THREE.Mesh(new THREE.CylinderGeometry(.205, .205, .075, 48), new THREE.MeshStandardMaterial({ color: 0xbd3a24, roughness: .42 }));
+  const button = new THREE.Mesh(new THREE.CylinderGeometry(.205, .205, .075, 48), new THREE.MeshStandardMaterial({ color: 0x424245, roughness: .42 }));
   button.position.set(1.65, .89, .85); button.castShadow = true; printer.add(button);
-  const ledMaterial = new THREE.MeshStandardMaterial({ color: 0x456a31, emissive: 0x355c25, emissiveIntensity: .5 });
+  const ledMaterial = new THREE.MeshStandardMaterial({ color: 0xc7c7cc, emissive: 0xd2d2d7, emissiveIntensity: .5 });
   const led = new THREE.Mesh(new THREE.SphereGeometry(.045, 14, 10), ledMaterial);
   led.position.set(1.18, .89, .85); printer.add(led);
   function topLabel(draw, w, h, x, z) {
@@ -72,19 +72,19 @@ export function createPrinter(canvas, reducedMotion) {
     label.rotation.x = -Math.PI / 2; label.position.set(x, .886, z); printer.add(label); return label;
   }
   topLabel((ctx, c) => {
-    ctx.fillStyle = '#2f3729'; ctx.font = 'bold 110px Helvetica'; ctx.fillText('micaela', 0, 120);
+    ctx.fillStyle = '#303033'; ctx.font = 'bold 110px Helvetica'; ctx.fillText('micaela', 0, 120);
     ctx.font = '29px Montreal, sans-serif'; ctx.fillText('LITTLE PRINT STUDIO', 4, 176);
     ctx.fillRect(4, 215, 710, 2); ctx.font = '23px Montreal, sans-serif'; ctx.fillText('A LITTLE AI. A LOT OF HUMANITY.', 4, 259);
   }, 2.2, .64, -.8, -.46);
   topLabel((ctx, c) => {
-    ctx.fillStyle = '#282f25'; ctx.fillRect(0, 0, c.width, c.height);
-    ctx.fillStyle = '#b9c7a0'; ctx.font = '65px Montreal, sans-serif'; ctx.fillText('READY TO PRINT', 35, 91);
-    ctx.fillStyle = '#647750'; for (let i = 0; i < 24; i++) ctx.fillRect(35 + i * 37, 125, 24, 8);
+    ctx.fillStyle = '#28282a'; ctx.fillRect(0, 0, c.width, c.height);
+    ctx.fillStyle = '#e5e5ea'; ctx.font = '65px Montreal, sans-serif'; ctx.fillText('READY TO PRINT', 35, 91);
+    ctx.fillStyle = '#8e8e93'; for (let i = 0; i < 24; i++) ctx.fillRect(35 + i * 37, 125, 24, 8);
   }, 1.6, .29, -.83, .8);
-  topLabel((ctx) => { ctx.fillStyle = '#606852'; ctx.font = '60px Montreal, sans-serif'; ctx.fillText('MD—01', 15, 80); }, .7, .15, 1.45, -.9);
+  topLabel((ctx) => { ctx.fillStyle = '#6e6e73'; ctx.font = '60px Montreal, sans-serif'; ctx.fillText('MD—01', 15, 80); }, .7, .15, 1.45, -.9);
 
   const paperGeometry = new THREE.PlaneGeometry(3.25, 3.9, 16, 64);
-  const paperMaterial = new THREE.MeshStandardMaterial({ color: 0xfffdf3, side: THREE.DoubleSide, roughness: .94, alphaTest: .2 });
+  const paperMaterial = new THREE.MeshStandardMaterial({ color: 0xfafafa, side: THREE.DoubleSide, roughness: .94, alphaTest: .2 });
   const printPaper = new THREE.Mesh(paperGeometry, paperMaterial);
   printPaper.castShadow = true; printPaper.receiveShadow = true; printPaper.visible = false; printer.add(printPaper);
   let activePrint = null, yaw = -.12, targetYaw = -.12, frameId = 0, lastTime = 0;

@@ -22,9 +22,18 @@ const sources={
  'carbon-method':[O+'carbon-method.png'],
  canvas:[O+'canvas.png']
 };
-const stillTimes={onboarding:5.5,campaign:2.5,albums:6,swipe:1.2,reactions:4.2,queue:7.4,schedule:5.2,'carbon-search':5,'carbon-feedback':2,'carbon-rules':6,matching:6,sage:8.5,canvas:6,'carbon-material':2,'carbon-method':6,handoff:8,voice:7.8};
-const durations={onboarding:15,campaign:12,albums:12,swipe:8,reactions:8,queue:12,schedule:10,'carbon-search':8,'carbon-feedback':8,'carbon-rules':9,matching:9,sage:14,canvas:9,'carbon-material':11,'carbon-method':10,handoff:16,voice:11};
+const stillTimes={onboarding:5.5,campaign:2.5,albums:6,swipe:1.2,reactions:4.2,queue:7.4,schedule:5.2,'carbon-search':5,'carbon-feedback':2,'carbon-rules':6,matching:6,sage:8.5,canvas:6,'carbon-material':2,'carbon-method':6,handoff:10,voice:7.8};
+const durations={onboarding:15,campaign:12,albums:12,swipe:8,reactions:8,queue:12,schedule:10,'carbon-search':8,'carbon-feedback':8,'carbon-rules':9,matching:9,sage:14,canvas:9,'carbon-material':11,'carbon-method':10,handoff:12,voice:11};
+const nativePreviews={
+ handoff:'./work/agent-handoff/demo/?gallery=1&v=20261207-r3',
+ 'carbon-search':'./work/carbon-instincts/gallery.html?detail=search&v=20261207-r3',
+ 'carbon-feedback':'./work/carbon-instincts/gallery.html?detail=correction&v=20261207-r3',
+ 'carbon-rules':'./work/carbon-instincts/gallery.html?detail=allocation&v=20261207-r3',
+ 'carbon-material':'./work/carbon-instincts/gallery.html?detail=connections&v=20261207-r3',
+ 'carbon-method':'./work/carbon-instincts/gallery.html?detail=method&v=20261207-r3'
+};
 export function motionMarkup(p){
+ if(nativePreviews[p.id])return `<iframe class="motion-frame" data-motion-frame="${p.id}" src="${nativePreviews[p.id]}" tabindex="-1" title="${p.title} — animated UI detail" aria-hidden="true" sandbox="allow-scripts allow-same-origin" allow="microphone 'none'; camera 'none'"></iframe>`;
  if(['voice','handoff','sage','campaign'].includes(p.id))return `<iframe class="motion-frame" data-motion-frame="${p.id}" src="./work-previews/${p.id}/${p.id}.html?tile=1" tabindex="-1" title="${p.title} — animated UI detail" aria-hidden="true" sandbox="allow-scripts allow-same-origin" allow="microphone 'none'; camera 'none'"></iframe>`;
  return `<canvas class="motion-canvas" data-motion-canvas="${p.id}" role="img" aria-label="${p.title} — animated UI detail"></canvas>`;
 }

@@ -19,7 +19,7 @@ export function createHoverTexture(surface, canvas, reducedMotion) {
     const step=2.1,sw=Math.ceil(w/step),sh=Math.ceil(h/step),sample=document.createElement('canvas');
     sample.width=sw;sample.height=sh;const c=sample.getContext('2d',{willReadFrequently:true});
     c.drawImage(img,...crop,0,0,sw,sh);const pixels=c.getImageData(0,0,sw,sh).data;
-    art.fillStyle='#515c4e';
+    art.fillStyle='#545458';
     for(let py=0;py<sh;py++)for(let px=0;px<sw;px++){
       const i=(py*sw+px)*4,light=(pixels[i]*.2126+pixels[i+1]*.7152+pixels[i+2]*.0722)/255;
       if(Math.min(.8,(1-light)*.9)>(bayer[(py%4)*4+px%4]+.5)/16){
@@ -32,7 +32,7 @@ export function createHoverTexture(surface, canvas, reducedMotion) {
   function buildArtwork(){
     if(!width)return;art.clearRect(0,0,width,height);
     const band=Math.min(85,width*.11);
-    art.fillStyle='#53604e';
+    art.fillStyle='#636366';
     for(let y=0;y<height;y+=3)for(let x=0;x<width;x+=3){
       const edge=Math.min(x,y,width-x,height-y);
       if(edge>band)continue;

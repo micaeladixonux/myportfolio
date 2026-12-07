@@ -23,7 +23,7 @@ export function createProfilePortrait(surface, canvas, reducedMotion) {
   }
   canvas.parentElement.classList.add('portrait-ready');draw();
  }
- function draw(){ctx.clearRect(0,0,width,height);ctx.fillStyle='#242824';for(const p of points)ctx.fillRect(p.x+p.dx,p.y+p.dy,p.size,p.size);}
+ function draw(){ctx.clearRect(0,0,width,height);ctx.fillStyle='#242426';for(const p of points)ctx.fillRect(p.x+p.dx,p.y+p.dy,p.size,p.size);}
  function tick(now){
   frame=0;if(closed)return;const dt=Math.min(2,(now-(last||now-16))/16.67);last=now;let energy=0;
   for(const p of points){
