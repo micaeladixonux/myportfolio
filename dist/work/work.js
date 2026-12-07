@@ -1,24 +1,23 @@
-import {projects,topics,interactionTags,caseHrefForInteraction} from '../work-projects.js';
+import {projects,topics,interactionTags,caseHrefForInteraction} from '../work-projects.js?v=20261207-r17';
 import {workPieces,interactionCard,initializeWorkGallery} from '../work-gallery.js?v=20261208-work1';
 import {motionMarkup,createCardMotion} from '../work-motion.js?v=20261208-work1';
 
-const panel=document.querySelector('#work-content'),pause=document.querySelector('[data-motion-toggle]'),viewButtons=[...document.querySelectorAll('[data-view]')],filters=document.querySelector('#topic-filters');
+const panel=document.querySelector('#work-content'),viewButtons=[...document.querySelectorAll('[data-view]')],filters=document.querySelector('#topic-filters');
 const labels=Object.fromEntries(topics.map(topic=>[topic.id,topic.label])),views=['case-studies','interactions'],topicIds=['all',...topics.map(topic=>topic.id)],storageKey='portfolio-work-return';
 const escape=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const readSaved=()=>{try{return JSON.parse(sessionStorage.getItem(storageKey)||'null')}catch{return null}};
 function valid(value){return value&&views.includes(value.view)&&topicIds.includes(value.topic)}
 function fromUrl(){const p=new URLSearchParams(location.search);return {view:views.includes(p.get('view'))?p.get('view'):'case-studies',topic:topicIds.includes(p.get('topic'))?p.get('topic'):'all'}}
 const params=new URLSearchParams(location.search),explicit=params.has('view')||params.has('topic'),saved=history.state?.portfolioWork||readSaved();
-let state=explicit?{...fromUrl(),paused:matchMedia('(prefers-reduced-motion:reduce)').matches}:valid(saved)?{...saved}: {...fromUrl(),paused:matchMedia('(prefers-reduced-motion:reduce)').matches};
+let state=explicit?fromUrl():valid(saved)?{view:saved.view,topic:saved.topic}:fromUrl();
 let initial=valid(saved)&&saved.view===state.view&&saved.topic===state.topic?saved:null;
-if(initial)state.paused=initial.paused;
 let dispose=()=>{},restoring=false,scrollTimer=0;
 history.scrollRestoration='manual';
 function urlFor(){const url=new URL(location.href);url.searchParams.set('view',state.view);if(state.topic==='all')url.searchParams.delete('topic');else url.searchParams.set('topic',state.topic);url.hash='';return url}
-function snapshot(focus){return {view:state.view,topic:state.topic,paused:state.paused,scroll:scrollY,focus:focus||document.activeElement?.closest('[data-return-id]')?.dataset.returnId||''}}
+function snapshot(focus){return {view:state.view,topic:state.topic,scroll:scrollY,focus:focus||document.activeElement?.closest('[data-return-id]')?.dataset.returnId||''}}
 function persist(focus){if(restoring)return;const entry=snapshot(focus);history.replaceState({...history.state,portfolioWork:entry},'',urlFor());try{sessionStorage.setItem(storageKey,JSON.stringify(entry))}catch{}}
 function navigate(link){persist(link.closest('[data-return-id]')?.dataset.returnId)}
-const motionOptions=()=>({toggle:pause,paused:state.paused,onPauseChange(value){state.paused=value;if(!restoring)persist()}});
+const motionOptions=()=>({paused:matchMedia('(prefers-reduced-motion:reduce)').matches});
 function tags(ids){return `<ul class="card-tags" aria-label="Topics">${ids.slice(0,3).map(id=>`<li>${escape(labels[id]||id)}</li>`).join('')}</ul>`}
 function projectCard(project){const piece=workPieces.find(p=>p.id===project.previewId);if(!piece)return '';const preview=project.previewSrc?`<iframe class="motion-frame" data-motion-frame="${escape(piece.id)}" src="${escape(project.previewSrc)}" tabindex="-1" title="${escape(project.title)} — animated UI detail" aria-hidden="true" sandbox="allow-scripts allow-same-origin" allow="microphone 'none'; camera 'none'"></iframe>`:motionMarkup(piece);return `<article class="project-card tone-${piece.tone}" data-work-id="${piece.id}" data-return-id="project-${project.id}" id="project-${project.id}"><a class="project-link" href="${escape(project.href)}" aria-labelledby="title-${project.id}" data-project-link><div class="work-preview">${preview}</div><div class="project-copy"><p class="project-client">${escape(project.client)}</p><div class="project-title-row"><h2 id="title-${project.id}">${escape(project.title)}</h2><span class="project-arrow" aria-hidden="true">↗</span></div><p class="project-summary">${escape(project.summary)}</p>${tags(project.tags)}</div></a></article>`}
 filters.innerHTML=[{id:'all',label:'All work'},...topics].map(topic=>`<button type="button" data-topic="${topic.id}" aria-pressed="false">${escape(topic.label)}</button>`).join('');

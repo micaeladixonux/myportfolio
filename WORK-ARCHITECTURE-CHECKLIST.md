@@ -68,3 +68,14 @@ Verification for this revision: desktop and 390px Work printing stays on home un
 
 Review URL: https://981ea7e8.portfolio-2026-62m.pages.dev/
 Implementation: `912e604`. Public checks passed: Work prints and remains at home, printed card opens six-case Work grid, glass material loads, Activation keyboard selection moves the highlight and updates the decision. Production is unchanged.
+
+## Work grid and navigation — 7 December 2026
+
+- [x] Add Conversational UX to AI Agents and Carbon Instincts, including relevant conversational interaction cards.
+- [x] Show three preview cards per row on desktop, two on tablet and one on mobile.
+- [x] Replace the Work header with a glass Back to home button.
+- [x] Remove the Work Pause motion control and prevent older saved pause state from freezing previews. Keep reduced-motion preferences.
+- [x] Verify filters, layout, navigation and preview playback.
+- [ ] Deploy and verify the review preview.
+
+Work refinement checks: 1280px has three columns in both views, 900px has two and 390px has one, with no horizontal overflow. Conversational UX returns AI Agents, Voice Mode and Carbon Instincts (and 8 relevant interactions). Three visible previews report playing; no Work pause control remains. Back to home reaches the printer menu. JavaScript syntax and diff checks pass.

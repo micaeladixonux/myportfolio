@@ -1,4 +1,4 @@
-import { projects, topics } from '../work-projects.js?v=20261207-r15';
+import { projects, topics } from '../work-projects.js?v=20261207-r17';
 
 const pathname = location.pathname.replace(/index\.html$/, '');
 const project = projects.find(item => item.href === pathname)
