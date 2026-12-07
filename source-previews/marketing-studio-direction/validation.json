@@ -1,0 +1,26 @@
+{
+  "file": "case-marketing.mp4",
+  "dimensions": [
+    1160,
+    870
+  ],
+  "fps": 60.0,
+  "duration": 10.4,
+  "decoded_frames": 624,
+  "codec": "h264",
+  "pixel_format": "yuv420p(progressive)",
+  "bytes": 2254573,
+  "megabytes": 2.255,
+  "sha256": "30bc63a69c6df0cdb8ce24f8c9790758cef5900cf78690036b75bbacf016b826",
+  "full_decode_passed": true,
+  "audio_present": false,
+  "fast_start": true,
+  "poster_dimensions": [
+    1160,
+    870
+  ],
+  "source_footage_fps": 24,
+  "authored_loop_mean_pixel_difference": 0.0,
+  "decoded_loop_mean_pixel_difference": 0.32495607081516714,
+  "ui_provenance": "Original goal/budget options, native concept controls and source catalog videos. No new UI copy, metrics or campaign output."
+}

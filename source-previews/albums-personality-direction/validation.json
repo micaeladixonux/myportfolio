@@ -1,0 +1,20 @@
+{
+  "dimensions": [
+    1160,
+    870
+  ],
+  "fps": 60.0,
+  "duration": 10.8,
+  "decoded_frames": 648,
+  "expected_frames": 648,
+  "codec": "h264",
+  "audio": null,
+  "faststart": true,
+  "bytes": 2528973,
+  "sha256": "fbdecbd663ac51d62193299ad18a23857f9796acb30125fb6edd2f651b5fcfc9",
+  "source_loop_mean_difference": 0.4577662174659797,
+  "decoded_loop_mean_difference": 0.9963558594266085,
+  "largest_adjacent_frame_difference": 9.85014533996582,
+  "poster_time": 7.6,
+  "content": "Native Cupid, original invitation control, same approved photo, native reaction picker and native fixture comments. No generated before/after or production result claim."
+}

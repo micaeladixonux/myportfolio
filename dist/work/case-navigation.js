@@ -1,5 +1,5 @@
 import { mountCaseBranding } from '../project-branding.js?v=20261207-review2';
-import { projects, topics } from '../work-projects.js?v=20261207-agents-grid';
+import { projects, topics } from '../work-projects.js?v=20261207-personality-final';
 
 mountCaseBranding();
 

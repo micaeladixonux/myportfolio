@@ -29,19 +29,19 @@ export const projects = [
     tags: ['conversational-ux', 'agentic-experiences'], interactionIds: ['voice'],
   },
   {
-    id: 'activation', poster: '/assets/covers/case-activation.jpg?v=20261207-camera-trailer', title: 'Picsart Activation', client: 'Picsart',
+    id: 'activation', poster: '/assets/covers/case-activation.jpg?v=20261207-personality-final', title: 'Picsart Activation', client: 'Picsart',
     summary: 'Connecting what someone wants to create with the tools, guidance and first experience that fit.',
     href: '/work/ai-onboarding/', previewId: 'onboarding', previewSrc: '/work/ai-onboarding/gallery.html',
     tags: ['activation', 'engagement'], interactionIds: ['onboarding'],
   },
   {
-    id: 'marketing', poster: '/assets/covers/case-marketing.jpg?v=20261207-camera-trailer', title: 'AI Marketing Studio', client: 'Picsart × Google Ads',
+    id: 'marketing', poster: '/assets/covers/case-marketing.jpg?v=20261207-personality', title: 'AI Marketing Studio', client: 'Picsart × Google Ads',
     summary: 'Turning campaign setup into clear, editable decisions about creative, audience and budget.',
     href: '/work/marketing-campaign/', previewId: 'campaign',
     tags: ['activation', 'complex-workflows'], interactionIds: ['campaign'],
   },
   {
-    id: 'albums', poster: '/assets/covers/case-albums.jpg?v=20261207-camera-trailer', title: 'Shared Albums', client: 'Picsart',
+    id: 'albums', poster: '/assets/covers/case-albums.jpg?v=20261207-personality', title: 'Shared Albums', client: 'Picsart',
     summary: 'A shared creative experience built around an invitation, personal memories and making things together.',
     href: '/work/shared-albums/', previewId: 'albums',
     tags: ['engagement', 'collaboration'], interactionIds: ['albums'],

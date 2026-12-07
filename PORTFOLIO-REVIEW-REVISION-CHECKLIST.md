@@ -104,7 +104,7 @@ Micaela rejected the five-film pass as less engaging than Carbon. Matching frame
 - [x] Decode all 502 frames and verify hosted playback beside Carbon, correct 1160×870 dimensions, looping and no gallery console errors.
 - [x] Publish a one-film direction preview: https://77ab9f24.portfolio-2026-62m.pages.dev/work/. Production is unchanged.
 - [x] Review the restored Agents trailer with Micaela: “much better”; keep its energy but give Agents its own grid-based direction.
-- [ ] Extend an approved direction to Marketing, Voice, Activation and Shared Albums after the Agents review.
+- [x] Extend the approved quality to Marketing, Activation and Shared Albums with individual directions; retain Voice following Micaela’s clarification below.
 
 ## Agents-specific grid film
 
@@ -117,3 +117,21 @@ Micaela rejected the five-film pass as less engaging than Carbon. Matching frame
 - [x] Publish and verify https://36b24b2a.portfolio-2026-62m.pages.dev/work/: new Agents media loaded at 1160×870, muted and looping, with no console errors. The approved production deployment is unchanged.
 
 Source mapping, reproducible renderer and validation: `source-previews/agents-grid-direction/README.md`, `scripts/render-agents-grid-film.py`, `source-previews/agents-grid-direction/validation.json`.
+
+## Individual motion directions — Marketing, Activation, Albums
+
+- [x] Preserve approved AI Agents; preserve Voice Mode and Carbon exactly, following Micaela's clarification. Record media hashes before edits.
+- [x] Assign each of the three remaining films a separate author and distinct motion direction.
+- [x] Marketing Studio: dark creative workbench, native campaign choices and moving ad concepts; close pushes keep the UI present through cuts.
+- [x] Activation: original Video → Vlogs → cadence → Videos route; the opaque destination slides away to reveal the opening, with no empty loop gap. All return frames contain foreground UI; source seam is identical.
+- [x] Shared Albums: tactile photos, native Cupid, invitation, reactions and comments around the same photo. No invented AI transformation.
+- [x] Review all three at card size, including transitions and loop seams; fully decode 624 Marketing frames and 648 frames each for Activation and Albums, at 1160×870 / 60fps. Preserve native UI and source text.
+- [x] Integrate and check desktop/mobile playback, navigation and reduced-motion behaviour. Six linked case cards, three desktop columns, no overflow at 390px; visible videos resume, offscreen videos pause, lifecycle checks pass. All 38 protected cover assets remain byte-identical.
+- [x] Publish and verify https://79755902.portfolio-2026-62m.pages.dev/work/ — all three new films load and loop, final Activation revision is served, no console errors. Printer-beige home accents and arrow removal verified. Production is unchanged.
+
+## Home accents and gallery simplification
+
+- [x] Use the printer's beige `#e8ddc9` behind “human” and “AI”, with dark text.
+- [x] Remove arrows from case-study cards and the interaction-card case links; preserve clickable cards, tags, the toggle and back-navigation arrows.
+- [x] Verify the home accents and gallery on desktop/mobile: both backgrounds resolve to the printer beige with dark text; no horizontal overflow at 390px. All six case cards remain links, opening AI Agents works, and all sixteen interaction case links have no arrow.
+- [x] Refresh the printed Work card with an actual screenshot of the new six-card grid; verify its hosted image loads with the existing black-and-white filter.

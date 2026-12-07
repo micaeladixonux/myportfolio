@@ -1,7 +1,7 @@
 import {projectBrandMarkup} from '../project-branding.js';
-import {projects,topics,interactionTags,caseHrefForInteraction} from '../work-projects.js?v=20261207-agents-grid';
-import {workPieces,interactionCard,initializeWorkGallery} from '../work-gallery.js?v=20261207-review2';
-import {motionMarkup,createCardMotion} from '../work-motion.js?v=20261207-agents-grid';
+import {projects,topics,interactionTags,caseHrefForInteraction} from '../work-projects.js?v=20261207-personality-final';
+import {workPieces,interactionCard,initializeWorkGallery} from '../work-gallery.js?v=20261207-card-cleanup';
+import {motionMarkup,createCardMotion} from '../work-motion.js?v=20261207-personality-final';
 
 const panel=document.querySelector('#work-content'),viewButtons=[...document.querySelectorAll('[data-view]')];
 const labels=Object.fromEntries(topics.map(topic=>[topic.id,topic.label])),views=['case-studies','interactions'],storageKey='portfolio-work-return';
@@ -20,7 +20,7 @@ function persist(focus){if(restoring)return;const entry=snapshot(focus);history.
 function navigate(link){persist(link.closest('[data-return-id]')?.dataset.returnId)}
 const motionOptions=()=>({paused:matchMedia('(prefers-reduced-motion:reduce)').matches});
 function tags(ids){return `<ul class="card-tags" aria-label="Topics">${ids.slice(0,3).map(id=>`<li>${escape(labels[id]||id)}</li>`).join('')}</ul>`}
-function projectCard(project){const piece=workPieces.find(p=>p.id===project.previewId);if(!piece)return '';const preview=motionMarkup({...piece,coverId:'case-'+project.id});return `<article class="project-card tone-${piece.tone}" data-work-id="${piece.id}" data-return-id="project-${project.id}" id="project-${project.id}"><a class="project-link" href="${escape(project.href)}" aria-labelledby="title-${project.id}" data-project-link><div class="work-preview">${preview}</div><div class="project-copy">${projectBrandMarkup(project.id)}<p class="project-client">${escape(project.client)}</p><div class="project-title-row"><h2 id="title-${project.id}">${escape(project.title)}</h2><span class="project-arrow" aria-hidden="true">↗</span></div><p class="project-summary">${escape(project.summary)}</p>${tags(project.tags)}</div></a></article>`}
+function projectCard(project){const piece=workPieces.find(p=>p.id===project.previewId);if(!piece)return '';const preview=motionMarkup({...piece,coverId:'case-'+project.id});return `<article class="project-card tone-${piece.tone}" data-work-id="${piece.id}" data-return-id="project-${project.id}" id="project-${project.id}"><a class="project-link" href="${escape(project.href)}" aria-labelledby="title-${project.id}" data-project-link><div class="work-preview">${preview}</div><div class="project-copy">${projectBrandMarkup(project.id)}<p class="project-client">${escape(project.client)}</p><div class="project-title-row"><h2 id="title-${project.id}">${escape(project.title)}</h2></div><p class="project-summary">${escape(project.summary)}</p>${tags(project.tags)}</div></a></article>`}
 function render(){
  dispose();viewButtons.forEach(button=>{const on=button.dataset.view===state.view;button.setAttribute('aria-selected',String(on));button.tabIndex=on?0:-1});
  panel.setAttribute('aria-labelledby',state.view==='case-studies'?'view-cases':'view-interactions');panel.dataset.view=state.view;

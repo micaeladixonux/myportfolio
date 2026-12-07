@@ -1,0 +1,39 @@
+{
+  "file": "source-previews/activation-personality-direction/case-activation.mp4",
+  "codec": "h264",
+  "pixelFormat": "yuv420p(progressive)",
+  "dimensions": [
+    1160,
+    870
+  ],
+  "fps": 60.0,
+  "duration": 10.8,
+  "decodedFrames": 648,
+  "expectedFrames": 648,
+  "audioCodec": null,
+  "bytes": 1434827,
+  "fastStart": true,
+  "sourceLoopMeanDifference": 0.0,
+  "initialMotionMeanDifference": 14.013173,
+  "sha256": "a750068f355a326a629f51c476ea138e97baa5ff5b786257f531f4f5d8610213",
+  "sources": {
+    "dist/assets/activation/intent.png": "b8c3fe97af6814477e23d27d4fb3624116a7a0ada75b29a1b648907443b24ce7",
+    "dist/assets/activation/video-content.png": "f45a3360160c8a83deb28f55ef2cf9197839dcb679a682cecdf2f21364d90a92",
+    "dist/assets/activation/cadence.png": "4c2d5af7aa0b5a191579fd85c692d49f497fb6b01bd224f0fae7444330bfcd9a",
+    "dist/assets/activation/video-landing.png": "5f36dbe4dba62ff2b34a5865eedbfe6e1dbe96c87bebaa91dbad2a5e2e5e49bb"
+  },
+  "visualReview": [
+    "contact-sheet.jpg",
+    "transition-review-final.jpg"
+  ],
+  "route": [
+    "Video editing",
+    "Vlogs",
+    "A few posts per weekly",
+    "Create \u2192 Videos"
+  ],
+  "loopGapFixed": true,
+  "minimumReturnForegroundPixels": 32746,
+  "loopReturnCheckRange": "every frame,9.25\u201310.8seconds",
+  "loopReturnReview": "loop-return-review.jpg"
+}

@@ -2,6 +2,7 @@
 :root {
   --paper: #fafafa;
   --ink: #1d1d1f;
+  --printer-cream: #e8ddc9;
   --muted: #6e6e73;
   --red: #424245;
   --line: #d2d2d7;
@@ -40,7 +41,7 @@ button:focus-visible, a:focus-visible,
 .wordmark, .dialog-home { color: #6e6e73; }
 .hero-aside, .intro-meta, .sheet-label, .printer-note,
 .menu-note, .board-hint { color: var(--muted); }
-.ink { background: #1d1d1f; color: #fafafa; }
+.ink { background: var(--printer-cream); color: var(--ink); }
 .pixel-heart { color: #86868b; transition: color .18s ease; }
 .pixel-heart:hover, .pixel-heart:focus-visible { color: #e43d48; }
 .hover-texture { mix-blend-mode: multiply; }
