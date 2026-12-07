@@ -147,3 +147,12 @@ Source mapping, reproducible renderer and validation: `source-previews/agents-gr
 - [x] Verify final preview https://586444c4.portfolio-2026-62m.pages.dev/: corrected Cupid film loaded and looping; red heartbeat and dark highlights confirmed.
 - [x] Publish all approved updates to micaeladixon.com: production deployment `1bb336af`, source commit `d6e96f2`. Includes the approved gallery films, card cleanup, corrected Cupid, restored dark highlights, red heartbeat and red printer button.
 - [x] Verify the production home, print → Work → home navigation, six case cards without arrows and the three updated films loading/looping at 1160×870. Red heartbeat/dark highlights confirmed; 390px home has no overflow. Gallery console has no errors, production indexing metadata is enabled.
+
+## Activation — grid with native UI
+
+- [x] Preserve the original Video editing → Vlogs → cadence → Videos route and reuse its source UI.
+- [x] Place the UI on a continuous light grid with floating choice cards, camera focus and the original magenta selected state.
+- [x] Refine transitions: alternatives leave before the selected card lifts; delay Next until the selected card has focus.
+- [x] Review the final film at card size, fully decode all 648 frames at 1160×870 / 60fps and verify an identical authored loop seam.
+- [x] Integrate the film/poster; verify desktop and 390px mobile playback, no overflow or gallery console errors, and preserved hashes for all other covers. Refresh the monochrome printed grid screenshot.
+- [x] Publish and verify https://c5cd6845.portfolio-2026-62m.pages.dev/work/ — new Activation film and poster loaded, muted looping playback at 1160×870, no console errors. Production remains on the prior approved release.

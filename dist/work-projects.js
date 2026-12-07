@@ -29,7 +29,7 @@ export const projects = [
     tags: ['conversational-ux', 'agentic-experiences'], interactionIds: ['voice'],
   },
   {
-    id: 'activation', poster: '/assets/covers/case-activation.jpg?v=20261207-personality-final', title: 'Picsart Activation', client: 'Picsart',
+    id: 'activation', poster: '/assets/covers/case-activation.jpg?v=20261207-activation-grid', title: 'Picsart Activation', client: 'Picsart',
     summary: 'Connecting what someone wants to create with the tools, guidance and first experience that fit.',
     href: '/work/ai-onboarding/', previewId: 'onboarding', previewSrc: '/work/ai-onboarding/gallery.html',
     tags: ['activation', 'engagement'], interactionIds: ['onboarding'],

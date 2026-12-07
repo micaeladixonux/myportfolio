@@ -1,0 +1,22 @@
+{
+  "dimensions": [
+    1160,
+    870
+  ],
+  "fps": 60.0,
+  "duration": 10.8,
+  "decoded_frames": 648,
+  "codec": "h264",
+  "audio": null,
+  "faststart": true,
+  "bytes": 2805845,
+  "sha256": "522cdb8c819febd4804a04e58b1d8b1ab4299cce48a84c3bcf5002d7089d31bb",
+  "source_loop_difference": 0.0,
+  "decoded_loop_difference": 0.42236358832078214,
+  "sources": {
+    "dist/assets/activation/intent.png": "b8c3fe97af6814477e23d27d4fb3624116a7a0ada75b29a1b648907443b24ce7",
+    "dist/assets/activation/video-content.png": "f45a3360160c8a83deb28f55ef2cf9197839dcb679a682cecdf2f21364d90a92",
+    "dist/assets/activation/cadence.png": "4c2d5af7aa0b5a191579fd85c692d49f497fb6b01bd224f0fae7444330bfcd9a",
+    "dist/assets/activation/video-landing.png": "5f36dbe4dba62ff2b34a5865eedbfe6e1dbe96c87bebaa91dbad2a5e2e5e49bb"
+  }
+}

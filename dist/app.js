@@ -1,4 +1,4 @@
-import { sections, cardFace, content } from './print-content.js?v=20261207-personality';
+import { sections, cardFace, content } from './print-content.js?v=20261207-activation-grid';
 import { createHoverTexture } from './hover-texture.js?v=20261207-r7';
 import { createProfilePortrait } from './profile.js?v=20261207-r7';
 
@@ -34,7 +34,7 @@ function imageLoaded(src) {
   return images.get(src);
 }
 imageLoaded('./assets/01-curating.png');
-imageLoaded('./assets/work-gallery-grid.jpg?v=20261207-personality');
+imageLoaded('./assets/work-gallery-grid.jpg?v=20261207-activation-grid');
 
 async function printTexture(id) {
  const s = sections[id], c = document.createElement('canvas'); c.width = 600; c.height = 745;

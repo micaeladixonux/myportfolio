@@ -1,6 +1,6 @@
 import { speakingContent, thoughtsContent } from './editorial-content.js?v=20261207-shell2';
 export const sections = {
-  work: { title: 'Work gallery', kicker: 'Work, in the details', image: 'work-gallery-grid.jpg?v=20261207-personality', imageClass: 'work-grid-thumb', turn: -6 },
+  work: { title: 'Work gallery', kicker: 'Work, in the details', image: 'work-gallery-grid.jpg?v=20261207-activation-grid', imageClass: 'work-grid-thumb', turn: -6 },
   about: { title: 'About me', kicker: 'Designer, maker & human', image: '01-curating.png', portrait: true, turn: 5 },
   speaking: { title: 'Speaking', kicker: 'On stage & in conversation', image: '01-curating.png', imageClass: 'speaking-thumb', turn: -8 },
   thoughts: { title: 'Thoughts', kicker: 'Notes to self, and you', image: 'thoughts.svg', turn: 7 }
