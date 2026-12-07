@@ -1,7 +1,6 @@
-import { sections, cardFace, content } from './print-content.js?v=20261207-r14';
+import { sections, cardFace, content } from './print-content.js?v=20261207-r15';
 import { createHoverTexture } from './hover-texture.js?v=20261207-r7';
 import { createProfilePortrait } from './profile.js?v=20261207-r7';
-import { initializeWorkGallery } from './work-gallery.js?v=20261207-r14';
 
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 createHoverTexture(document.querySelector('#home'), document.querySelector('#hover-texture'), reducedMotion);
@@ -18,7 +17,7 @@ const mobileHome=matchMedia('(max-width: 650px)'),sectionMenu=document.querySele
 sectionMenu.before(menuAnchor);
 function placeMenu(){sectionMenu.classList.toggle('mobile-dock',mobileHome.matches);if(mobileHome.matches)document.body.append(sectionMenu);else menuAnchor.after(sectionMenu);}
 placeMenu();mobileHome.addEventListener('change',placeMenu);
-let portraitCleanup = null, spatialPreview = null, workCleanup = null;
+let portraitCleanup = null, spatialPreview = null;
 let activeSection = '', returnFocus = null, zIndex = 4, visibleMotion = new Set(), videoObserver;
 const printerReady = import('./printer.js?v=20261207-r7').then(({createPrinter}) => {
   printer = createPrinter(document.querySelector('#printer'), reducedMotion);
@@ -150,7 +149,6 @@ clearButton.addEventListener('click',()=>{
 new ResizeObserver(()=>cards.forEach((card,id)=>positionCard(card,id))).observe(board);
 
 function stopGallery() {
- workCleanup?.();workCleanup=null;
  portraitCleanup?.();portraitCleanup=null;spatialPreview?.dispose();spatialPreview=null;
  videoObserver?.disconnect(); visibleMotion.clear(); dialogContent.querySelectorAll('video').forEach(v=>v.pause()); dialogContent.querySelectorAll('[data-motion]').forEach(d=>d.classList.add('motion-paused')); selectedCard=null;
 }
@@ -196,6 +194,7 @@ function initializeGallery() {
  syncMotion();
 }
 function renderSection(id) {
+ if(id==='work'||id==='ai-agents'){location.replace(id==='work'?'/work/':'/work/ai-agents/');return;}
  if(!sections[id]&&id!=='ai-agents')return;
  stopGallery(); activeSection=id;
  sectionMenu.querySelectorAll('[data-print]').forEach(b=>{b.classList.toggle('is-current',b.dataset.print===id);if(b.dataset.print===id)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});
@@ -204,11 +203,11 @@ function renderSection(id) {
  dialog.scrollTop=0;
  dialogContent.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>openSection(b.dataset.open)));
  dialogContent.querySelector('#dialog-title')?.focus({preventScroll:true});
- if(id==='work')workCleanup=initializeWorkGallery(dialogContent);
  if(id==='speaking')initializeGallery();
  if(id==='about')portraitCleanup=createProfilePortrait(dialogContent.querySelector('.about-layout'),dialogContent.querySelector('#profile-portrait'),reducedMotion);
 }
 function openSection(id) {
+ if(id==='work'||id==='ai-agents'){location.assign(id==='work'?'/work/':'/work/ai-agents/');return;}
  if(!sections[id]&&id!=='ai-agents')return;
  if(location.hash!=='#'+id){history.pushState({portfolio:true},'', '#'+id);}
  renderSection(id);

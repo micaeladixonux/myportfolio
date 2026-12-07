@@ -1,8 +1,9 @@
 // Card-specific motion made from original interface layers. All timing is editorial.
 const O='./assets/work-originals/',P='./assets/projects/',L='./assets/motion-layers/';
 const A=O+'approved/';
+const assetUrl=src=>new URL(src,import.meta.url).href;
 const assets={};
-const load=src=>assets[src]??(assets[src]=new Promise(resolve=>{const i=new Image();i.onload=()=>resolve(i);i.onerror=()=>resolve(null);i.src=src;}));
+const load=src=>assets[src]??(assets[src]=new Promise(resolve=>{const i=new Image();i.onload=()=>resolve(i);i.onerror=()=>resolve(null);i.src=assetUrl(src);}));
 const clamp=x=>Math.max(0,Math.min(1,x));
 const ease=x=>1-Math.pow(1-clamp(x),3);
 const mix=(a,b,t)=>a+(b-a)*clamp(t);
@@ -37,8 +38,8 @@ const nativePreviews={
  'carbon-method':'./work/carbon-instincts/gallery.html?detail=method&v=20261207-r6'
 };
 export function motionMarkup(p){
- if(nativePreviews[p.id])return `<iframe class="motion-frame" data-motion-frame="${p.id}" src="${nativePreviews[p.id]}" tabindex="-1" title="${p.title} — animated UI detail" aria-hidden="true" sandbox="allow-scripts allow-same-origin" allow="microphone 'none'; camera 'none'"></iframe>`;
- if(['voice','handoff','sage','campaign'].includes(p.id))return `<iframe class="motion-frame" data-motion-frame="${p.id}" src="./work-previews/${p.id}/${p.id}.html?tile=1" tabindex="-1" title="${p.title} — animated UI detail" aria-hidden="true" sandbox="allow-scripts allow-same-origin" allow="microphone 'none'; camera 'none'"></iframe>`;
+ if(nativePreviews[p.id])return `<iframe class="motion-frame" data-motion-frame="${p.id}" src="${assetUrl(nativePreviews[p.id])}" tabindex="-1" title="${p.title} — animated UI detail" aria-hidden="true" sandbox="allow-scripts allow-same-origin" allow="microphone 'none'; camera 'none'"></iframe>`;
+ if(['voice','handoff','sage','campaign'].includes(p.id))return `<iframe class="motion-frame" data-motion-frame="${p.id}" src="${assetUrl(`./work-previews/${p.id}/${p.id}.html?tile=1`)}" tabindex="-1" title="${p.title} — animated UI detail" aria-hidden="true" sandbox="allow-scripts allow-same-origin" allow="microphone 'none'; camera 'none'"></iframe>`;
  return `<canvas class="motion-canvas" data-motion-canvas="${p.id}" role="img" aria-label="${p.title} — animated UI detail"></canvas>`;
 }
 export function renderer(canvas,id,images){
@@ -221,9 +222,9 @@ export function renderer(canvas,id,images){
 
  };
 }
-export function createCardMotion(root){
- const reduced=matchMedia('(prefers-reduced-motion: reduce)');let paused=reduced.matches,blocked=false,disposed=false,raf=0,last=0;
- const entries=[...root.querySelectorAll('.work-preview')].map((el)=>({el,id:el.closest('[data-work-id]').dataset.workId,canvas:el.querySelector('canvas'),iframe:el.querySelector('iframe'),time:reduced.matches?stillTimes[el.closest('[data-work-id]').dataset.workId]:0,visible:false,draw:null,lastPost:-1}));
+export function createCardMotion(root,options={}){
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)');let paused=options.paused??reduced.matches,blocked=false,disposed=false,raf=0,last=0;
+ const entries=[...root.querySelectorAll('.work-preview')].map((el)=>({el,id:el.closest('[data-work-id]').dataset.workId,canvas:el.querySelector('canvas'),iframe:el.querySelector('iframe'),time:paused?stillTimes[el.closest('[data-work-id]').dataset.workId]:0,visible:false,draw:null,lastPost:-1}));
  const observer=new IntersectionObserver(changes=>{changes.forEach(change=>{const e=entries.find(e=>e.el===change.target);if(e)e.visible=change.isIntersecting&&change.intersectionRatio>=.12;});wake();},{root:root.closest('dialog'),threshold:.12});
  function notify(e,play){if(e.iframe?.contentWindow)e.iframe.contentWindow.postMessage({type:'portfolio-motion',time:e.time,playing:play},location.origin);}
  function tick(now){raf=0;const delta=last?Math.min((now-last)/1000,.05):0;last=now;let running=false;
@@ -233,11 +234,11 @@ export function createCardMotion(root){
   }if(running&&!disposed)raf=requestAnimationFrame(tick);
  }
  function wake(){if(disposed)return;if(!raf){last=0;raf=requestAnimationFrame(tick);}}
- entries.forEach(e=>{observer.observe(e.el);if(e.iframe)e.iframe.addEventListener('load',()=>{notify(e,!paused&&!blocked&&e.visible);wake();});if(e.canvas)Promise.all(sources[e.id].map(async src=>[src,await load(src)])).then(pairs=>{if(disposed)return;e.draw=renderer(e.canvas,e.id,Object.fromEntries(pairs));e.draw(e.time);wake();});});
+ entries.forEach(e=>{observer.observe(e.el);if(e.iframe)e.iframe.addEventListener('load',()=>{notify(e,!paused&&!blocked&&e.visible);wake();});if(e.canvas)Promise.all((sources[e.id]||[]).map(async src=>[src,await load(src)])).then(pairs=>{if(disposed)return;e.draw=renderer(e.canvas,e.id,Object.fromEntries(pairs));e.draw(e.time);wake();});});
  const resize=new ResizeObserver(()=>{entries.forEach(e=>e.draw?.(e.time));wake();});entries.forEach(e=>resize.observe(e.el));
- const button=root.querySelector('[data-motion-toggle]');
- function updateButton(){button.textContent=paused?'Play motion':'Pause motion';button.setAttribute('aria-pressed',String(paused));}
- button?.addEventListener('click',()=>{paused=!paused;if(paused)entries.forEach(e=>{if(e.time<.1){e.time=stillTimes[e.id];e.draw?.(e.time);notify(e,false);}});updateButton();wake();});updateButton();
+ const button=options.toggle||root.querySelector('[data-motion-toggle]');
+ function updateButton(){if(button){button.textContent=paused?'Play motion':'Pause motion';button.setAttribute('aria-pressed',String(paused));}options.onPauseChange?.(paused);}
+ const togglePause=()=>{paused=!paused;if(paused)entries.forEach(e=>{if(e.time<.1){e.time=stillTimes[e.id];e.draw?.(e.time);notify(e,false);}});updateButton();wake();};button?.addEventListener('click',togglePause);updateButton();
  const visibility=()=>wake(),preference=()=>{paused=reduced.matches;updateButton();wake();};document.addEventListener('visibilitychange',visibility);reduced.addEventListener('change',preference);
- return {block(value){blocked=value;wake();},dispose(){disposed=true;cancelAnimationFrame(raf);observer.disconnect();resize.disconnect();document.removeEventListener('visibilitychange',visibility);reduced.removeEventListener('change',preference);entries.forEach(e=>notify(e,false));}};
+ return {get paused(){return paused;},block(value){blocked=value;wake();},dispose(){disposed=true;button?.removeEventListener('click',togglePause);cancelAnimationFrame(raf);observer.disconnect();resize.disconnect();document.removeEventListener('visibilitychange',visibility);reduced.removeEventListener('change',preference);entries.forEach(e=>notify(e,false));}};
 }

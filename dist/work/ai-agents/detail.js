@@ -1,0 +1,11 @@
+import {renderer} from '../../work-motion.js?v=20261207-r14';
+const names={reactions:['answer','quickbar-noheart','quick-heart-button','user-heart'],queue:['composer-base','composer-first','composer-second','composer-idle','queue-one-collapsed','queue-two-collapsed','queue-two','queue-editing','composer-edited','queue-final'],canvas:['canvas']};
+const requested=new URLSearchParams(location.search).get('piece'),id=Object.hasOwn(names,requested)?requested:'reactions',canvas=document.querySelector('canvas');
+canvas.setAttribute('aria-label',{reactions:'Original message reaction interaction',queue:'Original queued-message composer interaction',canvas:'Original object-level agent presence'}[id]);
+const keys=names[id].map(n=>`./assets/${id==='canvas'?'work-originals':'motion-layers'}/${n}.png`);
+const images=Object.fromEntries(await Promise.all(keys.map(src=>new Promise(resolve=>{const img=new Image();img.onload=()=>resolve([src,img]);img.onerror=()=>resolve([src,null]);img.src=new URL(src,location.origin+'/').href}))));
+const draw=renderer(canvas,id,images);let lastTime={reactions:4.2,queue:7.4,canvas:6}[id];draw(lastTime);
+const ready=()=>parent.postMessage({type:'agents-detail-ready'},location.origin),retry=parent!==window?setInterval(ready,500):null;
+addEventListener('message',e=>{if(e.source!==parent||e.origin!==location.origin||e.data?.type!=='portfolio-motion'||!Number.isFinite(e.data.time))return;clearInterval(retry);lastTime=e.data.time;draw(lastTime)});
+new ResizeObserver(()=>draw(lastTime)).observe(canvas);ready();
+addEventListener('pagehide',()=>clearInterval(retry));

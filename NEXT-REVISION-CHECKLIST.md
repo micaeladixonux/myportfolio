@@ -142,3 +142,16 @@ Implementation commit: `f275fbe`. Production remains at approved release `f053ea
 - [x] Local fonts, desktop/mobile interactions, CTA sizing, sample photo creation and native effect review/save were checked before deployment.
 
 The onboarding case is an interactive original-design walkthrough, not a recovered runnable app. Shared Albums now has five original PRD effect examples; paired per-photo generation results and Animate Me video remain outstanding. These scope notes stay in internal source documentation.
+
+## Six main cases and dedicated Work page — 7 December 2026
+
+Current working checklist: [WORK-ARCHITECTURE-CHECKLIST.md](WORK-ARCHITECTURE-CHECKLIST.md).
+
+- [x] Agreed six main cases, including Shared Albums.
+- [x] Keep animated preview grids in both Case studies and Interactions.
+- [x] Shared topic metadata and unique parent cases for all 16 interactions.
+- [x] Finish and verify Work routing, filters and return state.
+- [x] Complete the full original Activation journey and its decisions.
+- [x] Integrate the main AI Agents case and consistent case navigation.
+- [ ] Deploy and verify the combined review preview.
+- [ ] Micaela review before production.

@@ -1,4 +1,3 @@
-import { workContent } from './work-gallery.js?v=20261207-r14';
 import { speakingContent, thoughtsContent } from './editorial-content.js';
 export const sections = {
   work: { title: 'Work gallery', kicker: 'Work, in the details', image: 'agents-system.png', imageClass: 'agent-thumb', turn: -6 },
@@ -15,7 +14,7 @@ export function cardFace(id) {
 const email = 'mailto:ux.micaeladixon@gmail.com';
 const title = text => '<h2 class="dialog-title" id="dialog-title" tabindex="-1">' + text + '</h2>';
 export function content(id) {
- if (id === 'work') return workContent();
+ if (id === 'work') return '<a href="/work/">View the work</a>';
  if (id === 'about') return '<div class="dialog-body about-layout"><figure class="about-photo dither-portrait"><canvas id="profile-portrait" role="img" aria-label="A dithered portrait of Micaela Dixon that responds gently to your pointer"></canvas><span class="portrait-fallback"><img src="./assets/micaela-portrait.png" alt=""></span><figcaption>always a little curious.</figcaption></figure><section class="about-copy">' + title('Oh, hello.<br>I’m Micaela.') + '<p class="role">Staff Product Designer,<br>Agentic Experiences @ Picsart</p><p>You can think of me as a designer with the AI knowledge of an engineer and the business growth mindset of a PM. Now add the empathy, and you have me.</p><p>I design the warm, human touch in AI experiences. I care about how people understand a system, how they trust it, and how they stay in control.</p><p>Beyond work: karaoke, vibe coding, travelling, drinks with people I love — and surfing. Oh my god, surfing.</p><div class="about-links"><a href="https://www.linkedin.com/in/micaelacdixon/" target="_blank" rel="noopener">Say hello</a><a href="https://www.theaiuxschool.com/" target="_blank" rel="noopener">The AI UX School</a></div></section></div>';
  if (id === 'speaking') return speakingContent(title);
  if (id === 'thoughts') return thoughtsContent(title);

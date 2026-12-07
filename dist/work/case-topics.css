@@ -1,0 +1,6 @@
+.case-topics{display:flex;flex-wrap:wrap;gap:7px;margin:22px 0 0;padding:0}
+.case-topics a{display:inline-flex;align-items:center;min-height:30px;padding:5px 12px;border:1px solid #dedee3;border-radius:999px;background:#ffffff94;color:#626268;font:500 12px/1.4 Montreal,Helvetica,sans-serif;text-decoration:none;letter-spacing:0;transition:background .18s,border-color .18s}
+.case-topics a:hover{background:#fff;border-color:#b5b5bd;color:#1d1d1f}
+.case-topics a:focus-visible{outline:2px solid #55555d;outline-offset:3px}
+@media(max-width:700px){.case-topics{margin-top:18px}.case-topics a{min-height:34px}}
+@media(prefers-reduced-motion:reduce){.case-topics a{transition:none}}

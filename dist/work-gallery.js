@@ -1,4 +1,5 @@
-import {motionMarkup,createCardMotion} from './work-motion.js?v=20261207-r14';
+import {caseHrefForInteraction} from './work-projects.js';
+import {motionMarkup,createCardMotion} from './work-motion.js?v=20261208-work1';
 export const workPieces=[
   {
     "id": "handoff",
@@ -129,11 +130,15 @@ export const workPieces=[
   "decision": "The method, included outputs and allocation controls sit together, so the person can review the basis of an allocation before saving it."
 }
 ];
-const casePaths={onboarding:'ai-onboarding/',handoff:'agent-handoff/',voice:'agent-voice/',albums:'shared-albums/',schedule:'agent-scheduling/',campaign:'marketing-campaign/','carbon-search':'carbon-instincts/#search','carbon-feedback':'carbon-instincts/#correction','carbon-rules':'carbon-instincts/#allocation','carbon-material':'carbon-instincts/#connections','carbon-method':'carbon-instincts/#allocation'};
-export function workContent(){return `<div class="dialog-body work-body"><header class="work-heading"><div><h2 class="dialog-title" id="dialog-title" tabindex="-1">The work, up close.</h2><p class="dialog-lead">The small decisions that make complex systems feel human.</p></div><div class="work-heading-note"><button class="motion-toggle" data-motion-toggle aria-pressed="false">Pause motion</button></div></header><div class="work-grid">${workPieces.map(p=>`<article class="work-card tone-${p.tone}" data-work-id="${p.id}"><div class="work-turn"><div class="work-face"><button class="work-preview" data-front-story="${p.id}" aria-label="Flip ${p.title}">${motionMarkup(p)}</button><div class="work-card-meta"><div><span>${p.project}</span><h3>${p.title}</h3></div><button class="work-story" data-story="${p.id}" aria-label="Flip ${p.title}">+</button></div></div><div class="work-reverse" role="group" tabindex="-1" data-return="${p.id}" aria-label="Back to ${p.title}" aria-describedby="${p.id}-question ${p.id}-decision" inert aria-hidden="true"><span>${p.project}</span><h3>${p.title}</h3><p class="work-question" id="${p.id}-question">${p.problem}</p><p class="work-decision" id="${p.id}-decision">${p.decision}</p>${p.id==='sage'?`<video class="work-detail-video" data-card-interactive controls muted loop playsinline preload="metadata" poster="./assets/work-originals/ar-demo-sage-room-poster.jpg" aria-label="Sage placing and adjusting an object in a real room"><source src="./assets/work-originals/ar-demo-sage-room.mp4" type="video/mp4"></video>`:''}${casePaths[p.id]?`<a class="work-case-link" data-case-link href="./work/${casePaths[p.id]}">Read the case study <span aria-hidden="true">↗</span></a>`:''}</div></div></article>`).join('')}</div></div>`;}
-export function initializeWorkGallery(root){
+const escape=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+export function interactionCard(p,{tags=[],href=caseHrefForInteraction(p.id)}={}){
+ const title=escape(p.title),id=escape(p.id),tagMarkup=tags.length?`<ul class="card-tags" aria-label="Topics">${tags.slice(0,3).map(tag=>`<li>${escape(tag)}</li>`).join('')}</ul>`:'';
+ return `<article class="work-card tone-${p.tone}" data-work-id="${id}" data-return-id="interaction-${id}" id="interaction-${id}"><div class="work-turn"><div class="work-face"><button class="work-preview" data-front-story="${id}" aria-label="Flip ${title}" aria-expanded="false" aria-controls="detail-${id}">${motionMarkup(p)}</button><div class="work-card-meta"><div><span>${escape(p.project)}</span><h3>${title}</h3></div><button class="work-story" data-story="${id}" aria-label="Flip ${title}" aria-expanded="false" aria-controls="detail-${id}">+</button></div>${tagMarkup}</div><div class="work-reverse" id="detail-${id}" role="group" tabindex="-1" data-return="${id}" aria-label="Back to ${title}" aria-describedby="${id}-question ${id}-decision" inert aria-hidden="true"><span>${escape(p.project)}</span><h3>${title}</h3><p class="work-question" id="${id}-question">${escape(p.problem)}</p><p class="work-decision" id="${id}-decision">${escape(p.decision)}</p>${p.id==='sage'?`<video class="work-detail-video" data-card-interactive controls muted loop playsinline preload="metadata" poster="${new URL('./assets/work-originals/ar-demo-sage-room-poster.jpg',import.meta.url).href}" aria-label="Sage placing and adjusting an object in a real room"><source src="${new URL('./assets/work-originals/ar-demo-sage-room.mp4',import.meta.url).href}" type="video/mp4"></video>`:''}${href?`<a class="work-case-link" data-case-link href="${escape(href)}">Read the case study <span aria-hidden="true">↗</span></a>`:''}</div></div></article>`;
+}
+export function workContent(){return `<div class="dialog-body work-body"><header class="work-heading"><div><h2 class="dialog-title" id="dialog-title" tabindex="-1">The work, up close.</h2><p class="dialog-lead">The small decisions that make complex systems feel human.</p></div><div class="work-heading-note"><button class="motion-toggle" data-motion-toggle aria-pressed="false">Pause motion</button></div></header><div class="work-grid">${workPieces.map(p=>interactionCard(p)).join('')}</div></div>`;}
+export function initializeWorkGallery(root,options={}){
  const media=matchMedia('(prefers-reduced-motion: reduce)');
- const motion=createCardMotion(root);let flipped=null;
+ const motion=createCardMotion(root,options.motion);let flipped=null;
  const readingObserver=new IntersectionObserver(entries=>{
   const entry=entries.find(item=>item.target===flipped);if(!entry)return;
   const reading=entry.isIntersecting&&entry.intersectionRatio>=.12;
@@ -164,13 +169,14 @@ export function initializeWorkGallery(root){
   };
   const back=card.querySelector('[data-return]');
   back.onclick=e=>{if(e.target.closest('a,button,video,input,select,textarea,[data-card-interactive]'))return;if(window.getSelection()?.isCollapsed!==false)showFront(card);};
-  back.onkeydown=e=>{if(e.target===back&&(e.key==='Enter'||e.key===' ')){e.preventDefault();showFront(card);}};
+  back.onkeydown=e=>{if(e.key==='Escape'||(e.target===back&&(e.key==='Enter'||e.key===' '))){e.preventDefault();showFront(card);}};
  });
  root.querySelectorAll('[data-case-link]').forEach(link=>link.addEventListener('click',()=>{
+  if(options.onNavigate){options.onNavigate(link);return;}
   try{sessionStorage.setItem('portfolio-case-return',JSON.stringify({card:link.closest('[data-work-id]').dataset.workId,scroll:root.closest('dialog')?.scrollTop||0,paused:root.querySelector('[data-motion-toggle]')?.getAttribute('aria-pressed')==='true'}));}catch{}
  }));
  try{
-  const saved=JSON.parse(sessionStorage.getItem('portfolio-case-return')||'null');
+  const saved=root.closest('dialog')?JSON.parse(sessionStorage.getItem('portfolio-case-return')||'null'):null;
   if(saved){
    sessionStorage.removeItem('portfolio-case-return');
    const card=[...root.querySelectorAll('[data-work-id]')].find(c=>c.dataset.workId===saved.card);
