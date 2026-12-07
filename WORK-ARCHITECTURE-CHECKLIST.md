@@ -76,6 +76,9 @@ Implementation: `912e604`. Public checks passed: Work prints and remains at home
 - [x] Replace the Work header with a glass Back to home button.
 - [x] Remove the Work Pause motion control and prevent older saved pause state from freezing previews. Keep reduced-motion preferences.
 - [x] Verify filters, layout, navigation and preview playback.
-- [ ] Deploy and verify the review preview.
+- [x] Deploy and verify the review preview.
 
 Work refinement checks: 1280px has three columns in both views, 900px has two and 390px has one, with no horizontal overflow. Conversational UX returns AI Agents, Voice Mode and Carbon Instincts (and 8 relevant interactions). Three visible previews report playing; no Work pause control remains. Back to home reaches the printer menu. JavaScript syntax and diff checks pass.
+
+Review preview: https://e89dd150.portfolio-2026-62m.pages.dev/work/
+Source commits: `cefd192`, `404dd2a`. Published review pane verified at 992px: three columns, no overflow, only Back to home in the header, no Pause motion, correct conversational cases, loaded previews playing. Desktop switches to two columns at 900px and one at 700px. Production remains unchanged.
