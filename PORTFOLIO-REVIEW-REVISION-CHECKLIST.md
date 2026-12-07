@@ -162,3 +162,10 @@ Source mapping, reproducible renderer and validation: `source-previews/agents-gr
 - [x] Publish approved source `7e100bc` to production: deployment `573fc496` (https://573fc496.portfolio-2026-62m.pages.dev/).
 - [x] Verify https://micaeladixon.com/work/ serves `20261207-activation-grid`; updated video and poster load at 1160×870 with muted looping playback and no gallery console errors.
 - [x] Confirm the canonical gallery URL serves the new release after propagation; production indexing metadata remains enabled.
+
+## Mobile About icon
+
+- [x] Lift and slightly reduce the head; replace the overlapping shoulder arc with a lower, narrower shoulder shape. Preserve the shared 1.6px stroke and 24px viewBox.
+- [x] Check the icon at 390px width and confirm tapping About opens the existing About content.
+- [x] Prepare the one-file fix on preview: https://b810929d.portfolio-2026-62m.pages.dev/.
+- [ ] Publish and verify the corrected icon on micaeladixon.com.
