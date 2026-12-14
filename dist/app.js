@@ -1,9 +1,9 @@
 import { sections, cardFace, content } from './print-content.js?v=20261207-activation-grid';
-import { createHoverTexture } from './hover-texture.js?v=20261207-r7';
+import { createHoverTexture } from './hover-texture.js?v=20261214-shell';
 import { createProfilePortrait } from './profile.js?v=20261207-r7';
 
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-createHoverTexture(document.querySelector('#home'), document.querySelector('#hover-texture'), reducedMotion);
+const homeTexture = createHoverTexture(document.querySelector('#home'), document.querySelector('#hover-texture'), reducedMotion);
 const board = document.querySelector('#print-board');
 const dialog = document.querySelector('#detail-dialog');
 const dialogContent = document.querySelector('#dialog-content');
@@ -19,8 +19,9 @@ function placeMenu(){sectionMenu.classList.toggle('mobile-dock',mobileHome.match
 placeMenu();mobileHome.addEventListener('change',placeMenu);
 let portraitCleanup = null, spatialPreview = null;
 let activeSection = '', returnFocus = null, zIndex = 4, visibleMotion = new Set(), videoObserver;
-const printerReady = import('./printer.js?v=20261207-red-button').then(({createPrinter}) => {
+const printerReady = import('./printer.js?v=20261214-shell').then(({createPrinter}) => {
   printer = createPrinter(document.querySelector('#printer'), reducedMotion);
+  printer.setActive(!dialog.open);
   document.querySelector('.printer-fallback').hidden = true;
 }).catch(() => {
   document.querySelector('#printer').hidden = true;
@@ -138,7 +139,7 @@ async function drainPrintQueue() {
          { transform:'translate('+dx+'px,'+dy+'px) rotate(-16deg) scale(.88)', opacity:.6 },
          { transform:'translate('+dx*.12+'px,'+(dy*.12-16)+'px) rotate('+(turn+3)+'deg)', opacity:1, offset:.75 },
          { transform:'rotate('+turn+'deg)', opacity:1 }
-       ],{duration:650,easing:'cubic-bezier(.22,.8,.25,1)'});
+       ],{duration:mobileHome.matches?420:650,easing:'cubic-bezier(.22,.8,.25,1)'});
        printer?.hidePaper();
        await animation.finished.catch(()=>{});
      } else printer?.hidePaper();
@@ -151,7 +152,7 @@ async function drainPrintQueue() {
    printing=false; clearButton.disabled=false; printWrap.classList.remove('is-printing');
  }
 }
-document.querySelectorAll('[data-print]').forEach(b=>b.addEventListener('click',()=>{if(mobileHome.matches&&b.dataset.print!=='work')mobileDestination=b.dataset.print;enqueuePrint(b.dataset.print);}));
+document.querySelectorAll('[data-print]').forEach(b=>b.addEventListener('click',()=>{if(mobileHome.matches)mobileDestination=b.dataset.print==='work'?'':b.dataset.print;enqueuePrint(b.dataset.print);}));
 clearButton.addEventListener('click',()=>{
  if(printing)return; cards.forEach(c=>c.remove());cards.clear();clearButton.hidden=true;document.querySelector('#board-hint').hidden=true;
  document.querySelectorAll('.is-printed').forEach(b=>{b.classList.remove('is-printed');const icon=b.querySelector('.menu-icon');if(icon)icon.textContent='＋';});
@@ -207,10 +208,11 @@ function initializeGallery() {
 function renderSection(id) {
  if(id==='work'||id==='ai-agents'){location.replace(id==='work'?'/work/':'/work/ai-agents/');return;}
  if(!sections[id]&&id!=='ai-agents')return;
- stopGallery(); activeSection=id;
+ stopGallery(); activeSection=id; mobileDestination='';
+ document.body.classList.add('has-open-panel');printer?.setActive(false);homeTexture?.setActive(false);
  sectionMenu.querySelectorAll('[data-print]').forEach(b=>{b.classList.toggle('is-current',b.dataset.print===id);if(b.dataset.print===id)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});
  dialogContent.innerHTML=content(id);
- if(!dialog.open){returnFocus=document.activeElement;dialog.showModal();document.body.style.overflow='hidden';}
+ if(!dialog.open){returnFocus=document.activeElement===document.body?sectionMenu.querySelector('[data-print="'+id+'"]'):document.activeElement;dialog.showModal();document.body.style.overflow='hidden';}
  dialog.scrollTop=0;
  dialogContent.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>openSection(b.dataset.open)));
  dialogContent.querySelector('#dialog-title')?.focus({preventScroll:true});
@@ -224,7 +226,9 @@ function openSection(id) {
  renderSection(id);
 }
 function closeDialog(updateUrl=true) {
- stopGallery();activeSection='';dialog.close();document.body.style.overflow='';
+ stopGallery();activeSection='';mobileDestination='';dialog.close();document.body.style.overflow='';
+ document.body.classList.remove('has-open-panel');printer?.setActive(true);homeTexture?.setActive(true);
+ sectionMenu.querySelectorAll('[data-print]').forEach(b=>{b.classList.remove('is-current');b.removeAttribute('aria-current');});
  if(updateUrl&&location.hash){history.pushState({},'',location.pathname+location.search);}
  if(returnFocus?.isConnected)returnFocus.focus({preventScroll:true});
 }

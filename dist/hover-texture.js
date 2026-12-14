@@ -10,10 +10,10 @@ export function createHoverTexture(surface, canvas, reducedMotion) {
   const brushContext=brush.getContext('2d'),gradient=brushContext.createRadialGradient(128,128,8,128,128,128);
   gradient.addColorStop(0,'rgba(0,0,0,.42)');gradient.addColorStop(.4,'rgba(0,0,0,.30)');gradient.addColorStop(1,'rgba(0,0,0,0)');
   brushContext.fillStyle=gradient;brushContext.fillRect(0,0,256,256);
-  let width=0,height=0,frame=0,previousTime=0,lastMove=0,lastInk=0,inside=false,point=null,target=null,images=[];
+  let width=0,height=0,frame=0,previousTime=0,lastMove=0,lastInk=0,inside=false,point=null,target=null,images=[],enabled=true,loaded=false;
   const bayer=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5];
   const load=src=>new Promise(resolve=>{const img=new Image();img.onload=()=>resolve(img);img.onerror=()=>resolve(null);img.src=src;});
-  Promise.all([load('./assets/01-curating.png'),load('./assets/agents-system.png')]).then(result=>{images=result;buildArtwork();});
+  function loadArtwork(){if(loaded||!finePointer.matches||reducedMotion.matches)return;loaded=true;Promise.all([load('./assets/01-curating.png'),load('./assets/agents-system.png')]).then(result=>{images=result;buildArtwork();});}
   function printImage(img,crop,x,y,w,h,opacity){
     if(!img)return;
     const step=2.1,sw=Math.ceil(w/step),sh=Math.ceil(h/step),sample=document.createElement('canvas');
@@ -50,13 +50,14 @@ export function createHoverTexture(surface, canvas, reducedMotion) {
     ink.clearRect(0,0,width,height);context.clearRect(0,0,width,height);
   }
   function resize(){
+    if(!finePointer.matches||reducedMotion.matches){clear();return;}
     const rect=surface.getBoundingClientRect();width=Math.round(rect.width);height=Math.round(rect.height);
     [canvas,mask,artwork].forEach(c=>{c.width=width;c.height=height;});clear();buildArtwork();
   }
-  function wake(){if(!frame)frame=requestAnimationFrame(draw);}
+  function wake(){if(enabled&&!document.hidden&&!frame)frame=requestAnimationFrame(draw);}
   function draw(now){
     frame=0;
-    if(document.hidden||reducedMotion.matches||!finePointer.matches){clear();return;}
+    if(!enabled||document.hidden||reducedMotion.matches||!finePointer.matches){clear();return;}
     const dt=Math.min(64,previousTime?now-previousTime:16);previousTime=now;
     ink.globalCompositeOperation='destination-out';ink.fillStyle='rgba(0,0,0,'+(1-Math.exp(-dt/270))+')';ink.fillRect(0,0,width,height);
     ink.globalCompositeOperation='source-over';
@@ -79,12 +80,16 @@ export function createHoverTexture(surface, canvas, reducedMotion) {
     if(now-lastInk<1600)wake();else{context.clearRect(0,0,width,height);previousTime=0;point=null;}
   }
   surface.addEventListener('pointermove',event=>{
-    if(!finePointer.matches||reducedMotion.matches||event.pointerType==='touch'||document.querySelector('dialog[open]'))return;
+    if(!enabled||!finePointer.matches||reducedMotion.matches||event.pointerType==='touch'||document.querySelector('dialog[open]'))return;
     const r=surface.getBoundingClientRect();target={x:event.clientX-r.left,y:event.clientY-r.top};
     if(!inside)point=target;inside=true;lastMove=performance.now();wake();
   },{passive:true});
   surface.addEventListener('pointerleave',()=>{inside=false;point=null;});
   document.addEventListener('visibilitychange',()=>{if(document.hidden)clear();});
-  reducedMotion.addEventListener('change',clear);
+  function preference(){clear();loadArtwork();resize();}
+  reducedMotion.addEventListener('change',preference);
+  finePointer.addEventListener('change',preference);
   new ResizeObserver(resize).observe(surface);
+  loadArtwork();
+  return {setActive(value){enabled=value;if(!value)clear();}};
 }

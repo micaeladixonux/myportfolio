@@ -211,3 +211,31 @@ Verified fixes:
 Checks: all six routes at 320×740 and 390×844 on the hosted preview; desktop regression at 1280px. Exercised handoff context, scheduling recurrence, Voice mute/unmute, Activation context-to-destination, Marketing budget tabs, Shared Albums generation/contribution/comment editing, and Carbon’s embedded/expanded desktop player. Carbon remains an original desktop prototype: mobile expansion supports horizontal panning. No physical-device Safari measurement was performed.
 
 Animation lifecycle tests pass for visibility, pause/resume, reduced motion, iframe reload, and history restoration. The browser tool reported a MutationObserver message without a source; temporary page error capture found no matching error in the parent or the two native agent players. The diagnostic script was removed before the preview release.
+
+## Mobile home and editorial audit — 14 December 2026
+
+### Home and printer
+- [x] Check 320×640, 390×844 and 640×360 layouts, plus 1280px desktop regression.
+- [x] Draw the sized printer before revealing it; remove the return-home opacity flash.
+- [x] Ignore touch hover, lower coarse-pointer rendering cost, and stop rendering behind open panels or hidden pages.
+- [x] Reserve a separate Clear the desk row; verify it does not overlap the home statement or bottom dock.
+
+### Bottom navigation and Work toggle
+- [x] Verify quick About → Work taps leave the Work print ready without opening a stale destination.
+- [x] Clear selected panel state on close; preserve print-first Work navigation.
+- [x] Verify repeated Case studies / Interactions changes at the top and after scrolling; hidden galleries have no playing videos.
+- [x] Use lighter mobile glass layers and quicker card flips, with 44px detail targets.
+
+### About, Speaking and Thoughts
+- [x] Check narrow and standard phone widths, sticky close controls, readable typography and panel scrolling.
+- [x] Verify long talk details scroll inside flipped cards and return to their photographs.
+- [x] Verify article/recording destinations and expand the Thoughts questions.
+- [x] Pause the home heart, printer and texture behind open panels. Avoid loading hover artwork on coarse-pointer devices.
+
+### Verification and release
+- [x] JavaScript syntax, whitespace, cached-gallery motion and shared preview-clock checks pass.
+- [x] Add printer lifecycle coverage for first frame, touch input, idle stop, suspended print timing, visibility and reduced motion.
+- [x] Verify hosted preview `eeaae16d`: 320px/390px home and editorial panels, print-to-Work navigation, balanced gallery tabs, hidden-video pausing and Clear the desk reset.
+- [ ] Publish and verify micaeladixon.com.
+
+Layout checks used browser viewport overrides, not physical-device Safari performance measurements. Fresh local origin used after the browser retained an older cached HTML response.

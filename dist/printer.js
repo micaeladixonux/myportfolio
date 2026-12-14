@@ -1,8 +1,9 @@
 import * as THREE from './assets/three.module.js';
 
 export function createPrinter(canvas, reducedMotion) {
+  const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
   const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'low-power' });
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.setPixelRatio(Math.min(devicePixelRatio, finePointer.matches ? 2 : 1.5));
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.VSMShadowMap;
   renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -16,11 +17,12 @@ export function createPrinter(canvas, reducedMotion) {
   const sun = new THREE.DirectionalLight(0xffffff, 2.7);
   sun.position.set(-4, 8, 5);
   sun.castShadow = true;
-  sun.shadow.mapSize.set(2048, 2048);
+  const shadowSize = finePointer.matches ? 2048 : 1024;
+  sun.shadow.mapSize.set(shadowSize, shadowSize);
   Object.assign(sun.shadow.camera, { left: -7, right: 7, top: 7, bottom: -7, near: .5, far: 25 });
   sun.shadow.bias = -.0007;
   sun.shadow.normalBias = .035;
-  sun.shadow.radius = 5; sun.shadow.blurSamples = 12;
+  sun.shadow.radius = 5; sun.shadow.blurSamples = finePointer.matches ? 12 : 6;
   scene.add(sun);
   const fill = new THREE.DirectionalLight(0xf5f5f7, 1.3);
   fill.position.set(4, 2, -4);
@@ -87,14 +89,16 @@ export function createPrinter(canvas, reducedMotion) {
   const paperMaterial = new THREE.MeshStandardMaterial({ color: 0xfafafa, side: THREE.DoubleSide, roughness: .94, alphaTest: .2 });
   const printPaper = new THREE.Mesh(paperGeometry, paperMaterial);
   printPaper.castShadow = true; printPaper.receiveShadow = true; printPaper.visible = false; printer.add(printPaper);
-  let activePrint = null, yaw = -.12, targetYaw = -.12, frameId = 0, lastTime = 0;
+  let activePrint = null, yaw = -.12, targetYaw = -.12, frameId = 0, active = true, suspendedAt = null, lastWidth = 0, lastHeight = 0;
   function size() {
     const { width, height } = canvas.getBoundingClientRect();
-    if (!width || !height) return;
+    if (!width || !height || (width === lastWidth && height === lastHeight)) return;
+    lastWidth = width; lastHeight = height;
     renderer.setSize(width, height, false);
     const viewHeight = 7.1;
     camera.left = -viewHeight * width / height / 2; camera.right = -camera.left;
-    camera.top = viewHeight / 2; camera.bottom = -camera.top; camera.updateProjectionMatrix(); wake();
+    camera.top = viewHeight / 2; camera.bottom = -camera.top; camera.updateProjectionMatrix();
+    if (canvas.dataset.ready) wake(); else render(performance.now());
   }
   const observer = new ResizeObserver(size); observer.observe(canvas);
   function bendPaper(progress) {
@@ -109,9 +113,10 @@ export function createPrinter(canvas, reducedMotion) {
   }
   function render(time) {
     frameId = 0;
+    if (!active || document.hidden) return;
     yaw += (targetYaw - yaw) * .07; printer.rotation.y = yaw;
     if (activePrint) {
-      const elapsed = time - activePrint.start, progress = Math.min(elapsed / 1450, 1);
+      const elapsed = time - activePrint.start, progress = Math.min(elapsed / activePrint.duration, 1);
       bendPaper(.035 + .965 * progress);
       printer.position.y = Math.sin(elapsed * .045) * .008 * (progress < 1);
       button.position.y = .87;
@@ -124,31 +129,46 @@ export function createPrinter(canvas, reducedMotion) {
         done({ x: rect.left + (p.x + 1) * rect.width / 2, y: rect.top + (1 - p.y) * rect.height / 2 });
       }
     }
-    renderer.render(scene, camera); lastTime = time;
+    renderer.render(scene, camera);
     // Reveal the real object only after its correctly sized first frame exists.
     canvas.dataset.ready = 'true';
     if (activePrint || Math.abs(targetYaw - yaw) > .001) wake();
   }
-  function wake() { if (!frameId) frameId = requestAnimationFrame(render); }
-  canvas.addEventListener('pointermove', e => {
-    if (reducedMotion.matches || activePrint) return;
+  function wake() { if (active && !document.hidden && !frameId) frameId = requestAnimationFrame(render); }
+  function syncRendering() {
+    if (!active || document.hidden) {
+      if (suspendedAt === null) suspendedAt = performance.now();
+      cancelAnimationFrame(frameId); frameId = 0;
+    } else {
+      if (suspendedAt !== null && activePrint) activePrint.start += performance.now() - suspendedAt;
+      suspendedAt = null; wake();
+    }
+  }
+  function move(e) {
+    if (reducedMotion.matches || activePrint || !finePointer.matches || e.pointerType === 'touch') return;
     const r = canvas.getBoundingClientRect(); targetYaw = -.12 + ((e.clientX - r.left) / r.width - .5) * .3; wake();
-  });
-  canvas.addEventListener('pointerleave', () => { targetYaw = -.12; wake(); });
+  }
+  function leave() { if (targetYaw !== -.12) { targetYaw = -.12; wake(); } }
+  canvas.addEventListener('pointermove', move, {passive:true});
+  canvas.addEventListener('pointerleave', leave);
+  document.addEventListener('visibilitychange', syncRendering);
+  addEventListener('pageshow', syncRendering);
   canvas.addEventListener('webglcontextlost', event => {
     event.preventDefault();
     if (activePrint) { activePrint.resolve(null); activePrint = null; }
     canvas.hidden = true; canvas.nextElementSibling.hidden = false;
   });
+  size();
   return {
+    setActive(value) { active = value; syncRendering(); },
     async print(textureCanvas) {
       paperMaterial.map?.dispose(); paperMaterial.map = new THREE.CanvasTexture(textureCanvas);
       paperMaterial.map.colorSpace = THREE.SRGBColorSpace; paperMaterial.needsUpdate = true;
       printPaper.visible = true;
       if (reducedMotion.matches) { bendPaper(1); wake(); return null; }
-      return new Promise(resolve => { activePrint = { start: performance.now(), resolve }; wake(); });
+      return new Promise(resolve => { activePrint = { start: performance.now(), duration: matchMedia('(max-width:650px)').matches ? 1100 : 1450, resolve }; if (!active || document.hidden) suspendedAt = performance.now(); wake(); });
     },
     hidePaper() { printPaper.visible = false; wake(); },
-    dispose() { observer.disconnect(); cancelAnimationFrame(frameId); renderer.dispose(); }
+    dispose() { observer.disconnect(); cancelAnimationFrame(frameId); canvas.removeEventListener('pointermove',move); canvas.removeEventListener('pointerleave',leave); document.removeEventListener('visibilitychange',syncRendering); removeEventListener('pageshow',syncRendering); renderer.dispose(); }
   };
 }

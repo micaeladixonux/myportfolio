@@ -1,0 +1,52 @@
+/* Mobile reading and navigation retain glass edges without stacked full-screen blurs. */
+body.has-open-panel .pixel-heart svg{animation-play-state:paused}
+#printer{transition:none}
+@media(max-width:650px){
+ .paper{padding-bottom:calc(112px + env(safe-area-inset-bottom));backdrop-filter:none;-webkit-backdrop-filter:none}
+ #section-menu.mobile-dock{backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+ #section-menu.mobile-dock button:hover{transform:none}
+ #section-menu.mobile-dock button:active{transform:scale(.96)}
+ #clear-prints{position:relative;right:auto;bottom:auto;align-self:flex-end;min-height:44px;margin:10px 0 0;flex-shrink:0}
+ #clear-prints[hidden]{display:block;visibility:hidden;pointer-events:none}
+ #detail-dialog{width:calc(100% - 16px);max-height:calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom));margin:auto;overscroll-behavior-y:contain;scroll-padding-top:76px;backdrop-filter:none;-webkit-backdrop-filter:none;background:linear-gradient(130deg,#fcfcfdfc,#f3f3f7fa);animation:mobile-panel-in .18s ease-out}
+ #detail-dialog::backdrop{backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+ #detail-dialog .dialog-header{padding:10px 16px;min-height:64px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+ #detail-dialog .close-dialog{width:44px;height:44px}
+ #detail-dialog .dialog-body{padding:24px 18px 28px}
+ #detail-dialog :is(.dialog-title,.about-copy .dialog-title){font-size:clamp(38px,11.5vw,48px);line-height:1.04;letter-spacing:-.055em}
+ #detail-dialog .dialog-lead{font-size:16px;line-height:1.5}
+ #detail-dialog .dither-portrait{min-height:0;margin-bottom:0!important}
+ #detail-dialog .dither-portrait canvas{height:clamp(240px,42svh,320px)}
+ #detail-dialog .about-layout{gap:24px}
+ #detail-dialog .about-links a,#detail-dialog .guest-lectures a{display:inline-flex;align-items:center;min-height:44px}
+ #detail-dialog :is(.article-feature,.recording-card){padding:20px}
+ #detail-dialog .article-feature h3{font-size:clamp(25px,7.5vw,30px);line-height:1.15}
+ #detail-dialog .article-feature>img{width:100%;max-height:190px;object-fit:contain}
+ #detail-dialog :is(.text-button,.talk-recording){min-height:44px;display:inline-flex;align-items:center}
+ #detail-dialog .gallery-back{backdrop-filter:none;-webkit-backdrop-filter:none;overscroll-behavior-y:contain;touch-action:pan-y}
+ #detail-dialog .gallery-back>*{flex-shrink:0}
+ #detail-dialog .flip-inner,#detail-dialog .gallery-card.is-flipped .flip-inner{transform:none;transition:none}
+ #detail-dialog .gallery-front,#detail-dialog .gallery-back{-webkit-backface-visibility:hidden;backface-visibility:hidden;transition:transform .18s ease-in,opacity 0s .18s}
+ #detail-dialog .gallery-front{transform:rotateY(0);opacity:1;transition-delay:.18s,.18s;transition-timing-function:ease-out,linear}
+ #detail-dialog .gallery-back{transform:rotateY(-90deg);opacity:0}
+ #detail-dialog .is-flipped .gallery-front{transform:rotateY(90deg);opacity:0;transition-delay:0s,.18s;transition-timing-function:ease-in,linear}
+ #detail-dialog .is-flipped .gallery-back{transform:rotateY(0);opacity:1;transition-delay:.18s,.18s;transition-timing-function:ease-out,linear}
+}
+@media(max-width:650px) and (max-height:740px){
+ .paper{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
+ .print-studio{height:210px}
+ .printer-wrap{height:215px;top:-5px}
+}
+@media(max-width:700px){
+ .portfolio-liquid .browse-controls{top:env(safe-area-inset-top);background:#f5f5f7f5;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+ .portfolio-liquid .project-link.liquid-surface,.portfolio-liquid .work-reverse{backdrop-filter:none;-webkit-backdrop-filter:none}
+ .project-link:hover{transform:none}
+ .work-story{width:44px;height:44px;min-width:44px}
+ .work-face,.work-reverse{transition-duration:.18s,0s}
+ .work-face{transition-delay:.18s,.18s}
+ .work-reverse{transition-delay:0s,.18s}
+ .work-flipped .work-face{transition-delay:0s,.18s}
+ .work-flipped .work-reverse{transition-delay:.18s,.18s}
+}
+@keyframes mobile-panel-in{from{opacity:0;translate:0 8px}to{opacity:1;translate:0 0}}
+@media(prefers-reduced-motion:reduce){#detail-dialog,#detail-dialog *,.work-face,.work-reverse{animation:none!important;transition:none!important}}
