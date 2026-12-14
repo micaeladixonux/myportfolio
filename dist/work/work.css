@@ -24,3 +24,21 @@
 @media(max-width:700px){.view-toggle button{min-height:44px}.card-tags li{font-size:11px}.project-title-row h2{font-size:29px}.work-preview{aspect-ratio:4/3}.project-summary{font-size:15px}.results-line{flex-wrap:wrap}.results-line #view-description{max-width:none}}
 @media(prefers-reduced-motion:reduce){.preview-poster,.cover-video{transition:none}.project-link:hover{transform:none}}
 @media(min-width:901px){.work-intro h1{font-size:56px;letter-spacing:-.055em}.work-intro{padding-block:12px 24px}.intro-copy{font-size:17px;bottom:26px;max-width:325px}.project-card .work-preview{aspect-ratio:4/3}}
+
+/* A two-position switch, with no measured highlight or unused third segment. */
+.view-toggle[data-view-switch]{position:relative;isolation:isolate;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:300px;max-width:100%;gap:4px;padding:4px}
+.view-toggle[data-view-switch]::before{content:'';position:absolute;z-index:0;top:4px;bottom:4px;left:4px;width:calc(50% - 6px);border:1px solid #fff;border-radius:999px;background:linear-gradient(150deg,#fff,#ffffffba);box-shadow:0 2px 8px #00000006;transition:transform .18s ease-out;pointer-events:none}
+.view-toggle[data-selected=interactions]::before{transform:translateX(calc(100% + 4px))}
+.view-toggle[data-view-switch]>button{position:relative;z-index:1;min-height:44px;padding:10px 16px;white-space:nowrap;transition:color .15s}
+.view-toggle[data-view-switch]>button[aria-selected=true]{background:transparent;box-shadow:none}
+#work-content>[hidden]{display:none!important}
+.browse-controls{padding-block:8px}
+@media(max-width:700px){
+ .site-header{padding-block:18px 10px}
+ .work-intro{padding-block:18px 22px}
+ .work-intro h1{font-size:clamp(40px,11.2vw,54px);line-height:1.04}
+ .intro-copy{margin-top:14px;font-size:15px;max-width:320px}
+ .view-row,.view-toggle[data-view-switch]{width:100%}
+ .view-toggle[data-view-switch]>button{font-size:14px}
+ .work-results{padding-top:16px}
+}

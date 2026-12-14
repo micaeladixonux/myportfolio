@@ -34,7 +34,7 @@ function selection(group) {
   document.fonts.ready.then(schedule);
   schedule();
 }
-document.querySelectorAll('[role="tablist"],.variant-control>div').forEach(group=>{if(outsideProduct(group))selection(group)});
+document.querySelectorAll('[role="tablist"],.variant-control>div').forEach(group=>{if(outsideProduct(group)&&!group.matches('[data-view-switch]'))selection(group)});
 
 const chapterNav=document.querySelector('nav[aria-label="Case study chapters"],nav[aria-label="AI Agents chapters"]');
 if(chapterNav){

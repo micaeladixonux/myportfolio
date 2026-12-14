@@ -80,7 +80,9 @@ def original_queue(t):
  return out
 
 def cupid(t):
- n=int(t*30)%81;im=asset(C/f'cupid-{n}.png');out=BG.copy();place(out,im,maxw=880,maxh=650,r=28);return out
+ # Native SVG frames preserve the character geometry; old captures were squashed.
+ n=int(t*30)%81;im=asset(ROOT/'source-previews/albums-personality-direction/cupid-native'/f'cupid-{n}.jpg')
+ return im.convert('RGB').resize((W,H),Image.Resampling.LANCZOS)
 
 def album_case(t):
  # The original Cupid animation, followed by focused moments from the original UI.

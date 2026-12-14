@@ -1,5 +1,5 @@
 import {caseHrefForInteraction} from './work-projects.js';
-import {motionMarkup,createCardMotion} from './work-motion.js?v=20261207-review2';
+import {motionMarkup,createCardMotion} from './work-motion.js?v=20261214-gallery-fix';
 export const workPieces=[
   {
     "id": "handoff",
@@ -186,5 +186,7 @@ export function initializeWorkGallery(root,options={}){
    }
   }
  }catch{}
- return ()=>{readingObserver.disconnect();root.querySelectorAll('video').forEach(video=>video.pause());motion.dispose();};
+ const dispose=()=>{readingObserver.disconnect();root.querySelectorAll('video').forEach(video=>video.pause());motion.dispose();};
+ dispose.setActive=value=>{if(!value){readingObserver.disconnect();root.querySelectorAll('video').forEach(video=>video.pause())}else if(flipped)readingObserver.observe(flipped);motion.setActive(value)};
+ return dispose;
 }

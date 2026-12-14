@@ -169,3 +169,15 @@ Source mapping, reproducible renderer and validation: `source-previews/agents-gr
 - [x] Check the icon at 390px width and confirm tapping About opens the existing About content.
 - [x] Prepare the one-file fix on preview: https://b810929d.portfolio-2026-62m.pages.dev/.
 - [x] Publish and verify the corrected icon on micaeladixon.com: deployment `a5037cb9`, source `3f929bc`. New head/shoulder geometry confirmed on the live home at 390px, with no horizontal overflow.
+
+## Work gallery refinements — 14 December 2026
+
+- [x] Remove forced scrolling on tab switches at the top of the page.
+- [x] Keep both visited galleries mounted; pause inactive videos and reuse their decoded media when returning.
+- [x] Replace the measured 460ms switch highlight with a balanced two-column control and a short CSS transition.
+- [x] Tighten mobile heading, back-button and controls spacing.
+- [x] Remove duplicate client text from card markup; retain the brand logos.
+- [x] Replace the distorted Shared Albums interaction video/poster with the original, proportionally rendered Cupid frames. Verified all 81 frames decode at 1160×870; native character proportions are preserved.
+- [x] Verify 1280px desktop / 390px mobile layouts, equal 44px-high tabs, no horizontal overflow, pointer and keyboard switching, card flip/return and case-study back navigation. Returning to a gallery preserves video time; hidden galleries have zero playing videos. No console errors. Motion lifecycle regression checks pass.
+- [x] Verify preview deployment `cc047c76`: updated switch, cached galleries, corrected Cupid source and logo-only card branding; no console errors.
+- [ ] Publish and verify production.
