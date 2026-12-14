@@ -236,6 +236,6 @@ Animation lifecycle tests pass for visibility, pause/resume, reduced motion, ifr
 - [x] JavaScript syntax, whitespace, cached-gallery motion and shared preview-clock checks pass.
 - [x] Add printer lifecycle coverage for first frame, touch input, idle stop, suspended print timing, visibility and reduced motion.
 - [x] Verify hosted preview `eeaae16d`: 320px/390px home and editorial panels, print-to-Work navigation, balanced gallery tabs, hidden-video pausing and Clear the desk reset.
-- [ ] Publish and verify micaeladixon.com.
+- [x] Publish source `6abce19` to production `3902b104`; verify canonical home and Work HTML, exact CSS/JS asset hashes, live printer readiness and Interactions switching. GitHub branch pushed.
 
 Layout checks used browser viewport overrides, not physical-device Safari performance measurements. Fresh local origin used after the browser retained an older cached HTML response.
