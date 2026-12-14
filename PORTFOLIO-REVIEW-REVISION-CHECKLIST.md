@@ -181,3 +181,33 @@ Source mapping, reproducible renderer and validation: `source-previews/agents-gr
 - [x] Verify 1280px desktop / 390px mobile layouts, equal 44px-high tabs, no horizontal overflow, pointer and keyboard switching, card flip/return and case-study back navigation. Returning to a gallery preserves video time; hidden galleries have zero playing videos. No console errors. Motion lifecycle regression checks pass.
 - [x] Verify preview deployment `cc047c76`: updated switch, cached galleries, corrected Cupid source and logo-only card branding; no console errors.
 - [x] Publish and verify production `7d978dae`, source `33ec151`, on micaeladixon.com. Exact tab/highlight sizing confirmed in final preview `517ce1dd`; live site serves the new CSS, no duplicate card-client markup, corrected 1160×870 Cupid looping, inactive gallery videos paused, and no console errors.
+
+## Mobile case-study audit — 14 December 2026
+
+### Spacing
+- [x] Review all six case studies at 390px; no outer page overflow found.
+- [x] Reduce oversized hero headings and repeated section gaps; preserve source product typography.
+- [x] Check narrow 320px layouts and horizontal chapter/tab navigation.
+
+### Prototype fit
+- [x] Inspect AI Agents handoff/scheduling, Carbon laptop embed, Voice controls, Activation phone, Marketing popup and Shared Albums phone.
+- [x] Verify interactive controls and fix clipping/spacing at narrow widths.
+
+### Responsiveness
+- [x] Investigate runtime errors and background animation work.
+- [x] Verify offscreen media pause, touch targets, reduced motion and navigation after fixes.
+- [x] Preview deployed and all six mobile pages verified: `839941dd`.
+- [ ] Publish and verify the tested production update.
+
+Verified fixes:
+- Shared mobile spacing and headings, with the desktop layout preserved.
+- Carbon hero no longer exceeds 320px; back navigation matches the other cases.
+- Scheduling review fields stack at narrow widths; full repeat/day labels remain readable.
+- Marketing campaign action stays inside the popup and wraps its full label.
+- Shared Albums and Marketing players fit the available viewport height.
+- One chapter scroll tracker per page; lighter mobile glass effects and quicker tab highlight.
+- Visibility-aware clocks for Activation, Marketing and Shared Albums; Activation canvas stops requesting idle frames.
+
+Checks: all six routes at 320×740 and 390×844 on the hosted preview; desktop regression at 1280px. Exercised handoff context, scheduling recurrence, Voice mute/unmute, Activation context-to-destination, Marketing budget tabs, Shared Albums generation/contribution/comment editing, and Carbon’s embedded/expanded desktop player. Carbon remains an original desktop prototype: mobile expansion supports horizontal panning. No physical-device Safari measurement was performed.
+
+Animation lifecycle tests pass for visibility, pause/resume, reduced motion, iframe reload, and history restoration. The browser tool reported a MutationObserver message without a source; temporary page error capture found no matching error in the parent or the two native agent players. The diagnostic script was removed before the preview release.

@@ -49,8 +49,6 @@ document.querySelector('#load-prototype').addEventListener('click',loadPrototype
 const shell=document.querySelector('#prototype-shell'),expandButton=document.querySelector('#expand-prototype'),tools=document.querySelector('.prototype-tools');
 function expandPrototype(on){document.querySelector('#prototype-viewport').classList.toggle('is-expanded',on);shell.classList.toggle('expanded',on);tools.classList.toggle('expanded-tools',on);document.body.classList.toggle('prototype-expanded',on);expandButton.textContent=on?'Close ×':'Expand ↗';expandButton.setAttribute('aria-expanded',String(on));}
 expandButton.addEventListener('click',()=>expandPrototype(!shell.classList.contains('expanded')));document.addEventListener('keydown',e=>{if(e.key==='Escape'&&shell.classList.contains('expanded')){expandPrototype(false);expandButton.focus();}});
-const navLinks=[...document.querySelectorAll('.chapter-nav a')];let navFrame=0;
-function syncChapter(){navFrame=0;const current=navLinks.filter(link=>document.querySelector(link.hash)?.getBoundingClientRect().top<=190).at(-1);navLinks.forEach(link=>{if(link===current)link.setAttribute('aria-current','location');else link.removeAttribute('aria-current');});}
-addEventListener('scroll',()=>{if(!navFrame)navFrame=requestAnimationFrame(syncChapter);},{passive:true});addEventListener('resize',syncChapter);syncChapter();
+
 
 const desktopChoice=document.querySelector('#show-desktop-prototype');desktopChoice.addEventListener('click',()=>{const open=desktopChoice.getAttribute('aria-expanded')!=='true';desktopChoice.setAttribute('aria-expanded',String(open));document.querySelector('#desktop-prototype').classList.toggle('is-open',open);desktopChoice.innerHTML=open?'Hide the desktop experience <span aria-hidden="true">−</span>':'Open the full desktop experience <span aria-hidden="true">＋</span>';requestAnimationFrame(fitPrototype)});

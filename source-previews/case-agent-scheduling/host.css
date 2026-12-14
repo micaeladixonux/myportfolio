@@ -4,3 +4,9 @@ body[data-gallery=true]:not([data-phase="0"]):not([data-phase="3"]) [data-testid
 
 /* Use the locally bundled Cascade font for text and native form controls. */
 body{font-family:var(--fonts-gilroy),sans-serif}input,textarea,select,button{font-family:var(--fonts-gilroy),sans-serif}
+
+/* Keep complete labels readable inside the narrow portfolio player. */
+@media(max-width:360px){
+ section[class*=_dialog_] [class*=_grid_]{grid-template-columns:minmax(0,1fr)}
+ section[class*=_dialog_] [class*=dialogBody]{padding-inline:16px}
+}
