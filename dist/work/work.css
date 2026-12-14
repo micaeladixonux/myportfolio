@@ -27,7 +27,7 @@
 
 /* A two-position switch, with no measured highlight or unused third segment. */
 .view-toggle[data-view-switch]{position:relative;isolation:isolate;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:300px;max-width:100%;gap:4px;padding:4px}
-.view-toggle[data-view-switch]::before{content:'';position:absolute;z-index:0;top:4px;bottom:4px;left:4px;width:calc(50% - 6px);border:1px solid #fff;border-radius:999px;background:linear-gradient(150deg,#fff,#ffffffba);box-shadow:0 2px 8px #00000006;transition:transform .18s ease-out;pointer-events:none}
+.view-toggle[data-view-switch]::before{box-sizing:border-box;content:'';position:absolute;z-index:0;top:4px;bottom:4px;left:4px;width:calc(50% - 6px);border:1px solid #fff;border-radius:999px;background:linear-gradient(150deg,#fff,#ffffffba);box-shadow:0 2px 8px #00000006;transition:transform .18s ease-out;pointer-events:none}
 .view-toggle[data-selected=interactions]::before{transform:translateX(calc(100% + 4px))}
 .view-toggle[data-view-switch]>button{position:relative;z-index:1;min-height:44px;padding:10px 16px;white-space:nowrap;transition:color .15s}
 .view-toggle[data-view-switch]>button[aria-selected=true]{background:transparent;box-shadow:none}
