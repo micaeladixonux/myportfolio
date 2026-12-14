@@ -197,7 +197,7 @@ Source mapping, reproducible renderer and validation: `source-previews/agents-gr
 - [x] Investigate runtime errors and background animation work.
 - [x] Verify offscreen media pause, touch targets, reduced motion and navigation after fixes.
 - [x] Preview deployed and all six mobile pages verified: `839941dd`.
-- [ ] Publish and verify the tested production update.
+- [x] Published source `3a98cd1` to production deployment `acaf5c8a`; canonical micaeladixon.com serves the update on all six routes (HTTP 200). Live Carbon mobile layout verified at 390px.
 
 Verified fixes:
 - Shared mobile spacing and headings, with the desktop layout preserved.
